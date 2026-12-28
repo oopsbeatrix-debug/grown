@@ -1,90 +1,115 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>GROWN family hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
+:root{--bg:#f8f3ec;--dot:#ebe2d8;--card:#fffefb;--line:#e6e0ee;--ink:#3d3049;--mut:#766a84;--pur:#7f62b8;--lil:#b7a9e8;--soft:#f2eaf8;--red:#cf3b3f;
+--grace:#b7a9e8;--esther:#8ed6c1;--mom:#f0a6bd;--dad:#92c5e8;--shadow:0 1px 3px rgba(90,70,110,.16)}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:radial-gradient(900px 500px at 15% -5%,#e7defa,transparent),radial-gradient(800px 500px at 95% 0,#fde3ea,transparent),linear-gradient(160deg,#f6f1fd,#fdf8ee 55%,#fdf0f3);color:#3a3049;min-height:100dvh}
-button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:10px 14px;background:#8b7cc8;color:#fff;font-weight:700}
-button.ghost{background:#efe9fb;color:#5b4b8a}button.pink{background:linear-gradient(90deg,#f29bb4,#ef8fae)}button.small{padding:6px 10px;font-size:13px;border-radius:10px}
-input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #e3d8f4;border-radius:12px;background:#fff;color:#3a3049;min-width:0}
-.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 104px}
-.card{background:rgba(255,255,255,.92);border:1px solid #eee3f7;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 8px 28px rgba(120,90,160,.08)}
-h1{font-size:24px;margin:2px 0}h2{font-size:17px;margin:2px 0 12px}h3{margin:8px 0;font-size:15px}
-.muted{color:#978aa9;font-size:12.5px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
-.chip{display:inline-flex;gap:6px;align-items:center;background:#f3eefc;border:1px solid #e7ddf7;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px;white-space:nowrap}
-.chip.pink{background:#fde8ee;border-color:#f8d3de}.chip.cream{background:#fdf0d5}
-.greet{display:flex;gap:12px;align-items:center}.greet .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#f6c9d8,#d9cbf5);display:grid;place-items:center;font-size:24px;flex:none;border:2px solid #fff;box-shadow:0 4px 14px rgba(150,110,190,.25)}
-.balances{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.login{min-height:100dvh;display:grid;place-items:center;padding:16px}.loginbox{width:min(940px,100%);display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 22px 60px rgba(120,90,160,.2)}
-.loginleft{background:#f7cdd9;display:grid;place-items:center;padding:0;min-height:460px}
-.loginleft img{width:100%;height:100%;object-fit:cover;display:block}
-.profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px 24px 8px}
-.profile{background:#faf7ff;color:#3a3049;border:2px solid #eadff5;padding:18px 8px;font-size:17px;border-radius:20px}
-.profile.sel{border-color:#8b7cc8;background:#efe9fb}.avatar{font-size:36px;display:block;margin-bottom:5px}
-.pinpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:12px 0 20px}
-.pinpad button{background:#f3eefc;color:#5b4b8a;font-size:20px;padding:14px 0}.dots{font-size:24px;letter-spacing:10px;text-align:center;min-height:32px;color:#8b7cc8}
-.homeTop{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch}
-.homeTop .card{margin:0}
-.flow{display:flex;align-items:flex-start;padding:14px 4px 4px;overflow-x:auto}
-.node{flex:1;min-width:104px;text-align:center;position:relative;padding:0 8px}
-.node:not(:last-child):after{content:"";position:absolute;top:27px;left:calc(50% + 34px);right:calc(-50% + 34px);border-top:2px dotted #cdbcf0}
-.node .ic{width:56px;height:56px;margin:0 auto 8px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:#e9e1fb;position:relative;z-index:1}
-.node:nth-child(2n) .ic{background:#fde3ea}.node:nth-child(3n) .ic{background:#e4f2e2}
-.node b{font-size:14.5px}.node .muted{line-height:1.45;margin-top:2px}
-.ride h2{text-align:center}.ride .caric{width:56px;height:56px;margin:2px auto 8px;border-radius:50%;background:#e9e1fb;display:grid;place-items:center;font-size:27px}
-.ride .stack{display:grid;gap:8px}.ride button.pink{width:100%}
-.alarmbar{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#efe9fb,#fdeef2);border:1px solid #e7ddf7;border-radius:18px;padding:12px 16px;margin-top:14px}
-.switch{margin-left:auto;width:52px;height:30px;border-radius:99px;background:#c9b8ea;position:relative;flex:none;padding:0}
-.switch:after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
-.switch.off{background:#ddd6e8}.switch.off:after{right:auto;left:3px}
-.homeMid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
-.homeMid .card{margin:14px 0 0}
-.progress{height:7px;background:#f1ebfa;border-radius:99px;overflow:hidden;margin:4px 0 12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a68fd8,#f2a7bb);border-radius:99px}
-.missions{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;max-height:52vh;overflow-y:auto;padding-right:4px}
-.mission{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px dashed #f0e8f8;min-width:0}
-.mission label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.35}
-.mission.core label{color:#d63a4e;font-weight:700}.mission.done label{text-decoration:line-through;opacity:.5}
-.mission input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;border:1.6px solid #c9bcd9;border-radius:4px;background:#fff;display:grid;place-items:center;cursor:pointer;margin:0}
-.mission input[type=checkbox]:checked{background:#8b7cc8;border-color:#8b7cc8}
-.mission input[type=checkbox]:checked:after{content:"✓";color:#fff;font-size:12px;font-weight:900;line-height:1}
-.reward{font-size:11.5px;color:#978aa9;white-space:nowrap}.pend{font-size:10.5px;background:#fdf0d5;border-radius:99px;padding:2px 7px;white-space:nowrap}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #eadff5;display:flex;justify-content:center;z-index:20}
-.tabs button{flex:1;max-width:180px;background:none;color:#978aa9;border-radius:0;padding:10px 4px calc(10px + env(safe-area-inset-bottom));font-size:13px}
-.tabs button.on{color:#6d55b8}.tabs .ti{display:block;font-size:20px;line-height:1.25}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border:1px solid #eee3f7;border-radius:16px;overflow:hidden}
-.cal .dow{text-align:center;font-size:12px;color:#978aa9;padding:8px 2px;background:#fbf8ff;border-bottom:1px solid #f0e8f8}
-.cal .dow:first-child{color:#e2607a}
-.day{min-height:86px;background:#fff;border-right:1px solid #f3edfa;border-bottom:1px solid #f3edfa;padding:6px;font-size:11px;overflow:hidden;min-width:0}
-.day.today{box-shadow:inset 0 0 0 2px #7aa5e8}.day b{font-size:13px;font-weight:600;color:#6b5f7d}
-.day.sun b{color:#e2607a}
-.ev{display:block;border-radius:7px;padding:3px 5px;margin-top:4px;background:#e9e1fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.ev.pink{background:#fde3ea}.ev.green{background:#e2f2e4}.ev.cream{background:#fdf0d5}
-.dots7{display:flex;gap:8px;justify-content:space-between}
-.rdot{width:40px;height:40px;border-radius:50%;background:#f4effb;border:1.5px solid #e7ddf7;display:grid;place-items:center;color:#b7a8d9;font-weight:800;margin:0 auto}
-.rdot.on{background:#8b7cc8;border-color:#8b7cc8;color:#fff}.rdot.on.pinkdot{background:#f29bb4;border-color:#f29bb4}
-.rdot.today{outline:3px solid #e9ddf7;box-shadow:0 0 0 1.5px #8b7cc8 inset}
-.rhythmNote{background:#f7f2e7;border-radius:14px;padding:11px 14px;margin-top:14px;font-size:13px}
-.couponGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.couponCard{border-radius:16px;padding:14px;background:#efe9fb;min-width:0}
-.couponCard:nth-child(2n){background:#fde8ee}.couponCard:nth-child(3n){background:#fdf0d5}
-.couponCard b{font-size:15px}.couponCard .cnt{float:right;background:rgba(255,255,255,.75);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
-.banner{background:#fdf0d5;border:1px solid #f3d492;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:700}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#3a3049;color:#fff;padding:11px 18px;border-radius:99px;z-index:50;max-width:92vw;text-align:center}
-.modal{position:fixed;inset:0;background:rgba(58,48,73,.45);display:grid;place-items:center;z-index:40;padding:16px}
-.modalbox{background:#fff;border-radius:24px;padding:22px;width:min(480px,100%);max-height:88dvh;overflow:auto}
-.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.word{background:#faf7ff;border:1px solid #f0e8f8;border-radius:16px;padding:15px;text-align:center}.word b{font-size:19px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:#efe9fb;color:#5b4b8a}.seg button.on{background:#8b7cc8;color:#fff}
-.logrow,.qrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3edfa;flex-wrap:wrap}
-.stars{font-size:28px;letter-spacing:3px;color:#f5b301}
-.parentHead{display:flex;gap:12px;align-items:center}.parentHead .ava{width:44px;height:44px;border-radius:50%;background:#fde3ea;display:grid;place-items:center;font-size:23px;flex:none}
-.bigApprove{width:100%;padding:15px;font-size:16px;border-radius:16px;background:linear-gradient(90deg,#f29bb4,#a68fd8);margin:10px 0}
-.qcard{background:#fff;border:1px solid #f0e8f8;border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 4px 16px rgba(120,90,160,.06)}
-@media(max-width:820px){.homeTop{grid-template-columns:1fr}.homeMid{grid-template-columns:1fr}}
-@media(max-width:640px){.loginbox{grid-template-columns:1fr}.loginleft{min-height:0}.loginleft img{max-height:240px}
-.missions{grid-template-columns:1fr 1fr;gap:2px 12px}.mission label{font-size:13px}
-.day{min-height:58px;font-size:9px;padding:3px}.wrap{padding:12px 10px 104px}h1{font-size:20px}
-.balances{justify-content:flex-start}.rdot{width:34px;height:34px}}
+body{font-family:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);min-height:100dvh;font-size:14px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;
+background:radial-gradient(circle,var(--dot) 1.4px,transparent 1.6px) 0 0/28px 28px var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #cdbcf0;outline-offset:2px}
+input,select,textarea{width:100%;min-width:0;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+textarea{height:auto;padding:11px 13px;resize:vertical}input::placeholder,textarea::placeholder{color:#a096ab}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1064px;margin:0 auto;padding:16px 16px 110px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:16px;box-shadow:var(--shadow)}
+.big{font-size:29px;font-weight:400;line-height:1.25}.t24{font-size:24px;font-weight:700;line-height:1.3}.t16{font-size:16px;font-weight:700}
+.mut{color:var(--mut);font-weight:500;font-size:13px}.sm{font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.g{flex:1;min-width:0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.two>.card{margin-top:0}.empty{text-align:center;color:var(--mut);padding:22px 0 18px}
+.btn{height:48px;padding:0 20px;border-radius:99px;font-weight:700;font-size:16px;white-space:nowrap;background:var(--pur);color:#fff;box-shadow:var(--shadow)}
+.btn.w{background:var(--card);color:var(--ink)}.btn.s{background:var(--soft);color:var(--ink);box-shadow:none}
+.btn.m{height:40px;font-size:13px;padding:0 14px}.btn.lil{background:var(--lil);color:var(--ink)}.btn.mint{background:var(--esther);color:var(--ink)}.btn.green{background:#bde3c6;color:#23512f}
+.link{color:var(--mut);font-weight:600;font-size:13px}.del{color:var(--red);font-weight:700;font-size:12px;padding:8px}
+.circ{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.circ.w{width:44px;height:44px;background:var(--card);box-shadow:var(--shadow)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ava{border-radius:50%;flex:none;display:grid;place-items:center;font-weight:700;overflow:hidden;color:#4a3a44;background:var(--card)}
+.ava img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.tape:before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:22px;margin-left:-46px;transform:rotate(-1.5deg);background:var(--tp,#d5c9f1);opacity:.85;z-index:1;border-radius:2px}
+.sync{display:flex;align-items:center;gap:10px;background:#fcebeb;color:#8f2f35;border-radius:20px;padding:8px 16px;min-height:54px;font-weight:700;font-size:13px;box-shadow:var(--shadow);margin-bottom:12px}
+.note{background:#fdf0d3;border-radius:16px;padding:12px 16px;font-weight:700;margin-top:12px}
+/* login */
+.login{min-height:100dvh;display:grid;grid-template-columns:1fr 1fr}
+.lleft{background:#f8bdc3;display:grid;place-items:center}.lleft img{width:min(400px,86%);display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 5%,#000 98%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.coin{width:14px;height:14px;border-radius:50%;background:#f0b93a;color:#6b4708;font-size:9.5px;line-height:14px;text-align:center}.bx{width:18px;height:18px;flex:none;border:1.6px solid #b1a5c4;border-radius:4px;background:#fff;color:#fff;font-size:12px;font-weight:900;line-height:15px;text-align:center}.bx.on{background:var(--pur);border-color:var(--pur)}
+.lright{display:flex;flex-direction:column;justify-content:center;padding:24px 36px;text-align:center}
+.lright h1{font-size:36px;font-weight:700;line-height:1.2}.lright>.mut{font-size:14px;font-weight:600;margin:8px 0 22px}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(448px,100%);margin:0 auto}
+.profile{background:var(--card);border:3px solid #e8def3;border-radius:28px;padding:15px 8px;box-shadow:var(--shadow)}
+.profile.sel{border-color:var(--pur)}.profile .ava{width:64px;height:64px;font-size:24px;margin:0 auto 8px}.profile b{display:block;font-size:20px;line-height:1.35}.profile .mut{font-size:12px;font-weight:600}
+.dots{font-size:24px;letter-spacing:10px;color:var(--pur);margin-top:14px;padding-left:10px}
+.pinpad{display:grid;grid-template-columns:repeat(3,68px);gap:8px;justify-content:center;margin-top:8px}.pinpad button{height:48px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:19px;font-weight:700}
+/* header */
+.hd{display:flex;gap:12px;align-items:flex-start;padding:0 4px}.hd h1{font-size:21px;font-weight:700;line-height:1.3}.hd>.ava{width:46px;height:46px;font-size:18px}
+.bal{display:flex;gap:6px;margin-top:6px;align-items:center}.pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:99px;padding:1px 12px;font-weight:700;font-size:12px;line-height:18px;white-space:nowrap}
+.pill.y{background:#fdf0d3;color:#7c5a10}.pill.p{background:#fae0ec;color:#99315f}.pill.big1{font-size:13px;padding:4px 10px}
+.stack{display:flex}.stack .ava{width:36px;height:36px;margin-left:-12px;border:2px solid var(--card);font-size:13px}.stack .ava:first-child{margin-left:0}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:20px}
+.flow{display:flex;overflow-x:auto;padding:16px 0 4px}.node{width:140px;flex:none;text-align:center;position:relative;padding:0 18px 0 0}
+.node .ic{width:54px;height:54px;border-radius:15px;margin:0 auto 8px;display:grid;place-items:center;font-size:24px;background:#fbe0ec}.node .ic.golf{background:#e1efd8}
+.node:not(:last-child):after{content:"";position:absolute;top:26px;right:-9px;width:36px;border-top:2px dashed #d6cdf0}
+.node b{display:block;line-height:1.25}.tags{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;line-height:18px;background:var(--soft)}
+.tag.n{font-size:12px}.tag i,.fil i,.leg i{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--c)}
+.alarm{display:flex;gap:12px;align-items:center;background:#f0e9fb;border-radius:16px;padding:12px 16px;margin-top:16px;max-width:430px}
+.sw{width:52px;height:36px;border-radius:99px;background:#d9d1e4;position:relative;flex:none}.sw:after{content:"";position:absolute;top:6px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}.sw.on{background:#a78bd8}.sw.on:after{left:24px}
+.ride{border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 4px 14px rgba(120,90,160,.08);display:grid;gap:8px;align-content:start}
+.ride h2{padding:3px 0}.ride summary{list-style:none;cursor:pointer;background:var(--soft);border-radius:12px;padding:13px 12px;font-weight:700;font-size:13px}.ride summary::-webkit-details-marker{display:none}
+.go{height:44px;border-radius:12px;background:#f0a6bd;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;width:100%}
+.dt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dt input{padding:0 8px;font-size:13px}
+.bar{height:6px;border-radius:99px;background:#f0e9f7;overflow:hidden;margin:14px 0 8px}.bar i{display:block;height:100%;background:var(--lil);border-radius:99px}
+.ms{display:flex;align-items:center;gap:9px;min-height:45px;padding:4px 5px;border-bottom:1px dashed var(--line)}
+.ms.core .nm{color:var(--red)}.ms .nm{font-weight:600;flex:1;min-width:0}.ms.done .nm{text-decoration:line-through;opacity:.5}.ms .won{color:#80601a;font-weight:700;font-size:12.5px;white-space:nowrap}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:none;padding:0;border:1.6px solid #b1a5c4;border-radius:4px;background:#fff;display:grid;place-items:center;cursor:pointer;margin:0}
+input[type=checkbox]:checked{background:var(--pur);border-color:var(--pur)}input[type=checkbox]:checked:after{content:"✓";color:#fff;font-size:12px;font-weight:900;line-height:1}
+.pend{font-size:11px;background:#fdf0d3;color:#7c5a10;border-radius:99px;padding:1px 8px;white-space:nowrap;font-weight:700}
+.wk{display:grid;grid-template-columns:repeat(7,36px);justify-content:space-between;margin-top:6px;text-align:center;font-size:11px;font-weight:600;color:var(--mut)}
+.wk .now{height:18px;display:block;color:var(--pur);font-weight:700;font-size:10.5px;line-height:18px;border-radius:99px;margin-bottom:6px}.wk .now.on{background:#ece4fa}
+.wk .o{width:36px;height:36px;border-radius:50%;border:2px solid #e6def2;display:grid;place-items:center;margin-bottom:6px;background:var(--card);font-weight:700;color:#fff}
+.wk .o.t{border-color:#a78bd8}.wk .o.t:after{content:"";width:10px;height:10px;border-radius:50%;background:#a78bd8}.wk .o.ok{background:#a78bd8;border-color:#a78bd8}.wk .o.ok:after{content:"✓";width:auto;height:auto;background:none}
+.cp{display:flex;align-items:center;gap:10px;border-radius:16px;padding:13px 14px;background:#efebf9}.cp:nth-child(2n){background:#fbe9ea}
+/* schedule */
+.leg{display:flex;gap:12px;margin-top:10px;font-size:12px;font-weight:600;color:var(--mut)}.leg i{border-radius:3px;margin-right:6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);margin-top:10px;box-shadow:var(--shadow)}
+.dow{text-align:center;font-size:12px;font-weight:700;padding:7px 0;color:var(--mut)}
+.day{min-height:122px;border-top:1px solid var(--line);border-left:1px solid var(--line);padding:6px;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+.day:nth-child(7n+1){border-left:0}.day>b{font-size:13px;padding:0 4px;line-height:20px;align-self:flex-start}.day.out{background:#fdfaf2}.day.out>*{opacity:.45}
+.sun>b,.dow.sun{color:var(--red)}.sat>b,.dow.sat{color:#6e9ac4}.day.sel{background:var(--soft);box-shadow:inset 0 0 0 2px var(--pur)}.day.today>b{background:#f6cd82;border-radius:99px;color:var(--ink)}
+.ev{display:block;border-radius:6px;padding:1px 6px;font-size:11px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#efeaf9}.ev.e{background:#e3f4ee}.ev.m{background:#fce6ee}.ev.d{background:#e2f0fa}
+.fils{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fil{height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);font-weight:700;font-size:12.5px;display:inline-flex;gap:7px;align-items:center;background:var(--card)}.fil.on{background:var(--pur);color:#fff;border-color:var(--pur)}.fil.on2{background:#fce6ee;border-color:#dd7d9f}
+.er{display:flex;align-items:center;gap:8px;border-bottom:1px dashed var(--line);padding:7px 4px}.er .tm{width:48px;text-align:right;font-weight:700;font-size:13.5px;line-height:1.35}.er .bl{width:4px;align-self:stretch;border-radius:4px;background:var(--c)}
+.add{display:flex;gap:8px;margin-top:12px}.add input{flex:1;height:48px;border-radius:99px;font-size:16px;padding:0 17px;box-shadow:var(--shadow)}
+details.card>summary{cursor:pointer;list-style:none;font-size:19px}details.card>summary::-webkit-details-marker{display:none}
+/* mission + wallet */
+.kids{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kid{height:48px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:var(--shadow)}.kid .ava{width:32px;height:32px}
+.kid.on.grace{background:#e6e0ea;border-color:var(--grace)}.kid.on.esther{background:#d0dcd6;border-color:var(--esther)}
+.soft{background:var(--soft);border-radius:18px;padding:14px}.mg{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.step{width:32px;height:36px;border-radius:99px;background:#f8f4fb;font-weight:700}.step.on{background:var(--lil)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.four button{height:44px;border-radius:99px;background:var(--soft);font-weight:700;font-size:13px;box-shadow:var(--shadow)}
+.words{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}.word{background:var(--soft);border-radius:16px;padding:10px 8px;text-align:center}.word b{display:block;font-size:19px;line-height:1.5}
+.wbox{border:3px solid #e3daf4;border-radius:26px;padding:20px 16px 16px;margin-top:16px;position:relative}
+.bank{border-width:3px;padding:22px 20px}.money{font-size:46px;font-weight:700;line-height:1.25}
+/* parent */
+.li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.li:last-child{border-bottom:0}.off{opacity:.45}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}.seg3 button{height:44px;border-radius:99px;border:2px solid #e6def2;font-weight:700}.seg3 .on{background:var(--pur);border-color:var(--pur);color:#fff}
+.fld{font-size:12px;font-weight:700;display:grid;gap:4px}.pf{background:var(--soft)}.side{width:44px;height:44px;border-radius:12px;border:2px solid #e6def2;background:var(--card);font-weight:700;font-size:16px}.side.on{background:#e3d9f3;border-color:var(--lil)}
+.memos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.memos .card{white-space:pre-wrap}
+/* chrome */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{width:131px;height:58px;border-radius:18px;color:var(--mut);font-size:11.5px;font-weight:700;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}.tabs svg{width:21px!important;height:21px!important}.tabs .on{color:var(--pur);background:#f1edf5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;z-index:50;max-width:92vw;text-align:center;font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(58,48,73,.45);display:grid;place-items:center;z-index:40;padding:16px}.mbox{background:var(--card);border-radius:24px;padding:22px;width:min(480px,100%);max-height:88dvh;overflow:auto;display:grid;gap:10px}
+.days7{display:flex;gap:5px}.days7 button{flex:1;height:40px;border-radius:12px;background:var(--soft);font-weight:700}.days7 .on{background:var(--pur);color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.memos{grid-template-columns:1fr}.words{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media(max-width:640px){.login{grid-template-columns:1fr;grid-template-rows:auto 1fr}.lleft img{width:min(300px,76%)}.lright{padding:20px 16px;justify-content:flex-start}.lright h1{font-size:29px}
+.wrap{padding:12px 10px 100px}.two,.mg{grid-template-columns:minmax(0,1fr)}.card{padding:16px}.four{grid-template-columns:1fr 1fr}.hd{flex-wrap:wrap}.hd .acts{width:100%;justify-content:flex-end}
+.day{min-height:72px;padding:3px}.ev{font-size:9px;padding:0 3px;line-height:15px}.day>b{font-size:12px}.tabs button{flex:1;width:auto}.kid{font-size:14px}.t24{font-size:21px}.add{flex-wrap:wrap}.add input{flex:1 0 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><div id="app"></div>
 <script>
 "use strict";
@@ -101,11 +126,11 @@ const money=c=>"$"+(c/100).toFixed(2);
 function defaultState(){return{v:1,pins:{},seasonStart:null,coupleMemo:"",couponTypes:["면제권","간식구매권"],
 children:{grace:{stars:0,cents:0,goal:500,gitan:{level:"J",page:14,side:"a",pages:3},coupons:[],memo:""},
 esther:{stars:0,cents:0,goal:500,gitan:{level:"H",page:4,side:"a",pages:3},coupons:[],memo:""}},
-optional:{grace:[],esther:[]},days:{},pending:[],log:[],events:[],rides:[],rhythm:{grace:{},esther:{}},couponChoice:{},starChoice:{},hwNote:{grace:"",esther:""}}}
+optional:{grace:[],esther:[]},days:{},pending:[],log:[],events:[],rides:[],rhythm:{grace:{},esther:{}},couponChoice:{},starChoice:{},hwNote:{grace:"",esther:""},couponHidden:[],goalReq:{},repeats:[],evDone:{},paused:{},price:{},coreCents:10,trust:{grace:{on:false,since:null},esther:{on:false,since:null}},memos:[]}}
 function dayOf(S,date,child){S.days[date]=S.days[date]||{};S.days[date][child]=S.days[date][child]||{checks:{},approved:{},hw:[],extra:[],wordsDone:false,mode:"normal",photos:[]};return S.days[date][child]}
 function gitanRange(g){const faces=g.pages*2;let p=g.page,s=g.side==="a"?0:1;const start=g.level+" "+p+g.side;
 for(let i=1;i<faces;i++){s++;if(s>1){s=0;p++}}return start+"–"+p+(s?"b":"a")}
-function advanceGitan(g){let p=g.page,s=g.side==="a"?0:1;for(let i=0;i<g.pages*2;i++){s++;if(s>1){s=0;p++}}g.page=p;g.side=s?"b":"a"}
+function advanceGitan(g,n){let p=g.page,s=g.side==="a"?0:1;for(let i=0;i<(n||g.pages)*2;i++){s++;if(s>1){s=0;p++}}g.page=p;g.side=s?"b":"a"}
 function fixedEvents(dateStr){const d=new Date(dateStr+"T12:00:00"),dow=d.getDay(),out=[];
 const tut={1:[["esther","15:30"],["grace","16:30"]],3:[["esther","17:00"],["grace","18:00"]],6:[["esther","09:00"],["grace","10:00"]]};
 (tut[dow]||[]).forEach(([who,time])=>out.push({id:"tut"+dateStr+who,title:"영어과외",time,who:[who],cat:"과외"}));
@@ -128,7 +153,11 @@ return{who:who.length?[...new Set(who)]:["family"],cat,title}}
 function wordsFor(child,dateStr){const list=WORDS[child];const n=Math.floor(new Date(dateStr+"T12:00:00")/864e5);
 return Array.from({length:5},(_,i)=>list[(n*5+i)%list.length])}
 function coreDone(S,date,child){const d=dayOf(S,date,child);if(d.mode==="rest")return false;
-const slots=[!!d.approved.gitan,d.hw.some(h=>h.status==="approved"),!!(d.approved.school||d.approved.book)];
+const off=k=>!!(S.paused&&S.paused[child+":"+k]),slots=[];
+if(!off("gitan"))slots.push(!!d.approved.gitan);
+if(!off("hw"))slots.push(d.hw.some(h=>h.status==="approved"));
+if(!off("school")||!off("book"))slots.push(!!(d.approved.school||d.approved.book));
+if(!slots.length)return false;
 return d.mode==="light"?slots.some(Boolean):slots.every(Boolean)}
 function weekDates(dateStr){const d=new Date(dateStr+"T12:00:00");const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));
 return Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return todayStr(x)})}
@@ -142,7 +171,8 @@ c.cents+=p.cents||0;c.stars+=p.stars||0;
 if(p.kind==="hw"){const h=d.hw.find(x=>x.id===p.key);if(h)h.status="approved"}
 else if(p.kind==="extra"){const x=d.extra.find(x=>x.id===p.key);if(x)x.status="approved"}
 else d.approved[p.key]=true;
-if(p.key==="gitan")advanceGitan(c.gitan);
+if(p.key==="gitan")advanceGitan(c.gitan,d.gitanDone);
+if(S.trust[p.child]&&!S.trust[p.child].since)S.trust[p.child].since=Date.now();
 S.log.unshift({id:uid(),ts:Date.now(),child:p.child,title:p.title,cents:p.cents||0,stars:p.stars||0,
 date:p.date,key:p.key,kind:p.kind,cancelled:false,auto:!!byAuto});
 afterApprove(S,p.date,p.child);return true}
@@ -158,307 +188,297 @@ if(typeof module!=="undefined"&&module.exports){module.exports={defaultState,day
 </script>
 <script>
 "use strict";
-let S=defaultState(),me=null,tab="home",selChild="grace",knownUpdated=null,saving=false,dirty=false,pinTarget=null,pinBuf="",calMonth=todayStr().slice(0,7),wordStage=null;
+const IMG={grace:"data:image/jpeg;base64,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",esther:"data:image/jpeg;base64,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"},LOGO="data:image/webp;base64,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";
+let S=defaultState(),me=null,tab="home",selChild="grace",knownUpdated=null,saving=false,dirty=false,loaded=false,syncErr=false,rev=0,
+pinTarget=null,pinBuf="",calMonth=todayStr().slice(0,7),wordStage=null,homeDate=todayStr(),missionDate=todayStr(),selDate=todayStr(),
+fWho="all",fCat="all",logWho="all",modal=null;
 const $=id=>document.getElementById(id),app=$("app");
-const isParent=()=>me&&(me==="mom"||me==="dad");
+const KIDS=["grace","esther"],COL={grace:"var(--grace)",esther:"var(--esther)",mom:"var(--mom)",dad:"var(--dad)",family:"#f6cd82"};
+const isParent=()=>me==="mom"||me==="dad";
 const viewChild=()=>isParent()?selChild:me;
-function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+const whoName=w=>({grace:"Grace",esther:"Esther",mom:"엄마",dad:"아빠",family:"가족"}[w]||w);
+const I={home:'<path d="M3 11 12 3l9 8M5 10v10h14V10"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 2.5V6M16 2.5V6"/>',star:'<path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z"/>',wal:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M16 12h.01"/>',heart:'<path d="M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.500 2c0 6-8.500 11-8.500 11z"/>',l:'<path d="m14.500 6-6 6 6 6"/>',r:'<path d="m9.500 6 6 6-6 6"/>',pen:'<path d="m5 19 1-4L16.500 4.500l3 3L9 18z"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const ava=(id,size)=>`<span class="ava" style="${size?`width:${size}px;height:${size}px;font-size:${Math.round(size*.38)}px;`:""}${IMG[id]?"":"background:"+COL[id]}">${IMG[id]?`<img alt="" src="${IMG[id]}">`:whoName(id)[0]}</span>`;
+const shift=(ds,n)=>{const d=new Date(ds+"T12:00:00");d.setDate(d.getDate()+n);return todayStr(d)};
+const longDate=ds=>{const d=new Date(ds+"T12:00:00");return `${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`};
+const tag=(w,n)=>`<span class="tag ${n?"n":""}" style="--c:${COL[w]};background:${{grace:"#efeaf9",esther:"#e3f4ee",mom:"#fce6ee",dad:"#e2f0fa"}[w]||"#fdf0d3"}">${n?"<i></i>":""}${whoName(w)}</span>`;
+function toast(m){document.querySelectorAll(".toast").forEach(t=>t.remove());const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+
+/* ---- 연동 ---- */
 async function sbFetch(path,opt={}){const r=await fetch(SB_URL+"/rest/v1/"+path,{...opt,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(opt.headers||{})}});
 if(!r.ok)throw new Error("Supabase "+r.status);const tx=await r.text();return tx?JSON.parse(tx):null}
-async function loadRemote(){const rows=await sbFetch("grown_state?id=eq.1&select=data,updated_at");
-if(!rows.length){await sbFetch("grown_state",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({id:1,data:S})});return loadRemote()}
-knownUpdated=rows[0].updated_at;
-if(!rows[0].data||!rows[0].data.v){await saveRemote(true);return}
-S=Object.assign(defaultState(),rows[0].data);autoApprove();render()}
-async function saveRemote(force){if(saving){dirty=true;return}saving=true;
+async function loadRemote(quiet){const at=rev;const rows=await sbFetch("grown_state?id=eq.1&select=data,updated_at");
+if(!rows.length){await sbFetch("grown_state",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({id:1,data:S})});return loadRemote(quiet)}
+if(quiet&&(at!==rev||saving))return;
+const same=loaded&&!syncErr&&rows[0].updated_at===knownUpdated;knownUpdated=rows[0].updated_at;
+if(!same&&rows[0].data&&rows[0].data.v)S=Object.assign(defaultState(),rows[0].data);
+loaded=true;syncErr=false;
+if(!rows[0].data||!rows[0].data.v){await saveRemote(true);render();return}
+const auto=autoApprove();if(!same||auto)render()}
+async function saveRemote(force){if(!loaded)return;if(saving){dirty=true;return}saving=true;
 try{const body=JSON.stringify({data:S,updated_at:new Date().toISOString()});
 const q="grown_state?id=eq.1"+(!force&&knownUpdated?"&updated_at=eq."+encodeURIComponent(knownUpdated):"");
 const rows=await sbFetch(q,{method:"PATCH",headers:{Prefer:"return=representation"},body});
-if(!rows||!rows.length){toast("다른 기기에서 먼저 바꿨어요. 새로 불러올게요.");await loadRemote()}
-else knownUpdated=rows[0].updated_at;
-}catch(e){toast("저장 실패 — 인터넷 확인해주세요")}saving=false;
+if(!rows||!rows.length){dirty=false;toast("다른 기기에서 먼저 바꿨어요. 새로 불러올게요.");await loadRemote()}
+else{knownUpdated=rows[0].updated_at;if(syncErr){syncErr=false;render()}}
+}catch(e){syncErr=true;render()}saving=false;
 if(dirty){dirty=false;saveRemote()}}
-function mutate(fn){fn();render();saveRemote()}
-function autoApprove(){const cut=Date.now()-864e5;let changed=false;
-[...S.pending].filter(p=>p.ts<cut).forEach(p=>{if(approvePending(S,p.id,true))changed=true});
-if(changed)saveRemote()}
-setInterval(()=>{if(me&&!saving&&document.visibilityState==="visible")loadRemote().catch(()=>{})},12000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&me)loadRemote().catch(()=>{})});
+function syncNow(){if(!loaded)return boot();saveRemote()}
+function mutate(fn){if(!loaded)return toast("아직 연동 전이에요. 잠시 후 다시 해주세요");rev++;fn();render();saveRemote()}
+function autoApprove(){const cut=Date.now()-864e5;let ch=false;
+[...S.pending].filter(p=>p.ts<cut&&p.kind!=="extra").forEach(p=>{if(approvePending(S,p.id,true))ch=true});if(ch)saveRemote();return ch}
+const typing=()=>{const a=document.activeElement;return !!modal||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=="checkbox")||[...document.querySelectorAll("#app input:not([type=checkbox]),#app textarea")].some(e=>e.value!==e.defaultValue)};
+const poll=()=>{if(me&&!saving&&!syncErr&&!typing()&&document.visibilityState==="visible")loadRemote(true).catch(()=>{})};
+setInterval(poll,12000);document.addEventListener("visibilitychange",poll);
 function hashPin(p){let h=0;for(const c of p+"grown")h=(h*31+c.charCodeAt(0))>>>0;return String(h)}
-function render(){if(!me)return renderLogin();
-const child=viewChild(),c=S.children[child],date=todayStr(),d=dayOf(S,date,child);
-const meM=MEMBERS.find(m=>m.id===me);
-let h=`<div class="wrap"><div class="row" style="align-items:flex-start"><div class="greet grow"><div class="ava">${meM.icon}</div>
-<div><h1>안녕하세요, ${esc(meM.name)}</h1><div class="muted">${date} · 오늘도 차근차근, 함께 해요 ♡</div></div></div>
-<div class="balances"><span class="chip">⭐ ${c.stars}개</span><span class="chip pink">🐷 ${money(c.cents)}</span>
-<button class="ghost small" onclick="logout()">로그아웃</button></div></div>`;
-const soon=S.rides.filter(r=>r.date===date&&r.time).find(r=>{const t=new Date(date+"T"+r.time)-Date.now();return t>0&&t<=36e5});
-if(soon)h+=`<div class="banner">🔔 출발 30분 전 알림 — ${esc(soon.time)} ${esc(soon.from)} → ${esc(soon.to)} (담당 ${esc(soon.driver||"")})</div>`;
-if(isParent()&&S.pending.length)h+=`<div class="banner">승인 대기 ${S.pending.length}개가 있어요. 부모 탭에서 확인해주세요.</div>`;
-if(tab==="home")h+=homeHtml(child,date,d);
-else if(tab==="schedule")h+=scheduleHtml(date);
-else if(tab==="mission")h+=missionHtml(child,date,d,true);
-else if(tab==="wallet")h+=walletHtml(child);
-else if(tab==="parent"&&isParent())h+=parentHtml(date);
+
+/* ---- 공통 틀 ---- */
+function render(){if(!me)return renderLogin();const today=todayStr();
+let h=`<div class="wrap">`;
+if(syncErr)h+=`<div class="sync"><span class="g">연동 서버에 닿지 못했어요. 이 화면을 닫지 말고 다시 연동해 주세요.</span><button class="btn w m" onclick="syncNow()">지금 연동</button></div>`;
+const soon=nextDepart(today);
+if(soon)h+=`<div class="note" style="margin:0 0 12px">🔔 곧 출발해요 — ${esc(soon)}</div>`;
+if(tab==="home")h+=homeHtml(today);else if(tab==="schedule")h+=scheduleHtml(today);else if(tab==="mission")h+=missionTab();
+else if(tab==="wallet")h+=walletHtml(viewChild());else if(tab==="parent"&&isParent())h+=parentHtml(today);
 h+="</div>"+tabsHtml();
 const choice=S.couponChoice[me]||S.starChoice[me];
-if(choice&&!isParent())h+=`<div class="modal"><div class="modalbox"><h2>🎉 쿠폰을 골라주세요</h2>
-${S.couponTypes.map(t=>`<button style="display:block;width:100%;margin:8px 0" onclick="pickCoupon('${esc(t)}')">${esc(t)}</button>`).join("")}
-</div></div>`;
+if(modal)h+=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" role="dialog" aria-modal="true">${modal()}</div></div>`;
+else if(choice&&!isParent())h+=`<div class="modal"><div class="mbox"><h2 class="t24">🎉 쿠폰을 골라주세요</h2>${couponTypes().map(t=>`<button class="btn lil" onclick="pickCoupon(${S.couponTypes.indexOf(t)})">${esc(t)}</button>`).join("")}</div></div>`;
 app.innerHTML=h}
-function logout(){me=null;pinTarget=null;render()}
-function tabsHtml(){const t=[["home","🏠","홈"],["schedule","🗓️","일정"],["mission","✅","미션"],["wallet","👛","지갑"]];
-if(isParent())t.push(["parent","🌸","부모"]);
-return `<nav class="tabs">${t.map(([k,i,n])=>`<button class="${tab===k?"on":""}" onclick="tab='${k}';render()"><span class="ti">${i}</span>${n}</button>`).join("")}</nav>`}
-function childSeg(){if(!isParent())return"";return `<div class="seg" style="margin:10px 0">
-${["grace","esther"].map(k=>`<button class="${selChild===k?"on":""}" onclick="selChild='${k}';render()">${k==="grace"?"Grace":"Esther"}</button>`).join("")}</div>`}
-function eventsOn(date){const all=[...fixedEvents(date),...S.events.filter(e=>e.date===date)];
+function go(t){tab=t;wordStage=null;render();scrollTo(0,0)}
+function closeModal(){modal=null;render()}
+function logout(){me=null;pinTarget=null;modal=null;tab="home";render()}
+function tabsHtml(){const t=[["home","home","홈"],["schedule","cal","일정"],["mission","star","미션"],["wallet","wal","지갑"]];if(isParent())t.push(["parent","heart","부모"]);
+return `<nav class="tabs">${t.map(([k,i,n])=>`<button class="${tab===k?"on":""}" ${tab===k?'aria-current="page"':""} onclick="go('${k}')">${ic(i)}${n}</button>`).join("")}</nav>`}
+function kidsSeg(){return isParent()?`<div class="kids">${KIDS.map(k=>`<button class="kid ${k} ${selChild===k?"on":""}" onclick="selChild='${k}';wordStage=null;render()">${ava(k)}${whoName(k)}</button>`).join("")}</div>`:""}
+function navBtns(v,cls){return `<button class="circ ${cls}" aria-label="이전 날" onclick="${v}=shift(${v},-1);render()">${ic("l")}</button><button class="btn ${cls||"s"} m" onclick="${v}=todayStr();render()">오늘</button><button class="circ ${cls}" aria-label="다음 날" onclick="${v}=shift(${v},1);render()">${ic("r")}</button>`}
+
+/* ---- 일정 데이터 ---- */
+function repeatsOn(ds){const dow=new Date(ds+"T12:00:00").getDay();return S.repeats.filter(r=>r.dow.includes(dow)&&ds>=r.from).map(r=>({...r,rep:true,custom:true}))}
+function eventsOn(ds){const all=[...fixedEvents(ds).map(e=>({...e,rep:e.id.startsWith("tut")||e.id.startsWith("g")})),...repeatsOn(ds),...S.events.filter(e=>e.date===ds).map(e=>({...e,custom:true}))];
 const seen=new Map();all.forEach(e=>{const k=e.time+e.title;if(seen.has(k)){const o=seen.get(k);o.who=[...new Set([...o.who,...e.who])]}else seen.set(k,{...e,who:[...e.who]})});
 return[...seen.values()].sort((a,b)=>a.time.localeCompare(b.time))}
-const whoName=w=>({grace:"Grace",esther:"Esther",mom:"엄마",dad:"아빠",family:"가족"}[w]||w);
-function homeHtml(child,date,d){const evs=eventsOn(date);const c=S.children[child];
-const ride=S.rides.filter(r=>r.date===date);
-return `<div class="homeTop" style="margin-top:14px"><div>
-<div class="card"><div class="row"><h2 class="grow">오늘의 가족 스케줄</h2>
-<button class="ghost small" onclick="tab='schedule';render()">전체 보기 ›</button></div>
-<div class="flow">
-${evs.length?evs.map(e=>`<div class="node"><div class="ic">${e.cat==="골프"?"⛳":e.cat==="과외"?"📖":e.cat==="학교행사"?"🏫":"🗓️"}</div>
-<b>${esc(e.title)}</b><div class="muted">${esc(e.time)}<br>${e.who.map(whoName).join(" · ")}</div></div>`).join(""):'<p class="muted">오늘 일정이 없어요</p>'}
-</div></div>
-<div class="alarmbar"><span style="font-size:20px">🔔</span><div class="grow"><b>출발 알림</b>
-<div class="muted">30분 전 · 출발 준비</div></div>
-<button class="switch" aria-label="출발 알림" onclick="this.classList.toggle('off');toast(this.classList.contains('off')?'알림 껐어요':'알림 켰어요')"></button></div>
-</div>
-<div class="card ride"><div class="caric">🚗</div><h2>라이드 요청</h2><div class="stack">
-<input id="rFrom" placeholder="📍 어디서"><input id="rTo" placeholder="📍 어디로">
-<input id="rTime" type="time"></div>
-<details style="margin-top:8px"><summary class="muted">담당·메모</summary><div class="stack" style="margin-top:8px">
-<select id="rDriver">${["엄마","아빠","큰엄마","큰아빠","할머니","할아버지","기타"].map(x=>`<option>${x}</option>`).join("")}</select>
-<input id="rMemo" placeholder="메모"></div></details>
-<button class="pink" style="margin-top:10px" onclick="addRide()">차량 요청하기 →</button>
-${ride.map(r=>`<div class="logrow"><span class="grow">${esc(r.time)} ${esc(r.from)} → ${esc(r.to)} · ${esc(r.driver||"")}</span>
-<button class="ghost small" onclick="delRide('${r.id}')">삭제</button></div>`).join("")}</div></div>
-<div class="homeMid"><div>${missionHtml(child,date,d,false)}</div>
-<div><div class="card">${rhythmHtml(child,date)}</div>
-<div class="card"><div class="row"><h2 class="grow">쿠폰 지갑</h2>
-<span class="muted">보유 ${c.coupons.filter(x=>x.status!=="used").length}장</span></div>
-${couponCards(child)}</div></div></div>`}
-function rhythmHtml(child,date){const wk=weekDates(date);const cnt=wk.filter(x=>S.rhythm[child][x]).length;
-return `<div class="row"><h2 class="grow">주간 리듬</h2><span class="muted">이번 주 ›</span></div>
-<div class="dots7">${wk.map((x,i)=>`<div style="text-align:center;flex:1">
-<div class="rdot ${S.rhythm[child][x]?"on":""} ${i===1?"pinkdot":""} ${x===date?"today":""}">${S.rhythm[child][x]?"✓":""}</div>
-<div class="muted" style="margin-top:5px">${"월화수목금토일"[i]}</div></div>`).join("")}</div>
-<div class="rhythmNote">🌱 <b>${cnt}일 기록 중</b><div class="muted">주 5번 채우면 쿠폰 1장이 추가돼요</div></div>`}
-function couponCards(child){const c=S.children[child];const have=c.coupons.filter(x=>x.status!=="used");
-if(!have.length)return `<div class="couponGrid">${S.couponTypes.map(t=>
-`<div class="couponCard"><span class="cnt">0장</span><b>${t==="면제권"?"🛡️":t==="간식구매권"?"🍪":"🎟️"} ${esc(t)}</b>
-<div class="muted">미션 완료하면 받아요</div></div>`).join("")}</div>`;
-const by={};have.forEach(x=>by[x.type]=(by[x.type]||0)+1);
-return `<div class="couponGrid">${Object.entries(by).map(([t,n])=>
-`<div class="couponCard"><span class="cnt">${n}장</span><b>${t==="면제권"?"🛡️":t==="간식구매권"?"🍪":"🎟️"} ${esc(t)}</b>
-<div class="muted">지갑에서 사용 요청</div></div>`).join("")}</div>`}
-function addRide(){const from=$("rFrom").value.trim(),to=$("rTo").value.trim(),time=$("rTime").value;
-if(!from||!to||!time)return toast("어디서·어디로·시간을 넣어주세요");
-mutate(()=>S.rides.push({id:uid(),date:todayStr(),from,to,time,driver:$("rDriver")?.value||"엄마",memo:$("rMemo")?.value||""}))}
+const plus60=t=>{const[h,m]=t.split(":").map(Number);return String((h+1)%24).padStart(2,"0")+":"+String(m).padStart(2,"0")};
+const endOf=e=>e.end||(!e.custom&&(e.cat==="과외"||e.title.startsWith("골프레슨"))?plus60(e.time):"");
+const CAT={학교:"🏫",학교행사:"🎒",과외:"📖",학원:"✏️",골프:"⛳",가족행사:"🏠",병원:"🏥"};
+const alarmOn=()=>localStorage.getItem("grown_alarm")!=="off";
+const mins=t=>{const[h,m]=t.split(":").map(Number);return h*60+m},hm=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+function nextDepart(today){if(!alarmOn())return"";const n=new Date(),now=n.getHours()*60+n.getMinutes();
+const all=[...S.rides.filter(r=>r.date===today&&r.time).map(r=>({t:r.time,x:`${r.from} → ${r.to} (담당 ${r.driver||"미정"})`})),...eventsOn(today).map(e=>({t:e.time,x:e.title}))].sort((a,b)=>a.t.localeCompare(b.t));
+const s=all.find(r=>mins(r.t)>=now&&mins(r.t)-now<=30);return s?`${s.t} ${s.x}`:""}
+
+/* ---- 홈 ---- */
+function homeHtml(today){const evs=eventsOn(homeDate),kids=isParent()?KIDS:[me],rides=S.rides.filter(r=>r.date===homeDate),first=evs.find(e=>e.time);
+return `<div class="hd">${ava(me)}<div class="g"><h1>안녕하세요, ${whoName(me)}님</h1><div class="mut">오늘도 차근차근, 함께 해요 ♡</div>
+${kids.map(k=>`<div class="bal"><span class="pill" style="background:${COL[k]};width:62px">${whoName(k)}</span><span class="pill y">⭐ ${S.children[k].stars}</span><span class="pill y"><span class="coin">$</span>${money(S.children[k].cents)}</span></div>`).join("")}</div>
+<div class="row acts">${isParent()?`<button class="circ w" aria-label="승인 대기 ${S.pending.length}개" style="position:relative" onclick="go('parent')">🔔${S.pending.length?`<span class="pill p" style="position:absolute;top:-5px;right:-5px;padding:0 6px">${S.pending.length}</span>`:""}</button>`:""}
+<span class="stack">${MEMBERS.map(m=>ava(m.id)).join("")}</span><button class="btn w m" onclick="logout()">로그아웃</button></div></div>
+<div class="card" style="margin-top:12px"><div class="hero"><div><div class="row"><div class="g"><h2 class="t16">오늘의 가족 스케줄</h2><div class="mut sm">${longDate(homeDate)}${homeDate===today?" · 오늘":""}</div></div>
+${navBtns("homeDate","")}<button class="link" style="padding:8px 0 8px 6px" onclick="selDate=homeDate;calMonth=homeDate.slice(0,7);go('schedule')">전체 보기 ›</button></div>
+<div class="flow">${evs.map(e=>`<div class="node"><div class="ic ${e.cat==="골프"?"golf":""}">${CAT[e.cat]||"🗓️"}</div><b>${esc(e.title)}</b><div class="mut sm">${esc(e.time)}${endOf(e)?" – "+esc(endOf(e)):""}</div><div class="tags">${e.who.map(w=>tag(w)).join("")}<span class="tag" style="color:var(--mut)">${esc(e.cat)}</span></div></div>`).join("")||'<p class="mut" style="padding:20px 0">이날은 일정이 없어요.</p>'}</div>
+<div class="alarm"><span style="font-size:19px">🔔</span><div class="g"><b>출발 알림</b><div class="mut sm">30분 전${first?` · ${hm(Math.max(0,mins(first.time)-30))} 출발 준비 (${esc(first.title)})`:" · 이 화면을 열어 두면 알려줘요"}</div></div>
+<button class="sw ${alarmOn()?"on":""}" role="switch" aria-checked="${alarmOn()}" aria-label="출발 알림" onclick="localStorage.setItem('grown_alarm',alarmOn()?'off':'on');render()"></button></div></div>
+<div class="ride"><h2 class="t16">🚗 라이드 요청</h2><input id="rFrom" aria-label="어디서" placeholder="📍 어디서"><input id="rTo" aria-label="어디로" placeholder="🏁 어디로">
+<div class="dt"><input id="rDate" aria-label="날짜" type="date" value="${homeDate}"><input id="rTime" aria-label="출발 시간" type="time"></div>
+<details><summary>담당 · 메모</summary><div style="display:grid;gap:8px;margin-top:8px"><select id="rDriver" aria-label="담당">${["엄마","아빠","큰엄마","큰아빠","할머니","할아버지","기타"].map(x=>`<option>${x}</option>`).join("")}</select><input id="rMemo" aria-label="메모" placeholder="메모"></div></details>
+<button class="go" onclick="addRide()"><span>차량 요청하기</span><span>→</span></button>
+${rides.map(r=>`<div class="li" style="padding:4px 0"><span class="g sm"><b>${esc(r.time)}</b> ${esc(r.from)} → ${esc(r.to)} · ${esc(r.driver||"")}${r.memo?" · "+esc(r.memo):""}</span><button class="del" onclick="delRide('${esc(r.id)}')">삭제</button></div>`).join("")}</div></div></div>
+<div class="${kids.length>1?"two":""}" style="margin-top:14px">${kids.map(k=>homeMission(k,today)).join("")}</div>
+<div class="${kids.length>1?"two":""}" style="margin-top:14px">${kids.map(k=>`<div class="card" ${kids.length>1?"":'style="margin-top:0"'}>${couponWallet(k,`쿠폰 지갑 <span class="mut sm">${whoName(k)}</span>`)}</div>`).join("")}</div>`}
+function homeMission(k,date){const d=dayOf(S,date,k),items=missionItems(k,date,d),st=i=>itemState(k,date,d,i),by=f=>{const v=items.filter(f).map(st);return v.includes("done")?"done":v.includes("pending")?"pending":"todo"},sb=[["school","학교숙제"],["book","영어책 30분"]].filter(x=>!paused(k,x[0])),core=[];
+if(!paused(k,"gitan"))core.push(["기탄",by(i=>i.key==="gitan")]);if(!paused(k,"hw"))core.push(["과외숙제",by(i=>i.kind==="hw")]);if(sb.length)core.push([sb.map(x=>x[1]).join(" · "),by(i=>i.key==="school"||i.key==="book")]);
+const slots=core,done=core.filter(x=>x[1]==="done").length;
+return `<div class="card" style="margin-top:0"><div class="row"><h2 class="t16 g">${whoName(k)} 미션</h2><span class="pill p">${done} / ${core.length} 완료</span><button class="link" style="padding:6px 8px" onclick="selChild='${k}';missionDate=todayStr();go('mission')">미션 하기 ›</button></div>
+<div class="bar"><i style="width:${core.length?done/core.length*100:0}%"></i></div>${modeNote(d)}
+${slots.map(([n,s])=>`<button class="ms core ${s==="done"?"done":""}" style="width:100%;text-align:left" onclick="selChild='${k}';missionDate=todayStr();go('mission')"><span class="bx ${s!=="todo"?"on":""}">${s!=="todo"?"✓":""}</span><span class="nm">${n}</span>${s==="pending"?'<span class="pend">승인대기</span>':""}</button>`).join("")||'<p class="empty">오늘은 핵심 미션이 없어요.</p>'}<div style="margin-top:14px">${rhythm(k,date)}</div></div>`}
+const modeNote=d=>d.mode==="normal"?"":`<div class="note" style="margin:8px 0">${d.mode==="light"?"가벼운날 — 핵심 1개만 해도 완료예요":"쉬는날 — 오늘은 쉬어요"}</div>`;
+function rhythm(k,date){const wk=weekDates(date),cnt=wk.filter(x=>S.rhythm[k][x]).length,t=todayStr();
+return `<div class="row"><h3 class="g" style="font-size:15px">주간 리듬</h3><span class="mut sm">이번 주 ${cnt}/5일${cnt<5?` · ${5-cnt}일 더`:" · 달성!"}</span></div>
+<div class="wk">${wk.map((x,i)=>`<div><span class="now ${x===t?"on":""}">${x===t?"오늘":""}</span><div class="o ${S.rhythm[k][x]?"ok":x===t?"t":""}"></div>${"월화수목금토일"[i]}</div>`).join("")}</div>`}
+const couponTypes=()=>{const v=S.couponTypes.filter(t=>!S.couponHidden.includes(t));return v.length?v:S.couponTypes};
+function couponWallet(k,title){const c=S.children[k],have=c.coupons.filter(x=>x.status!=="used"),left=Math.max(0,50-c.stars);
+return `<div class="row"><h2 class="g" style="font-size:15px">${title}</h2><span class="pill y big1">⭐ 별 ${c.stars}개</span><button class="link sm" onclick="selChild='${k}';go('wallet')">보유 ${have.length}장 ›</button></div>
+<div class="bar" style="margin:10px 0 6px"><i style="width:${Math.min(100,c.stars*2)}%"></i></div><div class="mut sm">별 50개 = 쿠폰 1장 · ${left?left+"개 더 모으면 교환할 수 있어요":"지금 교환할 수 있어요"}</div>
+${have.length?`<div style="display:grid;gap:8px;margin-top:12px">${have.map(x=>`<div class="cp"><div class="g"><b>${esc(x.type)}</b><div class="mut sm">${new Date(x.expires).toLocaleDateString("ko-KR")}까지${x.status==="usePending"?" · 사용 승인대기":""}</div></div>${x.status==="have"&&tab==="wallet"?`<button class="btn w m" onclick="useCoupon('${k}','${esc(x.id)}')">사용 요청</button>`:""}</div>`).join("")}</div>`:'<p class="mut" style="margin:14px 0 16px">아직 쿠폰이 없어요.</p>'}`}
+function addRide(){const v=i=>$(i).value.trim(),o={id:uid(),date:v("rDate"),from:v("rFrom"),to:v("rTo"),time:v("rTime"),driver:v("rDriver"),memo:v("rMemo")};
+if(!o.from||!o.to||!o.time||!o.date)return toast("어디서 · 어디로 · 시간을 넣어주세요");mutate(()=>S.rides.push(o));toast("라이드 요청했어요")}
 function delRide(id){mutate(()=>S.rides=S.rides.filter(r=>r.id!==id))}
-function missionItems(child,date,d){const c=S.children[child],items=[];
-items.push({key:"gitan",kind:"core",title:`기탄 (${gitanRange(c.gitan)})`,reward:"$0.10",cents:10,core:true,
-extra:`<span class="row" style="gap:4px"><button class="ghost small" onclick="gitanPages('${child}',-0.5)">−</button>${c.gitan.pages}장<button class="ghost small" onclick="gitanPages('${child}',0.5)">+</button></span>`});
-d.hw.forEach(h=>items.push({key:h.id,kind:"hw",title:h.title,reward:"$0.05",cents:5,core:true,status:h.status}));
-items.push({key:"school",kind:"core",title:"학교숙제",reward:"$0.10",cents:10,core:true});
-items.push({key:"book",kind:"core",title:"영어책 30분",reward:"$0.10",cents:10,core:true});
-items.push({key:"words",kind:"words",title:"오늘의 단어 5개",reward:"⭐1",stars:1});
-S.optional[child].forEach(o=>items.push({key:o.id,kind:"optional",title:o.title,reward:"⭐"+(o.stars||1),stars:o.stars||1}));
-d.extra.forEach(x=>items.push({key:x.id,kind:"extra",title:x.title,reward:"승인 시 결정",status:x.status}));
-return items}
-function itemState(child,date,d,it){if(it.kind==="hw"||it.kind==="extra")return it.status==="approved"?"done":it.status==="pending"?"pending":d.checks[it.key]?"pending":"todo";
-if(it.kind==="words")return d.wordsDone?"done":"todo";
-if(d.approved[it.key])return"done";if(S.pending.some(p=>p.child===child&&p.date===date&&p.key===it.key))return"pending";
-return d.checks[it.key]?"pending":"todo"}
-function missionHtml(child,date,d,full){const items=missionItems(child,date,d),wk=weekDates(date);
-let h=`<div class="card">${full?childSeg():""}<div class="row"><h2 class="grow">내 미션</h2>
-<span class="chip pink">${items.filter(i=>itemState(child,date,d,i)==="done").length} / ${items.length} 완료</span></div>`;
-if(d.mode!=="normal")h+=`<div class="banner">${d.mode==="light"?"가벼운날 — 핵심 1개만 해도 완료예요":"쉬는날 — 오늘은 쉬어요"}</div>`;
-const doneCnt=items.filter(i=>itemState(child,date,d,i)==="done").length;
-h+=`<div class="progress"><i style="width:${items.length?doneCnt/items.length*100:0}%"></i></div><div class="missions">${items.map(it=>{const st=itemState(child,date,d,it);
-return `<div class="mission ${it.core?"core":""} ${st==="done"?"done":""}">
-<input type="checkbox" ${st!=="todo"?"checked":""} ${st==="done"?"disabled":""} onchange="toggleMission('${child}','${it.key}','${it.kind}',this.checked)">
-<label>${esc(it.title)}</label>${it.extra||""}${st==="pending"?'<span class="pend">승인대기</span>':""}
-<span class="reward">${it.reward}</span></div>`}).join("")}</div>`;
-if(full)h+=`<div style="margin-top:16px">${rhythmHtml(child,date)}</div>`;
-if(full)h+=`<div class="row" style="margin-top:16px">
-<button class="ghost small" onclick="toggleBox('hwAddBox')">숙제추가</button>
-<button class="ghost small" onclick="toggleBox('extraBox')">승인대기추가</button>
-<button class="ghost small" onclick="toggleBox('noteBox')">과외알림장</button>
-<button class="ghost small" onclick="toggleBox('photoBox')">숙제사진올리기</button></div>
-<div id="hwAddBox" hidden style="margin-top:10px"><div class="row"><input id="hwAdd" class="grow" placeholder="숙제 제목 (쉼표로 여러 개)">
-<button onclick="addHw('${child}')">추가</button></div></div>
-<div id="extraBox" hidden style="margin-top:10px"><div class="row"><input id="extraTitle" class="grow" placeholder="한 일을 한 줄로">
-<button onclick="addExtra('${child}')">승인대기 올리기</button></div></div>
-<div id="noteBox" hidden style="margin-top:10px"><textarea id="hwNote" rows="2" placeholder="예: D1,D2,D3,영어단어 ICH">${esc(S.hwNote[child]||"")}</textarea>
-<button style="margin-top:8px" onclick="saveNote('${child}')">저장하고 잠그기</button>
-<span class="muted">쉼표마다 필수 숙제 체크박스, 항목당 $0.05</span></div>
-<div id="photoBox" hidden style="margin-top:10px"><div class="row">
-<select id="photoType" style="width:140px"><option>학교숙제</option><option>과외숙제</option></select>
-<input type="file" accept="image/*" class="grow" onchange="addPhoto('${child}',this)"></div>
-${d.photos.map(p=>`<div class="muted">📷 ${esc(p.type)} · ${esc(p.name)}</div>`).join("")}</div>
-${wordsHtml(child,date,d)}`;
-return h+"</div>"}
-function toggleBox(id){const e=$(id);e.hidden=!e.hidden;if(!e.hidden)e.querySelector("input,textarea")?.focus()}
-function gitanPages(child,delta){mutate(()=>{const g=S.children[child].gitan;g.pages=Math.max(0.5,Math.min(10,g.pages+delta))})}
-function toggleMission(child,key,kind,checked){const date=todayStr(),d=dayOf(S,date,child);
-if(kind==="words"){if(checked){wordStage="memorize";tab="mission";render()}return}
-const it=missionItems(child,date,d).find(x=>x.key===key);if(!it)return;
-mutate(()=>{if(checked){d.checks[key]=true;
-if(kind==="hw"){const h=d.hw.find(x=>x.id===key);if(h)h.status="pending"}
-if(kind==="extra"){const x=d.extra.find(x=>x.id===key);if(x)x.status="pending"}
-if(!S.pending.some(p=>p.child===child&&p.date===date&&p.key===key))
-S.pending.push({id:uid(),child,date,key,kind,title:it.title,cents:it.cents||0,stars:it.stars||0,ts:Date.now()});
-}else{delete d.checks[key];S.pending=S.pending.filter(p=>!(p.child===child&&p.date===date&&p.key===key));
-if(kind==="hw"){const h=d.hw.find(x=>x.id===key);if(h&&h.status==="pending")h.status="todo"}
-if(kind==="extra"){const x=d.extra.find(x=>x.id===key);if(x&&x.status==="pending")x.status="todo"}}})}
-function addHw(child){const v=$("hwAdd").value.trim();if(!v)return;const date=todayStr();
-mutate(()=>{const d=dayOf(S,date,child);v.split(",").map(x=>x.trim()).filter(Boolean)
-.forEach(t=>d.hw.push({id:uid(),title:t,status:"todo"}))})}
-function addExtra(child){const v=$("extraTitle").value.trim();if(!v)return;const date=todayStr();
-mutate(()=>{const d=dayOf(S,date,child),id=uid();d.extra.push({id,title:v,status:"pending"});
-S.pending.push({id:uid(),child,date,key:id,kind:"extra",title:v,cents:0,stars:0,ts:Date.now()})})}
-function saveNote(child){const v=$("hwNote").value.trim();const date=todayStr();
-mutate(()=>{S.hwNote[child]=v;const d=dayOf(S,date,child);
-v.split(",").map(x=>x.trim()).filter(Boolean).forEach(t=>{
-if(!d.hw.some(h=>h.title===t))d.hw.push({id:uid(),title:t,status:"todo"})})});
-toast("알림장 저장했어요")}
-function addPhoto(child,input){const f=input.files[0];if(!f)return;const date=todayStr(),type=$("photoType").value;
-mutate(()=>dayOf(S,date,child).photos.push({type,name:f.name}));toast("사진 이름만 기록했어요")}
-function wordsHtml(child,date,d){const ws=wordsFor(child,date);
-if(d.wordsDone)return `<div class="card" style="margin:14px 0 0"><h3>오늘의 단어 ✓ 완료</h3></div>`;
-if(wordStage==="test")return `<div class="card" style="margin:14px 0 0"><h3>스펠링 쓰기</h3>
-<div class="wordgrid">${ws.map(([w,m],i)=>`<div class="word"><b>${esc(m)}</b>
-<input id="wq${i}" placeholder="영어로 쓰기" autocomplete="off" style="margin-top:8px"></div>`).join("")}</div>
-<button style="margin-top:12px" onclick="submitWords('${child}')">제출</button></div>`;
-return `<div class="card" style="margin:14px 0 0"><h3>오늘의 단어 5개</h3>
-<div class="wordgrid">${ws.map(([w,m])=>`<div class="word"><b>${esc(w)}</b><div class="muted">${esc(m)}</div></div>`).join("")}</div>
-<button style="margin-top:12px" onclick="wordStage='test';render()">다 외웠어요 · 퀴즈</button>
-<span class="muted">안 해도 불이익 없어요</span></div>`}
-function submitWords(child){const date=todayStr(),ws=wordsFor(child,date);
-const wrong=ws.filter(([w],i)=>($("wq"+i).value.trim().toLowerCase()!==w));
-if(wrong.length)return toast("틀린 단어가 "+wrong.length+"개 있어요. 다시 봐주세요");
-wordStage=null;mutate(()=>{const d=dayOf(S,date,child);if(d.wordsDone)return;d.wordsDone=true;
-S.children[child].stars+=1;S.log.unshift({id:uid(),ts:Date.now(),child,title:"오늘의 단어",cents:0,stars:1,date,key:"words",kind:"words",cancelled:false});
-afterApprove(S,date,child)});toast("통과! ⭐1 지급됐어요")}
-function pickCoupon(type){const child=me;mutate(()=>{const c=S.children[child];
-if(S.starChoice[child]&&!S.couponChoice[child])c.stars-=50;
-delete S.couponChoice[child];delete S.starChoice[child];
-c.coupons.push({id:uid(),type,issued:Date.now(),expires:Date.now()+14*864e5,status:"have"})})}
-</script>
-<script>
-"use strict";
-function scheduleHtml(date){const[y,m]=calMonth.split("-").map(Number);
-const first=new Date(y,m-1,1),start=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();
-let cells="월화수목금토일".split("").map(x=>`<div class="dow">${x}</div>`).join("");
-for(let i=0;i<start;i++)cells+="<div></div>";
-for(let dd=1;dd<=days;dd++){const ds=`${y}-${String(m).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
-cells+=`<div class="day ${ds===date?"today":""} ${new Date(ds+"T12:00:00").getDay()===0?"sun":""}"><b>${dd}</b>${eventsOn(ds).map(e=>
-`<span class="ev ${e.cat==="골프"?"green":e.cat==="과외"?"pink":"cream"}">${esc(e.time)} ${esc(e.title)}</span>`).join("")}</div>`}
-return `<div class="card"><div class="row"><button class="ghost small" onclick="moveMonth(-1)">‹</button>
-<h2 class="grow" style="text-align:center">${y}년 ${m}월</h2>
-<button class="ghost small" onclick="moveMonth(1)">›</button></div><div class="cal">${cells}</div></div>
-<div class="card"><h2>일정 추가</h2><div class="row"><input id="evText" class="grow" placeholder="예: g,e 골프레슨 / g 친구 집방문" oninput="evPreview()">
-<input id="evDate" type="date" value="${date}" style="width:160px"><input id="evTime" type="time" value="15:00" style="width:130px"></div>
-<div id="evPrev" class="muted" style="margin:8px 0"></div><button onclick="addEvent()">추가</button>
-${S.events.filter(e=>e.date>=date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>
-`<div class="logrow"><span class="grow">${esc(e.date)} ${esc(e.time)} ${esc(e.title)} · ${e.who.map(whoName).join("·")} · ${esc(e.cat)}</span>
-<button class="ghost small" onclick="delEvent('${e.id}')">삭제</button></div>`).join("")}</div>`}
-function moveMonth(n){let[y,m]=calMonth.split("-").map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}
-calMonth=y+"-"+String(m).padStart(2,"0");render()}
-function evPreview(){const v=$("evText").value;if(!v.trim()){$("evPrev").textContent="";return}
-const c=classify(v);$("evPrev").textContent=`미리보기: ${c.title} · ${c.who.map(whoName).join("·")} · ${c.cat}`}
-function addEvent(){const v=$("evText").value.trim();if(!v)return;const c=classify(v);
-mutate(()=>S.events.push({id:uid(),date:$("evDate").value,time:$("evTime").value,...c}))}
-function delEvent(id){mutate(()=>S.events=S.events.filter(e=>e.id!==id))}
-function walletHtml(child){const c=S.children[child];
-return `<div class="card">${childSeg()}<h2>${child==="grace"?"Grace":"Esther"} 지갑</h2>
-<div class="row"><span class="chip pink" style="font-size:18px">🐷 ${money(c.cents)}</span>
-<span class="muted">목표 ${money(c.goal)}</span></div>
-<div style="background:#f1ebfa;border-radius:99px;height:14px;margin:12px 0;overflow:hidden">
-<div style="height:100%;width:${Math.min(100,c.cents/c.goal*100)}%;background:#f2a7bb"></div></div>
-<div class="stars">${"★".repeat(Math.min(10,c.stars))}${"☆".repeat(Math.max(0,10-Math.min(10,c.stars)))}</div>
-<b>별 ${c.stars}개</b> <span class="muted">50개 모으면 쿠폰</span>
-<h3 style="margin-top:18px">쿠폰 지갑</h3>
-${c.coupons.filter(x=>x.status!=="used").length?c.coupons.filter(x=>x.status!=="used").map(x=>
-`<div class="logrow"><span class="grow">🎟️ ${esc(x.type)} <span class="muted">${new Date(x.expires).toLocaleDateString("ko-KR")}까지${x.status==="usePending"?" · 사용 승인대기":""}</span></span>
-${x.status==="have"?`<button class="small" onclick="useCoupon('${child}','${x.id}')">사용 요청</button>`:""}</div>`).join("")
-:'<p class="muted">쿠폰이 없어요</p>'}
-<h3 style="margin-top:18px">메모</h3><textarea id="childMemo" rows="3">${esc(c.memo||"")}</textarea>
-<button style="margin-top:8px" onclick="saveMemo('${child}')">메모 저장</button></div>`}
-function useCoupon(child,id){mutate(()=>{const x=S.children[child].coupons.find(x=>x.id===id);if(x)x.status="usePending"})}
-function saveMemo(child){const v=$("childMemo").value;mutate(()=>S.children[child].memo=v);toast("저장했어요")}
-function parentHtml(date){const pend=[...S.pending].sort((a,b)=>a.ts-b.ts);
-const couponReqs=["grace","esther"].flatMap(ch=>S.children[ch].coupons.filter(x=>x.status==="usePending").map(x=>({ch,x})));
-return `<div class="card"><div class="parentHead"><div class="ava">🐷</div><div class="grow">
-<h2 style="margin:0">오늘의 승인 큐 <span class="chip pink">${pend.length}건 대기 중</span></h2>
-<div class="muted">${date} 기준 · 마감 임박순</div></div></div>
-${pend.length?`<button class="bigApprove" onclick="approveAll()">${pend.length}건 전체 승인하기 ✓</button>`:""}
-${pend.map(p=>`<div class="qrow qcard"><span class="grow"><b>${whoName(p.child)}</b> ${esc(p.title)}
-<span class="muted">${p.cents?money(p.cents):p.stars?"⭐"+p.stars:"보상 미정"}</span></span>
-${p.kind==="extra"?`<input id="rw-${p.id}" type="number" placeholder="센트" style="width:90px">
-<input id="rs-${p.id}" type="number" placeholder="별" style="width:70px">`:""}
-<button class="small" onclick="approveOne('${p.id}')">승인</button>
-<button class="ghost small" onclick="rejectOne('${p.id}')">반려</button></div>`).join("")||'<p class="muted">대기 중인 게 없어요</p>'}
-${couponReqs.map(({ch,x})=>`<div class="qrow"><span class="grow">🎟️ ${whoName(ch)} ${esc(x.type)} 사용 요청</span>
-<button class="small" onclick="couponDecision('${ch}','${x.id}',true)">승인</button>
-<button class="ghost small" onclick="couponDecision('${ch}','${x.id}',false)">반려</button></div>`).join("")}</div>
-<div class="card"><h2>🏝️ 8주 시즌 · 오늘 모드</h2>
-<div class="muted" style="margin-bottom:10px">${S.seasonStart?"시즌 진행 중 · 별을 모아 섬을 키워요":"시즌을 시작하면 8주 리듬이 시작돼요"}</div>${["grace","esther"].map(ch=>{const d=dayOf(S,date,ch);
-return `<div class="row" style="margin:8px 0"><b style="width:64px">${whoName(ch)}</b><div class="seg">
-${[["normal","보통날"],["light","가벼운날"],["rest","쉬는날"]].map(([k,n])=>
-`<button class="${d.mode===k?"on":""}" onclick="setMode('${ch}','${k}')">${n}</button>`).join("")}</div></div>`}).join("")}
-<div class="row" style="margin-top:12px"><span class="grow">${S.seasonStart?"시즌 시작: "+esc(S.seasonStart):"시즌 아직 시작 전"}</span>
-<button onclick="mutate(()=>S.seasonStart=todayStr())">시즌 시작</button></div>
-<h3 style="margin-top:16px">선택 미션 추가</h3><div class="row">
-<select id="optChild" style="width:110px"><option value="grace">Grace</option><option value="esther">Esther</option></select>
-<input id="optTitle" class="grow" placeholder="예: 이불개기"><input id="optStars" type="number" value="1" style="width:70px">
-<button onclick="addOptional()">추가</button></div>
-${["grace","esther"].flatMap(ch=>S.optional[ch].map(o=>`<div class="logrow"><span class="grow">${whoName(ch)} · ${esc(o.title)} ⭐${o.stars}</span>
-<button class="ghost small" onclick="delOptional('${ch}','${o.id}')">삭제</button></div>`)).join("")}</div>
-<div class="card"><h2>보상 로그</h2>
-${S.log.slice(0,60).map(l=>`<div class="logrow" style="${l.cancelled?"opacity:.5":""}">
-<span class="grow">${new Date(l.ts).toLocaleString("ko-KR")} · <b>${whoName(l.child)}</b> ${esc(l.title)}
-${l.cents?money(l.cents):""}${l.stars?"⭐"+l.stars:""}${l.cancelled?' <span class="pend">취소됨</span>':""}</span>
-${l.cancelled?"":`<button class="ghost small" onclick="if(confirm('취소하면 보상 회수하고 미션이 안 한 상태로 돌아가요'))mutate(()=>cancelLog(S,'${l.id}'))">취소</button>`}
-</div>`).join("")||'<p class="muted">아직 기록이 없어요</p>'}</div>
-<div class="card"><h2>부부 메모</h2><textarea id="coupleMemo" rows="4">${esc(S.coupleMemo||"")}</textarea>
-<button style="margin-top:8px" onclick="mutate(()=>S.coupleMemo=$('coupleMemo').value);toast('저장했어요')">저장</button></div>`}
-function approveOne(id){const p=S.pending.find(x=>x.id===id);if(!p)return;
-if(p.kind==="extra"){p.cents=Number($("rw-"+id)?.value||0);p.stars=Number($("rs-"+id)?.value||0)}
-mutate(()=>approvePending(S,id))}
-function approveAll(){mutate(()=>{[...S.pending].forEach(p=>approvePending(S,p.id))})}
-function rejectOne(id){mutate(()=>{const p=S.pending.find(x=>x.id===id);S.pending=S.pending.filter(x=>x.id!==id);
-if(p){const d=dayOf(S,p.date,p.child);delete d.checks[p.key];
-if(p.kind==="hw"){const h=d.hw.find(x=>x.id===p.key);if(h)h.status="todo"}
-if(p.kind==="extra"){const x=d.extra.find(x=>x.id===p.key);if(x)x.status="todo"}}})}
-function couponDecision(ch,id,ok){mutate(()=>{const x=S.children[ch].coupons.find(x=>x.id===id);
-if(x)x.status=ok?"used":"have"})}
-function setMode(ch,mode){mutate(()=>dayOf(S,todayStr(),ch).mode=mode)}
-function addOptional(){const ch=$("optChild").value,t=$("optTitle").value.trim();if(!t)return;
-mutate(()=>S.optional[ch].push({id:uid(),title:t,stars:Number($("optStars").value||1)}))}
-function delOptional(ch,id){mutate(()=>S.optional[ch]=S.optional[ch].filter(o=>o.id!==id))}
-function renderLogin(){app.innerHTML=`<div class="login"><div class="loginbox">
-<div class="loginleft"><img alt="GROWN family hub" src="data:image/webp;base64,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"></div>
-<div><div class="profiles">${MEMBERS.map(m=>`<button class="profile ${pinTarget===m.id?"sel":""}" onclick="pickProfile('${m.id}')">
-<span class="avatar">${m.icon}</span>${m.name}<div class="muted">${S.pins[m.id]?"PIN 입력":"처음이에요 · PIN 정하기"}</div></button>`).join("")}</div>
-${pinTarget?`<div class="dots">${"●".repeat(pinBuf.length)}${"○".repeat(4-pinBuf.length)}</div>
-<div class="pinpad">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(n=>n===""?"<span></span>":
-`<button onclick="pinKey('${n}')">${n}</button>`).join("")}</div>`:'<p class="muted" style="text-align:center">프로필을 골라주세요</p>'}
-</div></div></div>`}
-function pickProfile(id){pinTarget=id;pinBuf="";render()}
-function pinKey(n){if(n==="⌫")pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=n;
+
+/* ---- 일정 ---- */
+function scheduleHtml(today){const[y,m]=calMonth.split("-").map(Number),first=new Date(y,m-1,1),start=first.getDay(),n=Math.ceil((start+new Date(y,m,0).getDate())/7)*7;
+let cells=[..."일월화수목금토"].map((x,i)=>`<div class="dow ${i===0?"sun":i===6?"sat":""}">${x}</div>`).join("");
+for(let i=0;i<n;i++){const d=new Date(y,m-1,1-start+i),ds=todayStr(d),ev=eventsOn(ds);
+cells+=`<button class="day ${d.getMonth()!==m-1?"out":""} ${i%7===0?"sun":i%7===6?"sat":""} ${ds===today?"today":""} ${ds===selDate?"sel":""}" aria-label="${longDate(ds)} 일정 ${ev.length}개" onclick="selDate='${ds}';render()"><b>${d.getDate()}</b>${ev.slice(0,4).map(e=>`<span class="ev ${e.who[0]==="esther"?"e":e.who[0]==="mom"?"m":e.who[0]==="dad"?"d":""}">${esc(e.time)} ${esc(e.title)}</span>`).join("")}${ev.length>4?`<span class="mut sm">+${ev.length-4}</span>`:""}</button>`}
+const evs=eventsOn(selDate).filter(e=>(fWho==="all"||(fWho==="couple"?e.who.includes("mom")&&e.who.includes("dad"):e.who.includes(fWho)||e.who.includes("family")))&&(fCat==="all"||(fCat==="기타"?!CAT[e.cat]:e.cat===fCat)));
+return `<div class="row" style="padding:0 4px;align-items:center"><div class="g"><div class="sm" style="font-weight:600;color:var(--mut)">월간 스케줄</div><h1 style="font-size:30px;font-weight:700;line-height:1.2">${y}년 ${m}월</h1><div class="mut">날짜를 누르면 아래에 그날 일정이 시간순으로 나와요</div>
+<div class="leg">${["mom","dad","grace","esther"].map(w=>`<span><i style="--c:${COL[w]}"></i>${whoName(w)}</span>`).join("")}</div></div>
+<button class="btn w m" onclick="moveMonth(-1)">‹ 이전</button><button class="btn w m" onclick="calMonth=todayStr().slice(0,7);selDate=todayStr();render()">이번 달</button><button class="btn w m" onclick="moveMonth(1)">다음 ›</button></div>
+<div class="cal">${cells}</div>
+<div class="card"><div class="row"><h2 class="t16 g">${longDate(selDate)} 일정 ${selDate===today?'<span class="pill" style="background:#f6cd82;margin-left:4px">오늘</span>':""}</h2><button class="circ" aria-label="이전 날" onclick="pickDay(-1)">${ic("l")}</button><button class="circ" aria-label="다음 날" onclick="pickDay(1)">${ic("r")}</button></div>
+<div class="fils">${[["all","전체"],["mom","엄마"],["dad","아빠"],["grace","Grace"],["esther","Esther"],["couple","부부공유"]].map(([k,t])=>`<button class="fil ${fWho===k?"on":""}" onclick="fWho='${k}';render()">${COL[k]?`<i style="--c:${COL[k]}"></i>`:""}${t}</button>`).join("")}</div>
+<div class="fils" style="margin-top:6px">${["all",...Object.keys(CAT),"기타"].map(k=>`<button class="fil ${fCat===k?"on2":""}" onclick="fCat='${k}';render()">${k==="all"?"전체":`${CAT[k]||"•"} ${k}`}</button>`).join("")}</div>
+<div style="margin-top:4px">${evs.map(e=>{const k=selDate+"|"+e.time+"|"+e.title;return `<div class="er"><div class="tm">${esc(e.time)}<div class="mut sm">${esc(endOf(e))}</div></div><span class="bl" style="--c:${COL[e.who[0]]}"></span><div class="g"><b style="font-weight:600;${S.evDone[k]?"text-decoration:line-through;opacity:.5":""}">${esc(e.title)}</b><div class="row" style="gap:4px;margin-top:2px">${e.who.map(w=>tag(w,1)).join("")}<span class="mut sm">${esc(e.cat)}${e.rep?" · 🔁 반복":""}</span></div></div>
+${e.custom?`<button class="circ" style="background:none;color:var(--mut)" aria-label="${esc(e.title)} 수정" onclick="editEvent('${esc(e.id)}')">${ic("pen")}</button>`:""}<input type="checkbox" aria-label="${esc(e.title)} 완료" ${S.evDone[k]?"checked":""} onchange="evCheck('${esc(e.id)}',this.checked)"></div>`}).join("")||'<p class="empty">이날은 일정이 없어요.</p>'}</div>
+<div class="add"><input id="evText" aria-label="일정 한 줄로 추가" placeholder="일정 한 줄로 추가 (예: g,e 골프레슨)" oninput="evPreview()" onkeydown="if(event.key==='Enter'&&!event.isComposing)quickEvent()"><button class="btn" onclick="quickEvent()">＋ 추가</button><button class="btn w m" style="height:48px" onclick="editEvent()">자세히</button></div>
+<div id="evPrev" class="mut sm" style="margin-top:8px">"g,e 골프레슨", "g 친구 집방문", "엄마아빠 결혼기념일"처럼 적으면 사람과 카테고리를 알아서 나눠요. 시간과 반복 요일은 자세히에서 골라요.</div></div>
+<details class="card"><summary>반복 일정 관리</summary><div style="margin-top:10px"><div class="li"><span class="g"><b>영어과외 · 골프</b><div class="mut sm">기본으로 들어 있는 일정이에요</div></span></div>
+${S.repeats.map(r=>`<div class="li"><span class="g"><b>${esc(r.title)}</b><div class="mut sm">매주 ${r.dow.map(x=>"일월화수목금토"[x]).join("·")} ${esc(r.time)} · ${r.who.map(whoName).join("·")}</div></span><button class="circ" style="background:none" aria-label="수정" onclick="editEvent('${esc(r.id)}')">${ic("pen")}</button><button class="del" onclick="delEvent('${esc(r.id)}')">삭제</button></div>`).join("")}</div></details>`}
+function moveMonth(n){let[y,m]=calMonth.split("-").map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}calMonth=y+"-"+String(m).padStart(2,"0");render()}
+function pickDay(n){selDate=shift(selDate,n);calMonth=selDate.slice(0,7);render()}
+function evPreview(){const v=$("evText").value;if(!v.trim()){$("evPrev").textContent="";return}const c=classify(v);$("evPrev").textContent=`미리보기: ${c.title} · ${c.who.map(whoName).join("·")} · ${c.cat} · ${$("evTime")?.value||"15:00"}`}
+function evCheck(id,on){const e=eventsOn(selDate).find(e=>e.id===id);if(!e)return;const k=selDate+"|"+e.time+"|"+e.title;mutate(()=>{if(on)S.evDone[k]=true;else delete S.evDone[k]})}
+function quickEvent(){const v=$("evText").value.trim();if(!v)return $("evText").focus();const c=classify(v);mutate(()=>S.events.push({id:uid(),date:selDate,time:"15:00",...c}));toast("15:00으로 추가했어요. 연필을 누르면 시간을 바꿀 수 있어요")}
+let evForm=null;
+function editEvent(id){const e=S.events.find(x=>x.id===id),r=S.repeats.find(x=>x.id===id),b=e||r;
+evForm=b?{id,title:b.title,date:e?e.date:selDate,time:b.time,end:b.end||"",who:[...b.who],cat:b.cat,dow:r?[...r.dow]:[],from:r&&r.from}:{title:$("evText")?.value.trim()||"",date:selDate,time:"15:00",end:"",who:["family"],cat:"기타",dow:[]};
+modal=eventModal;render()}
+function keepForm(){["title","date","time","end","cat"].forEach(k=>evForm[k]=$("ef_"+k).value)}
+function eventModal(){const f=evForm;return `<h2 class="t24">${f.id?"일정 수정":"일정 추가"}</h2><label class="fld">제목<input id="ef_title" value="${esc(f.title)}"></label>
+<label class="fld">날짜<input id="ef_date" type="date" value="${esc(f.date)}"></label><div class="dt"><label class="fld">시작<input id="ef_time" type="time" value="${esc(f.time)}"></label><label class="fld">끝 (선택)<input id="ef_end" type="time" value="${esc(f.end)}"></label></div>
+<div class="fld">누구<div class="fils" style="margin:0">${["mom","dad","grace","esther","family"].map(w=>`<button class="fil ${f.who.includes(w)?"on":""}" onclick="keepForm();tog(evForm.who,'${w}');render()">${whoName(w)}</button>`).join("")}</div></div>
+<label class="fld">카테고리<select id="ef_cat">${[...Object.keys(CAT),"기타"].map(c=>`<option ${c===f.cat?"selected":""}>${c}</option>`).join("")}</select></label>
+<div class="fld">매주 반복 (선택)<div class="days7">${[..."일월화수목금토"].map((x,i)=>`<button class="${f.dow.includes(i)?"on":""}" onclick="keepForm();tog(evForm.dow,${i});render()">${x}</button>`).join("")}</div></div>
+<div class="row"><button class="btn g" onclick="saveEvent()">저장</button><button class="btn s" onclick="closeModal()">닫기</button>${f.id?`<button class="del" onclick="modal=null;delEvent('${esc(f.id)}')">삭제</button>`:""}</div>`}
+function tog(a,v){const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);a.sort()}
+function saveEvent(){keepForm();const f=evForm;if(!f.title.trim()||!f.time||!f.date||!f.who.length)return toast("제목 · 날짜 · 시간 · 사람을 넣어주세요");if(f.end&&f.end<=f.time)return toast("끝나는 시간이 시작보다 빨라요");
+modal=null;selDate=f.date;calMonth=f.date.slice(0,7);
+mutate(()=>{S.events=S.events.filter(e=>e.id!==f.id);S.repeats=S.repeats.filter(e=>e.id!==f.id);const b={id:f.id||uid(),title:f.title.trim(),time:f.time,end:f.end,who:f.who,cat:f.cat};
+if(f.dow.length)S.repeats.push({...b,dow:f.dow,from:f.from||f.date});else S.events.push({...b,date:f.date})})}
+function delEvent(id){mutate(()=>{S.events=S.events.filter(e=>e.id!==id);S.repeats=S.repeats.filter(e=>e.id!==id)})}
+
+/* ---- 미션 ---- */
+const paused=(k,key)=>!!S.paused[k+":"+key];
+const cents=(k,key)=>S.price[k+":"+key]??(key==="hw"?5:S.coreCents);
+function missionItems(k,date,d){const g=S.children[k].gitan,a=[],won=c=>"+"+money(c),core=(key,title)=>{if(!paused(k,key))a.push({key,kind:"core",title,cents:cents(k,key),won:won(cents(k,key)),core:true})};
+core("gitan",`기탄 (${gitanRange(g)})`);
+if(!paused(k,"hw"))d.hw.forEach(h=>a.push({key:h.id,kind:"hw",title:h.title,cents:cents(k,"hw"),won:won(cents(k,"hw")),core:true,status:h.status}));
+core("school","학교숙제");core("book","영어책 30분");
+S.optional[k].filter(o=>!o.paused).forEach(o=>a.push({key:o.id,kind:"optional",title:o.title,won:"⭐ "+(o.stars||1),stars:o.stars||1}));
+d.extra.forEach(x=>a.push({key:x.id,kind:"extra",title:x.title,won:"승인 시 결정",status:x.status}));return a}
+function itemState(k,date,d,it){if(it.kind==="hw"||it.kind==="extra")return it.status==="approved"?"done":it.status==="pending"||d.checks[it.key]?"pending":"todo";
+if(d.approved[it.key])return"done";return S.pending.some(p=>p.child===k&&p.date===date&&p.key===it.key)||d.checks[it.key]?"pending":"todo"}
+function msRow(k,date,d,it,full){const st=itemState(k,date,d,it),g=S.children[k].gitan,n=d.gitanDone||0;
+return `<div class="ms ${it.core?"core":""} ${st==="done"?"done":""}"><input type="checkbox" aria-label="${esc(it.title)}" ${st!=="todo"?"checked":""} ${st==="done"?"disabled":""} onchange="toggleMission('${k}','${date}','${esc(it.key)}',this.checked)"><span class="nm">${esc(it.title)}</span>${st==="pending"?'<span class="pend">승인대기</span>':""}<span class="won">${it.won}</span>
+${full&&it.key==="gitan"&&st==="todo"?`<button class="step ${n?"on":""}" aria-label="기탄 줄이기" ${n?"":"disabled"} onclick="gitanStep('${k}','${date}',-.5)">−</button><b style="font-size:13px">${n}<span class="mut">/${g.pages}장</span></b><button class="step on" aria-label="기탄 늘리기" onclick="gitanStep('${k}','${date}',.5)">+</button>`:""}</div>`}
+function gitanStep(k,date,n){mutate(()=>{const d=dayOf(S,date,k);d.gitanDone=Math.max(0,Math.min(20,(d.gitanDone||0)+n))})}
+function missionTab(){const k=viewChild(),date=missionDate,d=dayOf(S,date,k),items=missionItems(k,date,d),t=todayStr();
+const core=items.filter(i=>i.core),opt=items.filter(i=>!i.core),done=core.filter(i=>itemState(k,date,d,i)==="done").length;
+return `${kidsSeg()}<div class="row" style="margin-top:12px;align-items:center"><div class="g"><div class="mut">${date===t?"오늘":date<t?"지난 날":"다가올 날"}</div><h1 class="big">${longDate(date)}</h1></div>${navBtns("missionDate","w")}</div>
+<div class="card tape" style="--tp:${k==="grace"?"#d5c9f1":"#bfe8dc"};padding:22px 24px;margin-top:20px"><div class="row" style="gap:12px;margin-bottom:14px">${ava(k,54)}<h2 class="t24">${whoName(k)} 미션</h2></div>
+<div class="soft">${rhythm(k,date)}</div>${modeNote(d)}
+<h3 style="font-size:16px;margin:20px 0 6px">오늘 미션 <span class="mut">${done}/${core.length}</span></h3><div class="mg">${core.map(i=>msRow(k,date,d,i,true)).join("")||'<p class="mut">핵심 미션이 없어요.</p>'}</div>
+${opt.length?`<h3 style="font-size:16px;margin:18px 0 6px">선택 미션</h3><div class="mg">${opt.map(i=>msRow(k,date,d,i,true)).join("")}</div>`:""}
+<div class="four">${[["hwBox","숙제추가"],["exBox","승인대기추가"],["noteBox","과외알림장"],["phBox","숙제사진올리기"]].map(([b,n])=>`<button onclick="toggleBox('${b}')">${n}</button>`).join("")}</div>
+<div id="hwBox" hidden><div class="add"><input id="hwAdd" aria-label="숙제 제목" placeholder="숙제 제목 (쉼표로 여러 개)"><button class="btn" onclick="addHw('${k}','${date}')">추가</button></div></div>
+<div id="exBox" hidden><div class="add"><input id="exAdd" aria-label="한 일" placeholder="한 일을 한 줄로"><button class="btn" onclick="addExtra('${k}','${date}')">올리기</button></div></div>
+<div id="noteBox" hidden style="margin-top:12px">${d.noteLocked&&!isParent()?`<div class="soft"><b>오늘 알림장 (잠김)</b><div>${esc(S.hwNote[k])}</div><div class="mut sm">고치려면 부모님께 말해 주세요.</div></div>`:`<textarea id="hwNote" aria-label="과외알림장" rows="2" placeholder="예: D1,D2,D3,영어단어 ICH">${esc(S.hwNote[k]||"")}</textarea><div class="row" style="margin-top:8px"><button class="btn m" onclick="saveNote('${k}','${date}')">저장하고 잠그기</button><span class="mut sm">쉼표마다 숙제 하나, 항목당 ${money(cents(k,"hw"))}</span></div>`}</div>
+<div id="phBox" hidden style="margin-top:12px"><div class="row"><select id="phType" aria-label="사진 종류" style="width:140px"><option>학교숙제</option><option>과외숙제</option></select><input type="file" aria-label="사진" accept="image/*" class="g" style="padding-top:8px" onchange="addPhoto('${k}','${date}',this)"></div><div class="mut sm">사진은 저장되지 않고 파일 이름만 기록돼요.</div></div>
+${d.photos.map(p=>`<div class="mut sm" style="margin-top:6px">📷 ${esc(p.type)} · ${esc(p.name)}</div>`).join("")}
+${date===t?wordsHtml(k,date,d):""}</div>`}
+function toggleBox(id){["hwBox","exBox","noteBox","phBox"].forEach(b=>$(b).hidden=b===id?!$(b).hidden:true);if(!$(id).hidden)$(id).querySelector("input,textarea")?.focus()}
+function trusted(k){const t=S.trust[k];return !!t&&(t.on||(t.since&&Date.now()-t.since>=14*864e5))}
+function toggleMission(k,date,key,on){const d=dayOf(S,date,k),it=missionItems(k,date,d).find(x=>x.key===key);if(!it)return;
+if(on&&date>todayStr()){render();return toast("다가올 날의 미션은 아직 체크할 수 없어요")}
+mutate(()=>{const o=it.kind==="hw"?d.hw.find(x=>x.id===key):it.kind==="extra"?d.extra.find(x=>x.id===key):null;
+if(on){d.checks[key]=true;if(o)o.status="pending";
+if(!S.pending.some(p=>p.child===k&&p.date===date&&p.key===key)){const p={id:uid(),child:k,date,key,kind:it.kind,title:it.title,cents:it.cents||0,stars:it.stars||0,ts:Date.now()};S.pending.push(p);
+if(trusted(k)&&it.kind!=="extra")approvePending(S,p.id,true)}
+}else{delete d.checks[key];S.pending=S.pending.filter(p=>!(p.child===k&&p.date===date&&p.key===key));if(o&&o.status==="pending")o.status="todo"}})}
+const split=v=>v.split(",").map(x=>x.trim()).filter(Boolean);
+function addHw(k,date){const v=split($("hwAdd").value);if(!v.length)return;mutate(()=>{const d=dayOf(S,date,k);v.forEach(t=>d.hw.push({id:uid(),title:t,status:"todo",by:me}))})}
+function addExtra(k,date){const v=$("exAdd").value.trim();if(!v)return;mutate(()=>{const d=dayOf(S,date,k),id=uid();d.extra.push({id,title:v,status:"pending"});S.pending.push({id:uid(),child:k,date,key:id,kind:"extra",title:v,cents:0,stars:0,ts:Date.now()})});toast("승인대기에 올렸어요")}
+function saveNote(k,date){const v=$("hwNote").value.trim();mutate(()=>{S.hwNote[k]=v;const d=dayOf(S,date,k);d.noteLocked=!!v;split(v).forEach(t=>{if(!d.hw.some(h=>h.title===t))d.hw.push({id:uid(),title:t,status:"todo"})})});toast("알림장 저장했어요")}
+function addPhoto(k,date,inp){const f=inp.files[0];if(!f)return;const type=$("phType").value;mutate(()=>dayOf(S,date,k).photos.push({type,name:f.name}));toast("사진 이름만 기록했어요")}
+const EX={several:"Several friends came.",suddenly:"Suddenly, it rained.",suggest:"Suggest a good book.",support:"Support your team.",various:"Various colors are here."};
+function wordsHtml(k,date,d){const ws=wordsFor(k,date),test=wordStage==="test";
+return `<div class="wbox tape" style="--tp:#d5c9f1"><div class="row"><h3 style="font-size:20px">오늘의 단어 5개</h3><span class="pill y">⭐ 별 1개</span></div>
+${d.wordsDone?'<p class="empty">✓ 오늘 단어를 모두 외웠어요!</p>':`<div class="words">${ws.map(([w,m],i)=>`<div class="word">${test?`<b>${esc(m)}</b><input id="wq${i}" aria-label="${esc(m)} 영어로" placeholder="영어로 쓰기" autocomplete="off" autocapitalize="off" spellcheck="false">`:`<b>${esc(w)}</b><div class="mut">${esc(m)}</div>${EX[w]?`<div class="mut sm">${EX[w]}</div>`:""}`}</div>`).join("")}</div>
+<button class="btn lil" style="width:100%" onclick="${test?`submitWords('${k}')`:"wordStage='test';render()"}">${test?"제출하기":"다 외웠어요 · 퀴즈 시작"}</button>`}</div>`}
+function submitWords(k){const date=todayStr(),wrong=wordsFor(k,date).filter(([w],i)=>$("wq"+i).value.trim().toLowerCase()!==w).length;if(wrong)return toast("틀린 단어가 "+wrong+"개 있어요. 다시 봐주세요");
+wordStage=null;mutate(()=>{const d=dayOf(S,date,k);if(d.wordsDone)return;d.wordsDone=true;S.children[k].stars+=1;S.log.unshift({id:uid(),ts:Date.now(),child:k,title:"오늘의 단어",cents:0,stars:1,date,key:"words",kind:"words",cancelled:false});afterApprove(S,date,k)});toast("통과! ⭐ 1개 받았어요")}
+function newCoupon(t){return{id:uid(),type:t,issued:Date.now(),expires:Date.now()+14*864e5,status:"have"}}
+function pickCoupon(i){const k=me;mutate(()=>{const c=S.children[k];if(S.starChoice[k]&&!S.couponChoice[k]){c.stars-=50;delete S.starChoice[k]}else delete S.couponChoice[k];c.coupons.push(newCoupon(S.couponTypes[i]))})}
+
+/* ---- 지갑 ---- */
+function walletHtml(k){const c=S.children[k],pc=c.goal?Math.min(100,Math.floor(c.cents/c.goal*100)):0,left=Math.max(0,c.goal-c.cents);
+return `<h1 class="big" style="margin-bottom:12px">지갑</h1>${kidsSeg()}
+<div class="two" style="margin-top:20px;gap:16px"><div class="card bank tape" style="border-color:${k==="grace"?"#e0d8f4":"#cdebe2"};--tp:${k==="grace"?"#d5c9f1":"#bfe8dc"}"><div class="row" style="gap:12px">${ava(k,56)}<div><h2 class="t24">${whoName(k)} 저금통</h2><div class="mut">핵심 미션 1개 = ${money(S.coreCents)}</div></div></div>
+<div style="margin-top:8px"><span class="money">${money(c.cents)}</span> <b class="mut" style="font-size:17px">/ 목표 ${money(c.goal)}</b></div><div class="bar" style="height:20px;margin:8px 0"><i style="width:${pc}%"></i></div><b>${pc}% · ${left?`목표까지 ${money(left)} 남았어요`:"목표를 채웠어요!"}</b>
+<details class="soft" style="margin-top:12px;padding:0"><summary style="cursor:pointer;list-style:none;font-weight:700;padding:19px 16px">목표 금액 바꾸기</summary><div class="row" style="padding:0 16px 16px"><input id="goal" class="g" aria-label="목표 금액" type="number" min="0.5" step="0.5" value="${(c.goal/100).toFixed(2)}"><button class="btn m" onclick="setGoal('${k}')">${isParent()?"저장":"제안하기"}</button></div></details>${S.goalReq[k]?`<div class="mut sm" style="margin-top:8px">${money(S.goalReq[k])} 목표 제안이 승인을 기다려요.</div>`:""}</div>
+<div class="card bank tape" style="border-color:#f8e3b3;--tp:#f9dc9c;display:grid;place-content:center;text-align:center"><svg viewBox="0 0 24 24" width="68" height="68" style="margin:auto" fill="#f6c14b" stroke="#d9982a" stroke-width="1.600" stroke-linejoin="round" aria-hidden="true">${I.star}</svg><div style="font-size:36px;font-weight:700">${c.stars}개</div><div class="mut">${whoName(k)} 별 · 50개 = 쿠폰 1장</div></div></div>
+<div class="card">${couponWallet(k,whoName(k)+" 쿠폰 지갑")}</div>
+${isParent()?`<div class="card"><h2 style="font-size:15px;margin-bottom:12px">쿠폰 관리</h2><div class="two" style="gap:8px">${S.couponTypes.map((t,i)=>{const hid=S.couponHidden.includes(t);return `<div class="cp ${hid?"off":""}"><div class="g"><b style="font-size:16px">${esc(t)}</b><div class="mut sm">${{면제권:"숙제·벌칙 1회 면제",간식구매권:"원하는 간식 1개"}[t]||""}</div></div><button class="btn w m" onclick="mutate(()=>tog(S.couponHidden,S.couponTypes[${i}]))">${hid?"보이기":"숨기기"}</button></div>`}).join("")}</div>
+<button class="btn lil" style="margin-top:12px;height:44px;padding:0 16px" onclick="modal=issueModal;render()">${whoName(k)} 쿠폰 1장 발급</button></div>`:""}
+<div class="card"><h2 style="font-size:15px;margin-bottom:10px">${whoName(k)} 메모</h2><textarea id="childMemo" aria-label="메모" rows="3">${esc(c.memo||"")}</textarea><button class="btn s m" style="margin-top:8px" onclick="saveMemo('${k}')">메모 저장</button></div>`}
+function issueModal(){return `<h2 class="t24">${whoName(selChild)}에게 줄 쿠폰</h2>${couponTypes().map(t=>`<button class="btn lil" onclick="issueCoupon(${S.couponTypes.indexOf(t)})">${esc(t)}</button>`).join("")}<button class="btn s" onclick="closeModal()">닫기</button>`}
+function issueCoupon(i){modal=null;mutate(()=>S.children[selChild].coupons.push(newCoupon(S.couponTypes[i])));toast("쿠폰을 발급했어요")}
+function setGoal(k){const n=Math.round(Number($("goal").value)*100);if(!(n>0))return toast("금액을 넣어주세요");mutate(()=>{if(isParent()){S.children[k].goal=n;delete S.goalReq[k]}else S.goalReq[k]=n})}
+function useCoupon(k,id){mutate(()=>{const x=S.children[k].coupons.find(x=>x.id===id);if(x)x.status="usePending"})}
+function saveMemo(k){const v=$("childMemo").value;mutate(()=>S.children[k].memo=v);toast("저장했어요")}
+
+/* ---- 부모 ---- */
+function sec(tp,title,sub,body,thin){return `<div class="card tape" style="--tp:${tp};padding:20px 16px"><h2 class="t24" ${thin?'style="font-weight:400"':""}>${title}</h2>${sub?`<div class="mut">${sub}</div>`:""}${body}</div>`}
+function seasonInfo(){if(!S.seasonStart)return null;const d=Math.round((new Date(todayStr()+"T12:00:00")-new Date(S.seasonStart+"T12:00:00"))/864e5);return{d,w:Math.min(8,Math.max(1,Math.floor(d/7)+1)),left:Math.max(0,Math.min(56,55-d)),pc:Math.max(0,Math.min(100,(Math.floor(d/7)+1)/8*100))}}
+const ROUT=[["gitan","기탄"],["school","학교숙제"],["book","영어책 30분"],["hw","과외숙제"]];
+function parentHtml(date){const pend=[...S.pending].sort((a,b)=>a.ts-b.ts),cr=KIDS.flatMap(k=>S.children[k].coupons.filter(x=>x.status==="usePending").map(x=>({k,x}))),gr=KIDS.filter(k=>S.goalReq[k]),log=S.log.filter(l=>logWho==="all"||l.child===logWho),s=seasonInfo();
+const kid2=f=>`<div class="two" style="margin-top:12px">${KIDS.map(k=>`<div class="soft">${f(k)}</div>`).join("")}</div>`,kh=(k,t)=>`<div class="row" style="margin-bottom:6px">${ava(k,38)}<b style="font-size:16px">${whoName(k)}${t}</b></div>`;
+return `<h1 style="font-size:29px;font-weight:700;line-height:1.25">오늘의 승인 큐</h1><div class="mut">${longDate(date)} 기준 · 핵심 미션은 저금통 센트, 선택 미션은 별로 지급돼요. 신뢰등급(2주 정직)이나 24시간이 지나면 자동 승인돼요.</div>
+<div class="row" style="margin:12px 0 26px"><button class="btn" onclick="selDate=todayStr();calMonth=selDate.slice(0,7);tab='schedule';editEvent();scrollTo(0,0)">＋ 일정 추가</button><button class="btn w" onclick="$('mset').scrollIntoView({block:'start'});$('ma_core_grace').focus({preventScroll:true})">＋ 미션 추가</button></div>
+${sec("#f8dfb5",`승인 대기 <span class="mut" style="font-size:18px">${pend.length}개</span>`,"",`${pend.length>1?`<button class="btn" style="width:100%;margin-top:12px" onclick="approveAll()">${pend.filter(p=>p.kind!=="extra").length}건 전체 승인하기 ✓</button>`:""}${pend.map(p=>`<div class="li">${ava(p.child,36)}<div class="g" style="min-width:130px"><b>${esc(p.title)}</b><div class="mut sm">${whoName(p.child)} · ${esc(p.date.slice(5).replace("-","/"))} · ${p.cents?money(p.cents):p.stars?"⭐ "+p.stars:"보상을 정해주세요"}</div></div>
+${p.kind==="extra"?`<input id="rw-${esc(p.id)}" aria-label="센트" class="pf" type="number" min="0" placeholder="센트" style="width:78px"><input id="rs-${esc(p.id)}" aria-label="별" class="pf" type="number" min="0" placeholder="별" style="width:64px">`:""}<button class="btn m" onclick="approveOne('${esc(p.id)}')">승인</button><button class="btn s m" onclick="rejectOne('${esc(p.id)}')">반려</button></div>`).join("")||'<p class="empty">아직 승인할 퀘스트가 없어요. 아이가 미션을 체크하면 여기에 나타나요.</p>'}`)}
+<div class="card tape" style="--tp:#f7d98f;padding:20px 16px"><div class="row"><h2 class="t24 g">보상 로그 <span class="mut" style="font-size:18px">${log.length}개</span></h2>${[["all","전체"],["grace","Grace"],["esther","Esther"]].map(([k,n])=>`<button class="fil ${logWho===k?"on":""}" style="height:40px;font-size:14px;padding:0 15px" onclick="logWho='${k}';render()">${n}</button>`).join("")}</div><div class="mut">별과 돈을 받은 기록이에요. 잘못 지급된 건 취소하면 회수되고, 미션·단어시험이 안 한 상태로 돌아가요.</div>
+${log.slice(0,60).map(l=>`<div class="li ${l.cancelled?"off":""}"><span class="g"><b>${whoName(l.child)}</b> ${esc(l.title)} <b>${l.cents?money(l.cents):""}${l.stars?" ⭐"+l.stars:""}</b><div class="mut sm">${new Date(l.ts).toLocaleString("ko-KR")}${l.auto?" · 자동 승인":""}${l.cancelled?" · 취소됨":""}</div></span>${l.cancelled?"":`<button class="btn s m" onclick="if(confirm('취소하면 보상을 회수하고 미션이 안 한 상태로 돌아가요.'))mutate(()=>cancelLog(S,'${esc(l.id)}'))">취소</button>`}</div>`).join("")||'<p class="empty">아직 받은 보상이 없어요. 미션이 승인되거나 단어시험을 통과하면 여기에 기록돼요.</p>'}</div>
+<div class="card" style="padding:18px 16px"><div class="row"><b class="g" style="font-size:18px">8주 시즌${s?s.d<0?" · 시작 전":` · ${s.w}주차`:""}</b><b class="mut">${s?s.left+"일 남음":"시작 전"}</b></div><div class="bar" style="height:14px;margin:8px 0 6px"><i style="width:${s?s.pc:0}%"></i></div><div class="mut sm">${s?longDate(S.seasonStart)+" 시작 · 끝나면 섬 확장·진화·졸업 보상이 기다려요 (공사중)":"아래 시즌 시작 버튼을 누르면 8주가 시작돼요"}</div></div>
+${sec("#f2b9cc","확인할 것들",cr.length+gr.length?"":"쿠폰 사용 요청, 저금통 목표 제안이 오면 여기에 나타나요.",cr.map(({k,x})=>`<div class="li"><span class="g">🎟️ <b>${whoName(k)}</b> ${esc(x.type)} 사용 요청</span><button class="btn m" onclick="couponDecision('${k}','${esc(x.id)}',1)">승인</button><button class="btn s m" onclick="couponDecision('${k}','${esc(x.id)}',0)">반려</button></div>`).join("")+gr.map(k=>`<div class="li"><span class="g">🐷 <b>${whoName(k)}</b> 목표를 ${money(S.goalReq[k])}로 바꾸고 싶어요</span><button class="btn m" onclick="goalDecision('${k}',1)">승인</button><button class="btn s m" onclick="goalDecision('${k}',0)">반려</button></div>`).join(""))}
+${sec("#d5c9f1","오늘 날 모드",`${longDate(date)} 기준이에요. 가벼운날은 핵심 1개만 해도 완료 인정(주 2번까지), 쉬는날은 행사·아픈날이에요. 부모만 켤 수 있어요.`,kid2(k=>{const d=dayOf(S,date,k);return kh(k,"")+`<div class="seg3">${[["normal","보통날"],["light","가벼운날"],["rest","쉬는날"]].map(([m,n])=>`<button class="${d.mode===m?"on":""}" onclick="setMode('${k}','${m}')">${n}</button>`).join("")}</div>`}))}
+${sec("#b5e5d6","8주 시즌 · 신뢰등급","시작하고 싶은 날부터 8주가 시작돼요.",`<div class="soft" style="margin:10px 0 12px"><b>${s?s.d<0?`${longDate(S.seasonStart)}에 시작해요`:`시즌 진행 중 · ${s.w}주차 / 8주 · ${s.left}일 남음`:"아직 시즌을 시작하지 않았어요"}</b></div>
+<div class="fld">시즌 시작일</div><div class="row" style="margin-top:4px"><input id="sDate" class="pf" aria-label="시즌 시작일" type="date" value="${esc(S.seasonStart||date)}" style="width:170px;height:48px"><button class="btn" onclick="setSeason()">${s?"시즌 다시 시작":"시즌 시작"}</button>${s?`<button class="btn s" onclick="if(confirm('시즌 시작을 취소할까요?'))mutate(()=>S.seasonStart=null)">시작 취소</button>`:""}</div>
+<div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><b style="font-size:16px">신뢰등급 자동승인</b><div class="mut">첫 승인 뒤 반려 없이 2주가 지나면 체크 즉시 자동 승인돼요. 반려하면 신뢰등급이 해제되고 카운터가 다시 시작돼요.</div>${KIDS.map(k=>{const t=S.trust[k]||{},on=trusted(k);return `<div class="li">${ava(k,36)}<div class="g"><b style="font-size:16px">${whoName(k)}</b><div class="mut sm">${on?"체크하면 바로 승인돼요":t.since?`${Math.floor((Date.now()-t.since)/864e5)}일째 / 14일`:"아직 카운터가 시작되지 않았어요"}</div></div><button class="btn ${on?"s":"green"}" style="height:44px;padding:0 16px" onclick="mutate(()=>S.trust['${k}']=${on?"{on:false,since:null}":"{on:true,since:Date.now()}"})">${on?"끄기":"바로 켜기"}</button></div>`}).join("")}</div>`)}
+${sec("#b9dcf2","선생님 메모 · 숙제 관리","잠긴 선생님 메모의 오타 수정과 숙제 항목 삭제는 여기서만 해요. 아이가 추가한 숙제는 주황 표시로 구분돼요.",kid2(k=>{const hw=dayOf(S,date,k).hw;return kh(k," 과외 숙제")+`<textarea id="tn_${k}" aria-label="${whoName(k)} 선생님 메모" rows="2" placeholder="아직 선생님 메모가 없어요.">${esc(S.hwNote[k]||"")}</textarea><button class="btn w m" style="margin-top:6px" onclick="const v=$('tn_${k}').value.trim();mutate(()=>S.hwNote['${k}']=v);toast('저장했어요')">메모 저장</button>${hw.map(h=>`<div class="li" style="padding:4px 0"><span class="g" style="${KIDS.includes(h.by)?"color:#b8641a":""}"><b>${esc(h.title)}</b></span>${h.status==="approved"?'<span class="mut sm">완료</span>':`<button class="del" onclick="delHw('${k}','${esc(h.id)}')">삭제</button>`}</div>`).join("")||'<p class="mut" style="margin-top:10px">지금 숙제 항목이 없어요.</p>'}`}),1)}
+<div id="mset">${sec("#d5c9f1","미션 설정","선택 미션 추가와 반복 루틴 관리는 여기서 해요. 핵심은 주간 리듬, 선택은 별 보상이에요.",kid2(k=>{const g=S.children[k].gitan,b=k==="grace"?"lil":"mint";return kh(k," 미션")+`<div class="add" style="margin-top:8px"><input id="ma_core_${k}" aria-label="${whoName(k)} 선택 미션" placeholder="${whoName(k)} 선택 미션 한 줄로 추가" onkeydown="if(event.key==='Enter'&&!event.isComposing)addOptional('${k}')"><button class="btn ${b}" onclick="addOptional('${k}')">＋ 추가</button></div>
+<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>기탄 위치</b> <span class="mut">오늘 ${esc(g.level)} ${g.page}${g.side}부터</span><div class="row" style="align-items:flex-end;margin-top:6px"><label class="fld">단계<input id="gl_${k}" value="${esc(g.level)}" maxlength="3" style="width:60px"></label><label class="fld">페이지<input id="gp_${k}" type="number" min="1" value="${g.page}" style="width:76px"></label><div class="fld">면<div class="row" style="gap:5px">${["a","b"].map(x=>`<button class="side ${g.side===x?"on":""}" data-side="${k}" onclick="document.querySelectorAll('[data-side=${k}]').forEach(b=>b.classList.toggle('on',b===this))">${x}</button>`).join("")}</div></div><label class="fld">하루 장수<input id="gn_${k}" type="number" min="0.5" max="10" step="0.5" value="${g.pages}" style="width:76px"></label><button class="btn" style="height:44px;padding:0 16px" onclick="setGitan('${k}')">저장</button></div></div>`}),1).replace(/<\/div>$/,"")}
+<h3 style="font-size:19px;font-weight:400;margin:20px 0 4px">반복 미션 루틴</h3>${ROUT.flatMap(([key,n])=>KIDS.map(k=>{const p=paused(k,key);return `<div class="li"><div class="g ${p?"off":""}"><b style="font-size:15px">${n}</b><div class="mut sm">핵심 · 학습 미션 · ${whoName(k)} · 매일${key==="gitan"?" · 목표 "+S.children[k].gitan.pages+"장":""}</div></div><button class="btn s m" onclick="mutate(()=>{${p?`delete S.paused['${k}:${key}']`:`S.paused['${k}:${key}']=true`}})">${p?"다시 시작":"멈추기"}</button></div>`})).join("")}
+${KIDS.flatMap(k=>S.optional[k].map(o=>`<div class="li"><div class="g ${o.paused?"off":""}"><b style="font-size:15px">${esc(o.title)}</b><div class="mut sm">선택 미션 · ${whoName(k)} · 매일 · ⭐ ${o.stars||1}</div></div><button class="btn s m" onclick="mutate(()=>{const o=S.optional['${k}'].find(o=>o.id==='${esc(o.id)}');o.paused=!o.paused})">${o.paused?"다시 시작":"멈추기"}</button><button class="del" onclick="delOptional('${k}','${esc(o.id)}')">삭제</button></div>`)).join("")}</div></div>
+${sec("#f6c5d2","금액 설정","",`<label class="fld" style="margin-top:10px;max-width:494px;font-size:13px">핵심 미션 1개 금액 ($)<input id="cc" class="pf" type="number" min="0" step="0.01" value="${(S.coreCents/100).toFixed(2)}"></label><div class="mut sm" style="margin:8px 0 12px">핵심 미션 기본 금액이에요. 과외숙제는 항목마다 따로 계산돼요.</div><button class="btn" onclick="setCore()">설정 저장</button>
+<div style="border-top:1px solid var(--line);margin-top:20px;padding-top:14px"><h3 style="font-size:19px;font-weight:400">계정 PIN 관리</h3><div class="mut">각자 처음 로그인할 때 정한 4자리 PIN으로 들어가요. 초기화하면 다음 로그인 때 새 PIN을 정해요.</div>${["mom","dad","grace","esther"].map(w=>`<div class="li">${ava(w,38)}<div class="g"><b style="font-size:16px">${whoName(w)}</b><div class="mut sm">${S.pins[w]?"PIN 있음":"아직 PIN 없음 · 처음 로그인 때 정해요"}</div></div>${S.pins[w]?`<button class="btn s" onclick="if(confirm('${whoName(w)} PIN을 초기화할까요?'))mutate(()=>{delete S.pins['${w}']})">PIN 초기화</button>`:""}</div>`).join("")}</div>`)}
+${sec("#b5e5d6","미션별 금액 · 별","핵심 미션은 금액을, 선택 미션은 별 개수를 미션마다 다르게 정할 수 있어요. 비워 두면 기본값을 써요.",ROUT.flatMap(([key,n])=>KIDS.map(k=>{const id=k+":"+key;return `<div class="li"><div class="g"><b style="font-size:15px">${n}</b><div>${tag(k,1)} <span class="mut sm">핵심 · 학습 미션${key==="hw"?" · 항목당":""}</span></div></div><b class="mut">$</b><input class="pf" id="pr_${k}_${key}" aria-label="${whoName(k)} ${n} 금액" type="number" min="0" step="0.01" style="width:96px;height:48px" value="${S.price[id]!=null?(S.price[id]/100).toFixed(2):""}" placeholder="${((key==="hw"?5:S.coreCents)/100).toFixed(2)}"><button class="btn" style="padding:0 16px" onclick="setPrice('${k}','${key}')">저장</button></div>`})).join("")+KIDS.flatMap(k=>S.optional[k].map(o=>`<div class="li"><div class="g"><b style="font-size:15px">${esc(o.title)}</b><div>${tag(k,1)} <span class="mut sm">선택 미션</span></div></div><b>⭐</b><input class="pf" id="os_${esc(o.id)}" aria-label="${esc(o.title)} 별" type="number" min="1" style="width:96px;height:48px" value="${o.stars||1}"><button class="btn" style="padding:0 16px" onclick="setStars('${k}','${esc(o.id)}')">저장</button></div>`)).join(""))}
+<div class="row" style="margin:24px 0 16px"><h2 class="big g">메모</h2><button class="btn" onclick="memoId=null;modal=memoModal;render()">＋ 새 메모</button></div>
+<div class="memos">${[...(S.coupleMemo?[{id:"couple",title:"부부 메모",body:S.coupleMemo}]:[]),...S.memos].map(m=>`<button class="card tape" style="--tp:#f6c5d2;margin:0;text-align:left;padding:20px 16px" onclick="memoId='${esc(m.id)}';modal=memoModal;render()"><span style="font-size:19px;display:block">${esc(m.title)}</span><span class="mut" style="display:block;margin:6px 0 8px">${esc(m.body)}</span><span class="tag n" style="--c:var(--mom);background:#fdeef2"><i></i>부부공유</span></button>`).join("")||'<p class="mut">아직 메모가 없어요.</p>'}</div>`}
+let memoId=null;
+function memoModal(){const m=memoId==="couple"?{title:"부부 메모",body:S.coupleMemo}:S.memos.find(x=>x.id===memoId)||{title:"",body:""};
+return `<h2 class="t24">${memoId?"메모 수정":"새 메모"}</h2><label class="fld">제목<input id="mT" value="${esc(m.title)}" ${memoId==="couple"?"disabled":""}></label><label class="fld">내용<textarea id="mB" rows="5">${esc(m.body)}</textarea></label><div class="mut sm">PIN이나 비밀번호는 적지 마세요.</div><div class="row"><button class="btn g" onclick="saveMemoCard()">저장</button><button class="btn s" onclick="closeModal()">닫기</button>${memoId?`<button class="del" onclick="delMemoCard()">삭제</button>`:""}</div>`}
+function saveMemoCard(){const t=$("mT").value.trim()||"메모",b=$("mB").value;if(!b.trim())return toast("내용을 적어주세요");const id=memoId;modal=null;mutate(()=>{if(id==="couple")S.coupleMemo=b;else{const m=S.memos.find(x=>x.id===id);if(m){m.title=t;m.body=b}else S.memos.push({id:uid(),title:t,body:b})}})}
+function delMemoCard(){const id=memoId;modal=null;mutate(()=>{if(id==="couple")S.coupleMemo="";else S.memos=S.memos.filter(x=>x.id!==id)})}
+function approveOne(id){const p=S.pending.find(x=>x.id===id);if(!p)return;let c=p.cents,s=p.stars;if(p.kind==="extra"){c=Math.max(0,Math.round(Number($("rw-"+id).value||0)));s=Math.max(0,Math.round(Number($("rs-"+id).value||0)));if(!c&&!s)return toast("센트나 별을 정해주세요")}
+mutate(()=>{p.cents=c;p.stars=s;approvePending(S,id)})}
+function approveAll(){mutate(()=>[...S.pending].filter(p=>p.kind!=="extra").forEach(p=>approvePending(S,p.id)));if(S.pending.length)toast("보상을 정해야 하는 항목은 남겨뒀어요")}
+function rejectOne(id){mutate(()=>{const p=S.pending.find(x=>x.id===id);S.pending=S.pending.filter(x=>x.id!==id);if(!p)return;const d=dayOf(S,p.date,p.child);delete d.checks[p.key];S.trust[p.child]={on:false,since:null};
+const o=(p.kind==="hw"?d.hw:p.kind==="extra"?d.extra:[]).find(x=>x.id===p.key);if(o)o.status="todo"})}
+function couponDecision(k,id,ok){mutate(()=>{const x=S.children[k].coupons.find(x=>x.id===id);if(x)x.status=ok?"used":"have"})}
+function goalDecision(k,ok){mutate(()=>{if(ok)S.children[k].goal=S.goalReq[k];delete S.goalReq[k]})}
+function setMode(k,m){const t=todayStr();if(m==="light"&&weekDates(t).filter(x=>x!==t&&S.days[x]?.[k]?.mode==="light").length>=2)return toast("가벼운날은 한 주에 2번까지예요");mutate(()=>{dayOf(S,t,k).mode=m;afterApprove(S,t,k)})}
+function setSeason(){const v=$("sDate").value;if(v&&(!S.seasonStart||confirm("시즌을 이 날짜로 다시 시작할까요?")))mutate(()=>S.seasonStart=v)}
+function setGitan(k){const l=$("gl_"+k).value.trim().toUpperCase(),p=Math.round(Number($("gp_"+k).value)),n=Math.round(Number($("gn_"+k).value)*2)/2,s=document.querySelector(`[data-side=${k}].on`).textContent;if(!l||!(p>0)||!(n>0&&n<=10))return toast("단계 · 페이지 · 장수를 확인해주세요");mutate(()=>Object.assign(S.children[k].gitan,{level:l,page:p,side:s,pages:n}));toast("기탄 위치를 저장했어요")}
+function setCore(){const v=$("cc").value,n=Math.round(Number(v)*100);if(v===""||!(n>=0))return toast("금액을 확인해주세요");mutate(()=>S.coreCents=n);toast("저장했어요")}
+function setPrice(k,key){const v=$(`pr_${k}_${key}`).value,n=Math.round(Number(v)*100);if(v!==""&&!(n>=0))return toast("금액을 확인해주세요");mutate(()=>{if(v==="")delete S.price[k+":"+key];else S.price[k+":"+key]=n});toast("저장했어요")}
+function setStars(k,id){const n=Math.round(Number($("os_"+id).value));if(!(n>0))return toast("별 개수를 확인해주세요");mutate(()=>S.optional[k].find(o=>o.id===id).stars=n);toast("저장했어요")}
+function delHw(k,id){mutate(()=>{const d=dayOf(S,todayStr(),k);d.hw=d.hw.filter(h=>h.id!==id);S.pending=S.pending.filter(p=>!(p.child===k&&p.key===id))})}
+function addOptional(k){const t=$("ma_core_"+k).value.trim();if(!t)return $("ma_core_"+k).focus();mutate(()=>S.optional[k].push({id:uid(),title:t,stars:1}))}
+function delOptional(k,id){mutate(()=>S.optional[k]=S.optional[k].filter(o=>o.id!==id))}
+
+/* ---- 로그인 ---- */
+function renderLogin(){app.innerHTML=`<div class="login"><div class="lleft"><img alt="GROWN family hub" src="${LOGO}"></div><div class="lright"><h1>Login</h1><div class="mut">프로필을 골라 PIN 4자리로 들어가요. 처음이면 PIN을 정해요. 정한 PIN은 엄마한테 알려 주세요.</div>
+${syncErr&&!loaded?`<div class="sync" style="text-align:left"><span class="g">연동 서버에 닿지 못했어요.</span><button class="btn w m" onclick="boot()">다시 연동</button></div>`:""}
+<div class="profiles">${MEMBERS.map(m=>`<button class="profile ${pinTarget===m.id?"sel":""}" onclick="pickProfile('${m.id}')">${ava(m.id)}<b>${m.name}</b><span class="mut">${!loaded?"불러오는 중…":S.pins[m.id]?"PIN 입력":"처음이에요 · PIN 정하기"}</span></button>`).join("")}</div>
+${pinTarget?`<div class="dots" aria-label="${pinBuf.length}자리 입력됨">${"●".repeat(pinBuf.length)}${"○".repeat(4-pinBuf.length)}</div><div class="pinpad">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(n=>n===""?"<span></span>":`<button ${n==="⌫"?'aria-label="지우기"':""} onclick="pinKey('${n}')">${n}</button>`).join("")}</div>`:""}</div></div>`}
+function pickProfile(id){if(!loaded)return toast("연동을 기다리는 중이에요");pinTarget=id;pinBuf="";render();document.querySelector(".pinpad").scrollIntoView({block:"nearest"})}
+function enter(id){me=id;pinTarget=null;selChild=id==="esther"?"esther":"grace";homeDate=missionDate=selDate=todayStr();calMonth=selDate.slice(0,7);tab="home";scrollTo(0,0)}
+function pinKey(n){if(!loaded||!pinTarget)return;if(n==="⌫")pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=n;
 if(pinBuf.length===4){const id=pinTarget,p=pinBuf;pinBuf="";
-if(!S.pins[id]){mutate(()=>S.pins[id]=hashPin(p));me=id;selChild=id==="esther"?"esther":"grace";tab="home";
-toast("PIN 정했어요. 엄마한테 알려주세요");render();return}
-if(S.pins[id]===hashPin(p)){me=id;selChild=id==="esther"?"esther":"grace";tab="home";render();return}
-toast("PIN이 달라요")}
-render()}
-loadRemote().catch(()=>{toast("연동 불러오기 실패 — 새로고침 해주세요");render()});
-render();
+if(!S.pins[id]){enter(id);mutate(()=>S.pins[id]=hashPin(p));toast("PIN을 정했어요. 엄마한테 알려주세요");return}
+if(S.pins[id]===hashPin(p))enter(id);else toast("PIN이 달라요")}render()}
+document.addEventListener("keydown",e=>{if(!me&&pinTarget){if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==="Backspace")pinKey("⌫")}else if(me&&modal&&e.key==="Escape")closeModal()});
+function boot(){loadRemote().catch(()=>{syncErr=true;render()})}
+render();boot();
 </script></body></html>
