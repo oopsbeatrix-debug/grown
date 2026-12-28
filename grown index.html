@@ -1,0 +1,403 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GROWN family hub</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:linear-gradient(160deg,#f3eefc,#fdf6ec 55%,#fdeef2);color:#3d3348;min-height:100dvh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:10px 14px;background:#8b7cc8;color:#fff;font-weight:700}
+button.ghost{background:#efe9fb;color:#5b4b8a}button.pink{background:#f2a7bb}button.small{padding:6px 10px;font-size:13px;border-radius:10px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #ddd2f2;border-radius:12px;background:#fff;color:#3d3348}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 96px}
+.card{background:rgba(255,255,255,.88);border:1px solid #eadff5;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 24px rgba(120,90,160,.08)}
+h1{font-size:26px;margin:4px 0}h2{font-size:18px;margin:2px 0 12px}h3{margin:8px 0}
+.muted{color:#8a7f9c;font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#f3eefc;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
+.chip.pink{background:#fde3ea}.chip.cream{background:#fdf0d5}
+.login{min-height:100dvh;display:grid;place-items:center;padding:16px}.loginbox{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:28px;background:#fff;box-shadow:0 18px 50px rgba(120,90,160,.18)}
+.loginleft{background:linear-gradient(160deg,#f6c9d8,#e6dcfb);display:grid;place-items:center;padding:36px;text-align:center}
+.logo{font-size:52px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 0 rgba(139,124,200,.35)}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px}
+.profile{background:#faf7ff;color:#3d3348;border:2px solid #eadff5;padding:20px 10px;font-size:18px;border-radius:20px}
+.profile.sel{border-color:#8b7cc8;background:#efe9fb}.avatar{font-size:38px;display:block;margin-bottom:6px}
+.pinpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:14px 0}
+.pinpad button{background:#f3eefc;color:#5b4b8a;font-size:20px;padding:14px 0}.dots{font-size:26px;letter-spacing:10px;text-align:center;min-height:34px}
+.flow{display:flex;gap:0;overflow-x:auto;padding:8px 2px}.node{min-width:118px;text-align:center;position:relative;padding:0 6px}
+.node:not(:last-child):after{content:"";position:absolute;top:26px;right:-24px;width:48px;border-top:2px dotted #c9b8ea}
+.node .ic{width:52px;height:52px;margin:auto;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#e9e1fb}
+.node:nth-child(2n) .ic{background:#fde3ea}.node:nth-child(3n) .ic{background:#e2f2e4}
+.missions{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;max-height:52vh;overflow-y:auto;padding-right:4px}
+.mission{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:14px;background:#faf7ff;min-width:0}
+.mission label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
+.mission.core label{color:#d63a4e;font-weight:700}.mission.done label{text-decoration:line-through;opacity:.55}
+.mission input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#8b7cc8}
+.reward{font-size:12px;color:#8a7f9c;white-space:nowrap}.pend{font-size:11px;background:#fdf0d5;border-radius:99px;padding:2px 7px;white-space:nowrap}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid #eadff5;display:flex;justify-content:center;z-index:20}
+.tabs button{flex:1;max-width:170px;background:none;color:#8a7f9c;border-radius:0;padding:12px 4px calc(12px + env(safe-area-inset-bottom));font-size:14px}
+.tabs button.on{color:#6d55b8}.tabs .ti{display:block;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal .dow{text-align:center;font-size:12px;color:#8a7f9c;padding:4px}
+.day{min-height:74px;background:#faf7ff;border-radius:12px;padding:5px;font-size:11px;overflow:hidden}.day.today{outline:2px solid #f2a7bb}.day b{font-size:12px}
+.ev{display:block;border-radius:6px;padding:2px 4px;margin-top:3px;background:#e9e1fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.pink{background:#fde3ea}.ev.green{background:#e2f2e4}.ev.cream{background:#fdf0d5}
+.dots7{display:flex;gap:10px}.rdot{width:38px;height:38px;border-radius:50%;background:#f1ebfa;display:grid;place-items:center;color:#b7a8d9;font-weight:800}
+.rdot.on{background:#8b7cc8;color:#fff}.rdot.today{outline:3px solid #f2a7bb}
+.banner{background:#fdf0d5;border:1px solid #f3d492;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#3d3348;color:#fff;padding:11px 18px;border-radius:99px;z-index:50;max-width:92vw;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(61,51,72,.45);display:grid;place-items:center;z-index:40;padding:16px}
+.modalbox{background:#fff;border-radius:24px;padding:22px;width:min(480px,100%);max-height:88dvh;overflow:auto}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.word{background:#faf7ff;border-radius:16px;padding:16px;text-align:center}.word b{font-size:20px}
+.seg{display:flex;gap:6px}.seg button{background:#efe9fb;color:#5b4b8a}.seg button.on{background:#8b7cc8;color:#fff}
+.logrow,.qrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f1ebfa;flex-wrap:wrap}
+.stars{font-size:30px;letter-spacing:3px;color:#f5b301}
+@media(max-width:640px){.loginbox{grid-template-columns:1fr}.loginleft{padding:20px}.logo{font-size:38px}
+.missions{grid-template-columns:1fr 1fr;gap:6px}.mission{padding:8px 6px}.mission label{font-size:13px}
+.day{min-height:56px;font-size:9px;padding:3px}.wrap{padding:10px 8px 96px}h1{font-size:21px}}
+</style></head><body><div id="app"></div>
+<script>
+"use strict";
+const SB_URL="https://tjfrvsdnnbaeutqlzdke.supabase.co";
+const SB_KEY="sb_publishable_SYCkWNBisGmnOkV7qJZxqw_pXGuyU3_";
+const MEMBERS=[{id:"grace",name:"Grace",icon:"🐱",child:true},{id:"esther",name:"Esther",icon:"🐰",child:true},
+{id:"mom",name:"엄마",icon:"🌸",parent:true},{id:"dad",name:"아빠",icon:"🌿",parent:true}];
+const WORDS={grace:[["several","몇몇의"],["suggest","제안하다"],["suddenly","갑자기"],["various","다양한"],["support","돕다"],["important","중요한"],["different","다른"],["usually","보통"],["possible","가능한"],["remember","기억하다"],["favorite","가장 좋아하는"],["together","함께"],["question","질문"],["answer","대답"],["beautiful","아름다운"]],
+esther:[["picture","그림"],["story","이야기"],["teacher","선생님"],["friend","친구"],["happy","행복한"],["school","학교"],["water","물"],["apple","사과"],["family","가족"],["morning","아침"],["little","작은"],["animal","동물"],["garden","정원"],["sister","자매"],["window","창문"]]};
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const todayStr=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=c=>"$"+(c/100).toFixed(2);
+function defaultState(){return{v:1,pins:{},seasonStart:null,coupleMemo:"",couponTypes:["면제권","간식구매권"],
+children:{grace:{stars:0,cents:0,goal:500,gitan:{level:"J",page:14,side:"a",pages:3},coupons:[],memo:""},
+esther:{stars:0,cents:0,goal:500,gitan:{level:"H",page:4,side:"a",pages:3},coupons:[],memo:""}},
+optional:{grace:[],esther:[]},days:{},pending:[],log:[],events:[],rides:[],rhythm:{grace:{},esther:{}},couponChoice:{},starChoice:{},hwNote:{grace:"",esther:""}}}
+function dayOf(S,date,child){S.days[date]=S.days[date]||{};S.days[date][child]=S.days[date][child]||{checks:{},approved:{},hw:[],extra:[],wordsDone:false,mode:"normal",photos:[]};return S.days[date][child]}
+function gitanRange(g){const faces=g.pages*2;let p=g.page,s=g.side==="a"?0:1;const start=g.level+" "+p+g.side;
+for(let i=1;i<faces;i++){s++;if(s>1){s=0;p++}}return start+"–"+p+(s?"b":"a")}
+function advanceGitan(g){let p=g.page,s=g.side==="a"?0:1;for(let i=0;i<g.pages*2;i++){s++;if(s>1){s=0;p++}}g.page=p;g.side=s?"b":"a"}
+function fixedEvents(dateStr){const d=new Date(dateStr+"T12:00:00"),dow=d.getDay(),out=[];
+const tut={1:[["esther","15:30"],["grace","16:30"]],3:[["esther","17:00"],["grace","18:00"]],6:[["esther","09:00"],["grace","10:00"]]};
+(tut[dow]||[]).forEach(([who,time])=>out.push({id:"tut"+dateStr+who,title:"영어과외",time,who:[who],cat:"과외"}));
+const winter=dateStr>="2026-12-28"&&dateStr<="2027-01-01";
+const noGolf=dateStr==="2026-12-26"||dateStr==="2026-12-27";
+if(winter&&dow>=1&&dow<=5)out.push({id:"wg"+dateStr,title:"골프레슨 방학특강",time:"13:00",who:["grace","esther"],cat:"골프"});
+else if(!noGolf){if(dow===6)out.push({id:"g"+dateStr,title:"골프",time:"11:30",who:["grace","esther"],cat:"골프"});
+if(dow===0)out.push({id:"g"+dateStr,title:"골프",time:"13:30",who:["grace","esther"],cat:"골프"})}
+return out}
+function classify(text){const t=text.toLowerCase();let who=[];
+if(/(^|[\s,])g([\s,]|$)|grace/.test(t))who.push("grace");
+if(/(^|[\s,])e([\s,]|$)|esther/.test(t))who.push("esther");
+if(/엄마/.test(text)&&/아빠/.test(text))who=["family"];
+else{if(/엄마/.test(text))who.push("mom");if(/아빠/.test(text))who.push("dad")}
+if(/가족/.test(text))who=["family"];
+let cat="일정";if(/골프/.test(text))cat="골프";else if(/과외/.test(text))cat="과외";
+else if(/학교|행사/.test(text))cat="학교행사";else if(/결혼기념일|생일|가족/.test(text))cat="가족행사";
+const title=text.replace(/(^|[\s,])[ge](?=[\s,]|$)/gi," ").replace(/\s+/g," ").trim()||text;
+return{who:who.length?[...new Set(who)]:["family"],cat,title}}
+function wordsFor(child,dateStr){const list=WORDS[child];const n=Math.floor(new Date(dateStr+"T12:00:00")/864e5);
+return Array.from({length:5},(_,i)=>list[(n*5+i)%list.length])}
+function coreDone(S,date,child){const d=dayOf(S,date,child);if(d.mode==="rest")return false;
+const slots=[!!d.approved.gitan,d.hw.some(h=>h.status==="approved"),!!(d.approved.school||d.approved.book)];
+return d.mode==="light"?slots.some(Boolean):slots.every(Boolean)}
+function weekDates(dateStr){const d=new Date(dateStr+"T12:00:00");const mon=new Date(d);mon.setDate(d.getDate()-((d.getDay()+6)%7));
+return Array.from({length:7},(_,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);return todayStr(x)})}
+function afterApprove(S,date,child){if(coreDone(S,date,child)&&!S.rhythm[child][date]){S.rhythm[child][date]=true;
+const cnt=weekDates(date).filter(x=>S.rhythm[child][x]).length;
+if(cnt>=5&&!S.couponChoice[child])S.couponChoice[child]="rhythm-"+weekDates(date)[0]}
+if(S.children[child].stars>=50&&!S.starChoice[child])S.starChoice[child]=true}
+function approvePending(S,pid,byAuto){const i=S.pending.findIndex(p=>p.id===pid);if(i<0)return false;
+const p=S.pending[i];S.pending.splice(i,1);const d=dayOf(S,p.date,p.child),c=S.children[p.child];
+c.cents+=p.cents||0;c.stars+=p.stars||0;
+if(p.kind==="hw"){const h=d.hw.find(x=>x.id===p.key);if(h)h.status="approved"}
+else if(p.kind==="extra"){const x=d.extra.find(x=>x.id===p.key);if(x)x.status="approved"}
+else d.approved[p.key]=true;
+if(p.key==="gitan")advanceGitan(c.gitan);
+S.log.unshift({id:uid(),ts:Date.now(),child:p.child,title:p.title,cents:p.cents||0,stars:p.stars||0,
+date:p.date,key:p.key,kind:p.kind,cancelled:false,auto:!!byAuto});
+afterApprove(S,p.date,p.child);return true}
+function cancelLog(S,lid){const l=S.log.find(x=>x.id===lid);if(!l||l.cancelled)return false;l.cancelled=true;
+const c=S.children[l.child],d=dayOf(S,l.date,l.child);c.cents-=l.cents;c.stars-=l.stars;
+if(l.kind==="hw"){const h=d.hw.find(x=>x.id===l.key);if(h)h.status="todo"}
+else if(l.kind==="extra"){const x=d.extra.find(x=>x.id===l.key);if(x)x.status="todo"}
+else if(l.kind==="words"){d.wordsDone=false}
+else{delete d.approved[l.key];delete d.checks[l.key]}
+if(S.rhythm[l.child][l.date]&&!coreDone(S,l.date,l.child))delete S.rhythm[l.child][l.date];
+return true}
+if(typeof module!=="undefined"&&module.exports){module.exports={defaultState,dayOf,classify,fixedEvents,approvePending,cancelLog,coreDone,gitanRange,wordsFor}}
+</script>
+<script>
+"use strict";
+let S=defaultState(),me=null,tab="home",selChild="grace",knownUpdated=null,saving=false,dirty=false,pinTarget=null,pinBuf="",calMonth=todayStr().slice(0,7),wordStage=null;
+const $=id=>document.getElementById(id),app=$("app");
+const isParent=()=>me&&(me==="mom"||me==="dad");
+const viewChild=()=>isParent()?selChild:me;
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+async function sbFetch(path,opt={}){const r=await fetch(SB_URL+"/rest/v1/"+path,{...opt,headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",...(opt.headers||{})}});
+if(!r.ok)throw new Error("Supabase "+r.status);const tx=await r.text();return tx?JSON.parse(tx):null}
+async function loadRemote(){const rows=await sbFetch("grown_state?id=eq.1&select=data,updated_at");
+if(!rows.length){await sbFetch("grown_state",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({id:1,data:S})});return loadRemote()}
+knownUpdated=rows[0].updated_at;
+if(!rows[0].data||!rows[0].data.v){await saveRemote(true);return}
+S=Object.assign(defaultState(),rows[0].data);autoApprove();render()}
+async function saveRemote(force){if(saving){dirty=true;return}saving=true;
+try{const body=JSON.stringify({data:S,updated_at:new Date().toISOString()});
+const q="grown_state?id=eq.1"+(!force&&knownUpdated?"&updated_at=eq."+encodeURIComponent(knownUpdated):"");
+const rows=await sbFetch(q,{method:"PATCH",headers:{Prefer:"return=representation"},body});
+if(!rows||!rows.length){toast("다른 기기에서 먼저 바꿨어요. 새로 불러올게요.");await loadRemote()}
+else knownUpdated=rows[0].updated_at;
+}catch(e){toast("저장 실패 — 인터넷 확인해주세요")}saving=false;
+if(dirty){dirty=false;saveRemote()}}
+function mutate(fn){fn();render();saveRemote()}
+function autoApprove(){const cut=Date.now()-864e5;let changed=false;
+[...S.pending].filter(p=>p.ts<cut).forEach(p=>{if(approvePending(S,p.id,true))changed=true});
+if(changed)saveRemote()}
+setInterval(()=>{if(me&&!saving&&document.visibilityState==="visible")loadRemote().catch(()=>{})},12000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&me)loadRemote().catch(()=>{})});
+function hashPin(p){let h=0;for(const c of p+"grown")h=(h*31+c.charCodeAt(0))>>>0;return String(h)}
+function render(){if(!me)return renderLogin();
+const child=viewChild(),c=S.children[child],date=todayStr(),d=dayOf(S,date,child);
+let h=`<div class="wrap"><div class="row"><div class="grow"><h1>안녕하세요, ${esc(MEMBERS.find(m=>m.id===me).name)}</h1>
+<div class="muted">${date} · 연동 켜짐</div></div>
+<span class="chip">⭐ ${c.stars}개</span><span class="chip pink">🐷 ${money(c.cents)}</span>
+<button class="ghost small" onclick="logout()">로그아웃</button></div>`;
+const soon=S.rides.filter(r=>r.date===date&&r.time).find(r=>{const t=new Date(date+"T"+r.time)-Date.now();return t>0&&t<=36e5});
+if(soon)h+=`<div class="banner">🔔 출발 30분 전 알림 — ${esc(soon.time)} ${esc(soon.from)} → ${esc(soon.to)} (담당 ${esc(soon.driver||"")})</div>`;
+if(isParent()&&S.pending.length)h+=`<div class="banner">승인 대기 ${S.pending.length}개가 있어요. 부모 탭에서 확인해주세요.</div>`;
+if(tab==="home")h+=homeHtml(child,date,d);
+else if(tab==="schedule")h+=scheduleHtml(date);
+else if(tab==="mission")h+=missionHtml(child,date,d,true);
+else if(tab==="wallet")h+=walletHtml(child);
+else if(tab==="parent"&&isParent())h+=parentHtml(date);
+h+="</div>"+tabsHtml();
+const choice=S.couponChoice[me]||S.starChoice[me];
+if(choice&&!isParent())h+=`<div class="modal"><div class="modalbox"><h2>🎉 쿠폰을 골라주세요</h2>
+${S.couponTypes.map(t=>`<button style="display:block;width:100%;margin:8px 0" onclick="pickCoupon('${esc(t)}')">${esc(t)}</button>`).join("")}
+</div></div>`;
+app.innerHTML=h}
+function logout(){me=null;pinTarget=null;render()}
+function tabsHtml(){const t=[["home","🏠","홈"],["schedule","🗓️","일정"],["mission","✅","미션"],["wallet","👛","지갑"]];
+if(isParent())t.push(["parent","🌸","부모"]);
+return `<nav class="tabs">${t.map(([k,i,n])=>`<button class="${tab===k?"on":""}" onclick="tab='${k}';render()"><span class="ti">${i}</span>${n}</button>`).join("")}</nav>`}
+function childSeg(){if(!isParent())return"";return `<div class="seg" style="margin:10px 0">
+${["grace","esther"].map(k=>`<button class="${selChild===k?"on":""}" onclick="selChild='${k}';render()">${k==="grace"?"Grace":"Esther"}</button>`).join("")}</div>`}
+function eventsOn(date){const all=[...fixedEvents(date),...S.events.filter(e=>e.date===date)];
+const seen=new Map();all.forEach(e=>{const k=e.time+e.title;if(seen.has(k)){const o=seen.get(k);o.who=[...new Set([...o.who,...e.who])]}else seen.set(k,{...e,who:[...e.who]})});
+return[...seen.values()].sort((a,b)=>a.time.localeCompare(b.time))}
+const whoName=w=>({grace:"Grace",esther:"Esther",mom:"엄마",dad:"아빠",family:"가족"}[w]||w);
+function homeHtml(child,date,d){const evs=eventsOn(date);
+return `<div class="card"><h2>오늘의 가족 스케줄</h2><div class="flow">
+${evs.length?evs.map(e=>`<div class="node"><div class="ic">${e.cat==="골프"?"⛳":e.cat==="과외"?"📖":"🗓️"}</div>
+<b>${esc(e.title)}</b><div class="muted">${esc(e.time)}<br>${e.who.map(whoName).join("·")}</div></div>`).join(""):'<p class="muted">오늘 일정이 없어요</p>'}
+</div></div>
+<div class="card"><h2>🚗 라이드 요청</h2><div class="row">
+<input id="rFrom" placeholder="어디서" class="grow"><input id="rTo" placeholder="어디로" class="grow">
+<input id="rTime" type="time" style="width:140px"></div>
+<details style="margin-top:8px"><summary class="muted">담당·메모</summary><div class="row" style="margin-top:8px">
+<select id="rDriver" class="grow">${["엄마","아빠","큰엄마","큰아빠","할머니","할아버지","기타"].map(x=>`<option>${x}</option>`).join("")}</select>
+<input id="rMemo" placeholder="메모" class="grow"></div></details>
+<button class="pink" style="margin-top:10px" onclick="addRide()">차량 요청하기</button>
+${S.rides.filter(r=>r.date===date).map(r=>`<div class="logrow"><span class="grow">${esc(r.time)} ${esc(r.from)} → ${esc(r.to)} · ${esc(r.driver||"")}</span>
+<button class="ghost small" onclick="delRide('${r.id}')">삭제</button></div>`).join("")}</div>
+${missionHtml(child,date,d,false)}`}
+function addRide(){const from=$("rFrom").value.trim(),to=$("rTo").value.trim(),time=$("rTime").value;
+if(!from||!to||!time)return toast("어디서·어디로·시간을 넣어주세요");
+mutate(()=>S.rides.push({id:uid(),date:todayStr(),from,to,time,driver:$("rDriver")?.value||"엄마",memo:$("rMemo")?.value||""}))}
+function delRide(id){mutate(()=>S.rides=S.rides.filter(r=>r.id!==id))}
+function missionItems(child,date,d){const c=S.children[child],items=[];
+items.push({key:"gitan",kind:"core",title:`기탄 (${gitanRange(c.gitan)})`,reward:"$0.10",cents:10,core:true,
+extra:`<span class="row" style="gap:4px"><button class="ghost small" onclick="gitanPages('${child}',-0.5)">−</button>${c.gitan.pages}장<button class="ghost small" onclick="gitanPages('${child}',0.5)">+</button></span>`});
+d.hw.forEach(h=>items.push({key:h.id,kind:"hw",title:h.title,reward:"$0.05",cents:5,core:true,status:h.status}));
+items.push({key:"school",kind:"core",title:"학교숙제",reward:"$0.10",cents:10,core:true});
+items.push({key:"book",kind:"core",title:"영어책 30분",reward:"$0.10",cents:10,core:true});
+items.push({key:"words",kind:"words",title:"오늘의 단어 5개",reward:"⭐1",stars:1});
+S.optional[child].forEach(o=>items.push({key:o.id,kind:"optional",title:o.title,reward:"⭐"+(o.stars||1),stars:o.stars||1}));
+d.extra.forEach(x=>items.push({key:x.id,kind:"extra",title:x.title,reward:"승인 시 결정",status:x.status}));
+return items}
+function itemState(child,date,d,it){if(it.kind==="hw"||it.kind==="extra")return it.status==="approved"?"done":it.status==="pending"?"pending":d.checks[it.key]?"pending":"todo";
+if(it.kind==="words")return d.wordsDone?"done":"todo";
+if(d.approved[it.key])return"done";if(S.pending.some(p=>p.child===child&&p.date===date&&p.key===it.key))return"pending";
+return d.checks[it.key]?"pending":"todo"}
+function missionHtml(child,date,d,full){const items=missionItems(child,date,d),wk=weekDates(date);
+let h=`<div class="card">${full?childSeg():""}<div class="row"><h2 class="grow">내 미션</h2>
+<span class="chip pink">${items.filter(i=>itemState(child,date,d,i)==="done").length} / ${items.length} 완료</span></div>`;
+if(d.mode!=="normal")h+=`<div class="banner">${d.mode==="light"?"가벼운날 — 핵심 1개만 해도 완료예요":"쉬는날 — 오늘은 쉬어요"}</div>`;
+h+=`<div class="missions">${items.map(it=>{const st=itemState(child,date,d,it);
+return `<div class="mission ${it.core?"core":""} ${st==="done"?"done":""}">
+<input type="checkbox" ${st!=="todo"?"checked":""} ${st==="done"?"disabled":""} onchange="toggleMission('${child}','${it.key}','${it.kind}',this.checked)">
+<label>${esc(it.title)}</label>${it.extra||""}${st==="pending"?'<span class="pend">승인대기</span>':""}
+<span class="reward">${it.reward}</span></div>`}).join("")}</div>
+<div class="row" style="margin-top:14px"><h3 class="grow">주간 리듬</h3><span class="muted">주 5번이면 쿠폰</span></div>
+<div class="dots7">${wk.map((x,i)=>`<div style="text-align:center"><div class="rdot ${S.rhythm[child][x]?"on":""} ${x===date?"today":""}">${S.rhythm[child][x]?"✓":""}</div>
+<div class="muted">${"월화수목금토일"[i]}</div></div>`).join("")}</div>`;
+if(full)h+=`<div class="row" style="margin-top:16px">
+<button class="ghost small" onclick="toggleBox('hwAddBox')">숙제추가</button>
+<button class="ghost small" onclick="toggleBox('extraBox')">승인대기추가</button>
+<button class="ghost small" onclick="toggleBox('noteBox')">과외알림장</button>
+<button class="ghost small" onclick="toggleBox('photoBox')">숙제사진올리기</button></div>
+<div id="hwAddBox" hidden style="margin-top:10px"><div class="row"><input id="hwAdd" class="grow" placeholder="숙제 제목 (쉼표로 여러 개)">
+<button onclick="addHw('${child}')">추가</button></div></div>
+<div id="extraBox" hidden style="margin-top:10px"><div class="row"><input id="extraTitle" class="grow" placeholder="한 일을 한 줄로">
+<button onclick="addExtra('${child}')">승인대기 올리기</button></div></div>
+<div id="noteBox" hidden style="margin-top:10px"><textarea id="hwNote" rows="2" placeholder="예: D1,D2,D3,영어단어 ICH">${esc(S.hwNote[child]||"")}</textarea>
+<button style="margin-top:8px" onclick="saveNote('${child}')">저장하고 잠그기</button>
+<span class="muted">쉼표마다 필수 숙제 체크박스, 항목당 $0.05</span></div>
+<div id="photoBox" hidden style="margin-top:10px"><div class="row">
+<select id="photoType" style="width:140px"><option>학교숙제</option><option>과외숙제</option></select>
+<input type="file" accept="image/*" class="grow" onchange="addPhoto('${child}',this)"></div>
+${d.photos.map(p=>`<div class="muted">📷 ${esc(p.type)} · ${esc(p.name)}</div>`).join("")}</div>
+${wordsHtml(child,date,d)}`;
+return h+"</div>"}
+function toggleBox(id){const e=$(id);e.hidden=!e.hidden;if(!e.hidden)e.querySelector("input,textarea")?.focus()}
+function gitanPages(child,delta){mutate(()=>{const g=S.children[child].gitan;g.pages=Math.max(0.5,Math.min(10,g.pages+delta))})}
+function toggleMission(child,key,kind,checked){const date=todayStr(),d=dayOf(S,date,child);
+if(kind==="words"){if(checked){wordStage="memorize";tab="mission";render()}return}
+const it=missionItems(child,date,d).find(x=>x.key===key);if(!it)return;
+mutate(()=>{if(checked){d.checks[key]=true;
+if(kind==="hw"){const h=d.hw.find(x=>x.id===key);if(h)h.status="pending"}
+if(kind==="extra"){const x=d.extra.find(x=>x.id===key);if(x)x.status="pending"}
+if(!S.pending.some(p=>p.child===child&&p.date===date&&p.key===key))
+S.pending.push({id:uid(),child,date,key,kind,title:it.title,cents:it.cents||0,stars:it.stars||0,ts:Date.now()});
+}else{delete d.checks[key];S.pending=S.pending.filter(p=>!(p.child===child&&p.date===date&&p.key===key));
+if(kind==="hw"){const h=d.hw.find(x=>x.id===key);if(h&&h.status==="pending")h.status="todo"}
+if(kind==="extra"){const x=d.extra.find(x=>x.id===key);if(x&&x.status==="pending")x.status="todo"}}})}
+function addHw(child){const v=$("hwAdd").value.trim();if(!v)return;const date=todayStr();
+mutate(()=>{const d=dayOf(S,date,child);v.split(",").map(x=>x.trim()).filter(Boolean)
+.forEach(t=>d.hw.push({id:uid(),title:t,status:"todo"}))})}
+function addExtra(child){const v=$("extraTitle").value.trim();if(!v)return;const date=todayStr();
+mutate(()=>{const d=dayOf(S,date,child),id=uid();d.extra.push({id,title:v,status:"pending"});
+S.pending.push({id:uid(),child,date,key:id,kind:"extra",title:v,cents:0,stars:0,ts:Date.now()})})}
+function saveNote(child){const v=$("hwNote").value.trim();const date=todayStr();
+mutate(()=>{S.hwNote[child]=v;const d=dayOf(S,date,child);
+v.split(",").map(x=>x.trim()).filter(Boolean).forEach(t=>{
+if(!d.hw.some(h=>h.title===t))d.hw.push({id:uid(),title:t,status:"todo"})})});
+toast("알림장 저장했어요")}
+function addPhoto(child,input){const f=input.files[0];if(!f)return;const date=todayStr(),type=$("photoType").value;
+mutate(()=>dayOf(S,date,child).photos.push({type,name:f.name}));toast("사진 이름만 기록했어요")}
+function wordsHtml(child,date,d){const ws=wordsFor(child,date);
+if(d.wordsDone)return `<div class="card" style="margin:14px 0 0"><h3>오늘의 단어 ✓ 완료</h3></div>`;
+if(wordStage==="test")return `<div class="card" style="margin:14px 0 0"><h3>스펠링 쓰기</h3>
+<div class="wordgrid">${ws.map(([w,m],i)=>`<div class="word"><b>${esc(m)}</b>
+<input id="wq${i}" placeholder="영어로 쓰기" autocomplete="off" style="margin-top:8px"></div>`).join("")}</div>
+<button style="margin-top:12px" onclick="submitWords('${child}')">제출</button></div>`;
+return `<div class="card" style="margin:14px 0 0"><h3>오늘의 단어 5개</h3>
+<div class="wordgrid">${ws.map(([w,m])=>`<div class="word"><b>${esc(w)}</b><div class="muted">${esc(m)}</div></div>`).join("")}</div>
+<button style="margin-top:12px" onclick="wordStage='test';render()">다 외웠어요 · 퀴즈</button>
+<span class="muted">안 해도 불이익 없어요</span></div>`}
+function submitWords(child){const date=todayStr(),ws=wordsFor(child,date);
+const wrong=ws.filter(([w],i)=>($("wq"+i).value.trim().toLowerCase()!==w));
+if(wrong.length)return toast("틀린 단어가 "+wrong.length+"개 있어요. 다시 봐주세요");
+wordStage=null;mutate(()=>{const d=dayOf(S,date,child);if(d.wordsDone)return;d.wordsDone=true;
+S.children[child].stars+=1;S.log.unshift({id:uid(),ts:Date.now(),child,title:"오늘의 단어",cents:0,stars:1,date,key:"words",kind:"words",cancelled:false});
+afterApprove(S,date,child)});toast("통과! ⭐1 지급됐어요")}
+function pickCoupon(type){const child=me;mutate(()=>{const c=S.children[child];
+if(S.starChoice[child]&&!S.couponChoice[child])c.stars-=50;
+delete S.couponChoice[child];delete S.starChoice[child];
+c.coupons.push({id:uid(),type,issued:Date.now(),expires:Date.now()+14*864e5,status:"have"})})}
+</script>
+<script>
+"use strict";
+function scheduleHtml(date){const[y,m]=calMonth.split("-").map(Number);
+const first=new Date(y,m-1,1),start=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();
+let cells="월화수목금토일".split("").map(x=>`<div class="dow">${x}</div>`).join("");
+for(let i=0;i<start;i++)cells+="<div></div>";
+for(let dd=1;dd<=days;dd++){const ds=`${y}-${String(m).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+cells+=`<div class="day ${ds===date?"today":""}"><b>${dd}</b>${eventsOn(ds).map(e=>
+`<span class="ev ${e.cat==="골프"?"green":e.cat==="과외"?"pink":"cream"}">${esc(e.time)} ${esc(e.title)}</span>`).join("")}</div>`}
+return `<div class="card"><div class="row"><button class="ghost small" onclick="moveMonth(-1)">‹</button>
+<h2 class="grow" style="text-align:center">${y}년 ${m}월</h2>
+<button class="ghost small" onclick="moveMonth(1)">›</button></div><div class="cal">${cells}</div></div>
+<div class="card"><h2>일정 추가</h2><div class="row"><input id="evText" class="grow" placeholder="예: g,e 골프레슨 / g 친구 집방문" oninput="evPreview()">
+<input id="evDate" type="date" value="${date}" style="width:160px"><input id="evTime" type="time" value="15:00" style="width:130px"></div>
+<div id="evPrev" class="muted" style="margin:8px 0"></div><button onclick="addEvent()">추가</button>
+${S.events.filter(e=>e.date>=date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(e=>
+`<div class="logrow"><span class="grow">${esc(e.date)} ${esc(e.time)} ${esc(e.title)} · ${e.who.map(whoName).join("·")} · ${esc(e.cat)}</span>
+<button class="ghost small" onclick="delEvent('${e.id}')">삭제</button></div>`).join("")}</div>`}
+function moveMonth(n){let[y,m]=calMonth.split("-").map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}
+calMonth=y+"-"+String(m).padStart(2,"0");render()}
+function evPreview(){const v=$("evText").value;if(!v.trim()){$("evPrev").textContent="";return}
+const c=classify(v);$("evPrev").textContent=`미리보기: ${c.title} · ${c.who.map(whoName).join("·")} · ${c.cat}`}
+function addEvent(){const v=$("evText").value.trim();if(!v)return;const c=classify(v);
+mutate(()=>S.events.push({id:uid(),date:$("evDate").value,time:$("evTime").value,...c}))}
+function delEvent(id){mutate(()=>S.events=S.events.filter(e=>e.id!==id))}
+function walletHtml(child){const c=S.children[child];
+return `<div class="card">${childSeg()}<h2>${child==="grace"?"Grace":"Esther"} 지갑</h2>
+<div class="row"><span class="chip pink" style="font-size:18px">🐷 ${money(c.cents)}</span>
+<span class="muted">목표 ${money(c.goal)}</span></div>
+<div style="background:#f1ebfa;border-radius:99px;height:14px;margin:12px 0;overflow:hidden">
+<div style="height:100%;width:${Math.min(100,c.cents/c.goal*100)}%;background:#f2a7bb"></div></div>
+<div class="stars">${"★".repeat(Math.min(10,c.stars))}${"☆".repeat(Math.max(0,10-Math.min(10,c.stars)))}</div>
+<b>별 ${c.stars}개</b> <span class="muted">50개 모으면 쿠폰</span>
+<h3 style="margin-top:18px">쿠폰 지갑</h3>
+${c.coupons.filter(x=>x.status!=="used").length?c.coupons.filter(x=>x.status!=="used").map(x=>
+`<div class="logrow"><span class="grow">🎟️ ${esc(x.type)} <span class="muted">${new Date(x.expires).toLocaleDateString("ko-KR")}까지${x.status==="usePending"?" · 사용 승인대기":""}</span></span>
+${x.status==="have"?`<button class="small" onclick="useCoupon('${child}','${x.id}')">사용 요청</button>`:""}</div>`).join("")
+:'<p class="muted">쿠폰이 없어요</p>'}
+<h3 style="margin-top:18px">메모</h3><textarea id="childMemo" rows="3">${esc(c.memo||"")}</textarea>
+<button style="margin-top:8px" onclick="saveMemo('${child}')">메모 저장</button></div>`}
+function useCoupon(child,id){mutate(()=>{const x=S.children[child].coupons.find(x=>x.id===id);if(x)x.status="usePending"})}
+function saveMemo(child){const v=$("childMemo").value;mutate(()=>S.children[child].memo=v);toast("저장했어요")}
+function parentHtml(date){const pend=[...S.pending].sort((a,b)=>a.ts-b.ts);
+const couponReqs=["grace","esther"].flatMap(ch=>S.children[ch].coupons.filter(x=>x.status==="usePending").map(x=>({ch,x})));
+return `<div class="card"><h2>승인 대기 ${pend.length}개</h2>
+${pend.length?`<button class="pink" onclick="approveAll()">전부 승인</button>`:""}
+${pend.map(p=>`<div class="qrow"><span class="grow"><b>${whoName(p.child)}</b> ${esc(p.title)}
+<span class="muted">${p.cents?money(p.cents):p.stars?"⭐"+p.stars:"보상 미정"}</span></span>
+${p.kind==="extra"?`<input id="rw-${p.id}" type="number" placeholder="센트" style="width:90px">
+<input id="rs-${p.id}" type="number" placeholder="별" style="width:70px">`:""}
+<button class="small" onclick="approveOne('${p.id}')">승인</button>
+<button class="ghost small" onclick="rejectOne('${p.id}')">반려</button></div>`).join("")||'<p class="muted">대기 중인 게 없어요</p>'}
+${couponReqs.map(({ch,x})=>`<div class="qrow"><span class="grow">🎟️ ${whoName(ch)} ${esc(x.type)} 사용 요청</span>
+<button class="small" onclick="couponDecision('${ch}','${x.id}',true)">승인</button>
+<button class="ghost small" onclick="couponDecision('${ch}','${x.id}',false)">반려</button></div>`).join("")}</div>
+<div class="card"><h2>오늘 모드 · 시즌</h2>${["grace","esther"].map(ch=>{const d=dayOf(S,date,ch);
+return `<div class="row" style="margin:8px 0"><b style="width:64px">${whoName(ch)}</b><div class="seg">
+${[["normal","보통날"],["light","가벼운날"],["rest","쉬는날"]].map(([k,n])=>
+`<button class="${d.mode===k?"on":""}" onclick="setMode('${ch}','${k}')">${n}</button>`).join("")}</div></div>`}).join("")}
+<div class="row" style="margin-top:12px"><span class="grow">${S.seasonStart?"시즌 시작: "+esc(S.seasonStart):"시즌 아직 시작 전"}</span>
+<button onclick="mutate(()=>S.seasonStart=todayStr())">시즌 시작</button></div>
+<h3 style="margin-top:16px">선택 미션 추가</h3><div class="row">
+<select id="optChild" style="width:110px"><option value="grace">Grace</option><option value="esther">Esther</option></select>
+<input id="optTitle" class="grow" placeholder="예: 이불개기"><input id="optStars" type="number" value="1" style="width:70px">
+<button onclick="addOptional()">추가</button></div>
+${["grace","esther"].flatMap(ch=>S.optional[ch].map(o=>`<div class="logrow"><span class="grow">${whoName(ch)} · ${esc(o.title)} ⭐${o.stars}</span>
+<button class="ghost small" onclick="delOptional('${ch}','${o.id}')">삭제</button></div>`)).join("")}</div>
+<div class="card"><h2>보상 로그</h2>
+${S.log.slice(0,60).map(l=>`<div class="logrow" style="${l.cancelled?"opacity:.5":""}">
+<span class="grow">${new Date(l.ts).toLocaleString("ko-KR")} · <b>${whoName(l.child)}</b> ${esc(l.title)}
+${l.cents?money(l.cents):""}${l.stars?"⭐"+l.stars:""}${l.cancelled?' <span class="pend">취소됨</span>':""}</span>
+${l.cancelled?"":`<button class="ghost small" onclick="if(confirm('취소하면 보상 회수하고 미션이 안 한 상태로 돌아가요'))mutate(()=>cancelLog(S,'${l.id}'))">취소</button>`}
+</div>`).join("")||'<p class="muted">아직 기록이 없어요</p>'}</div>
+<div class="card"><h2>부부 메모</h2><textarea id="coupleMemo" rows="4">${esc(S.coupleMemo||"")}</textarea>
+<button style="margin-top:8px" onclick="mutate(()=>S.coupleMemo=$('coupleMemo').value);toast('저장했어요')">저장</button></div>`}
+function approveOne(id){const p=S.pending.find(x=>x.id===id);if(!p)return;
+if(p.kind==="extra"){p.cents=Number($("rw-"+id)?.value||0);p.stars=Number($("rs-"+id)?.value||0)}
+mutate(()=>approvePending(S,id))}
+function approveAll(){mutate(()=>{[...S.pending].forEach(p=>approvePending(S,p.id))})}
+function rejectOne(id){mutate(()=>{const p=S.pending.find(x=>x.id===id);S.pending=S.pending.filter(x=>x.id!==id);
+if(p){const d=dayOf(S,p.date,p.child);delete d.checks[p.key];
+if(p.kind==="hw"){const h=d.hw.find(x=>x.id===p.key);if(h)h.status="todo"}
+if(p.kind==="extra"){const x=d.extra.find(x=>x.id===p.key);if(x)x.status="todo"}}})}
+function couponDecision(ch,id,ok){mutate(()=>{const x=S.children[ch].coupons.find(x=>x.id===id);
+if(x)x.status=ok?"used":"have"})}
+function setMode(ch,mode){mutate(()=>dayOf(S,todayStr(),ch).mode=mode)}
+function addOptional(){const ch=$("optChild").value,t=$("optTitle").value.trim();if(!t)return;
+mutate(()=>S.optional[ch].push({id:uid(),title:t,stars:Number($("optStars").value||1)}))}
+function delOptional(ch,id){mutate(()=>S.optional[ch]=S.optional[ch].filter(o=>o.id!==id))}
+function renderLogin(){app.innerHTML=`<div class="login"><div class="loginbox">
+<div class="loginleft"><div><div style="font-size:54px">🐱🐰</div><div class="logo">GROWN</div>
+<div style="color:#fff;font-weight:700">family hub</div></div></div>
+<div><div class="profiles">${MEMBERS.map(m=>`<button class="profile ${pinTarget===m.id?"sel":""}" onclick="pickProfile('${m.id}')">
+<span class="avatar">${m.icon}</span>${m.name}<div class="muted">${S.pins[m.id]?"PIN 입력":"처음이에요 · PIN 정하기"}</div></button>`).join("")}</div>
+${pinTarget?`<div class="dots">${"●".repeat(pinBuf.length)}${"○".repeat(4-pinBuf.length)}</div>
+<div class="pinpad">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(n=>n===""?"<span></span>":
+`<button onclick="pinKey('${n}')">${n}</button>`).join("")}</div>`:'<p class="muted" style="text-align:center">프로필을 골라주세요</p>'}
+</div></div></div>`}
+function pickProfile(id){pinTarget=id;pinBuf="";render()}
+function pinKey(n){if(n==="⌫")pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=n;
+if(pinBuf.length===4){const id=pinTarget,p=pinBuf;pinBuf="";
+if(!S.pins[id]){mutate(()=>S.pins[id]=hashPin(p));me=id;selChild=id==="esther"?"esther":"grace";tab="home";
+toast("PIN 정했어요. 엄마한테 알려주세요");render();return}
+if(S.pins[id]===hashPin(p)){me=id;selChild=id==="esther"?"esther":"grace";tab="home";render();return}
+toast("PIN이 달라요")}
+render()}
+loadRemote().catch(()=>{toast("연동 불러오기 실패 — 새로고침 해주세요");render()});
+render();
+</script></body></html>
