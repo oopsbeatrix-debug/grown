@@ -3,55 +3,88 @@
 <title>GROWN family hub</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:linear-gradient(160deg,#f3eefc,#fdf6ec 55%,#fdeef2);color:#3d3348;min-height:100dvh}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:radial-gradient(900px 500px at 15% -5%,#e7defa,transparent),radial-gradient(800px 500px at 95% 0,#fde3ea,transparent),linear-gradient(160deg,#f6f1fd,#fdf8ee 55%,#fdf0f3);color:#3a3049;min-height:100dvh}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:10px 14px;background:#8b7cc8;color:#fff;font-weight:700}
-button.ghost{background:#efe9fb;color:#5b4b8a}button.pink{background:#f2a7bb}button.small{padding:6px 10px;font-size:13px;border-radius:10px}
-input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #ddd2f2;border-radius:12px;background:#fff;color:#3d3348}
-.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 96px}
-.card{background:rgba(255,255,255,.88);border:1px solid #eadff5;border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 6px 24px rgba(120,90,160,.08)}
-h1{font-size:26px;margin:4px 0}h2{font-size:18px;margin:2px 0 12px}h3{margin:8px 0}
-.muted{color:#8a7f9c;font-size:13px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
-.chip{display:inline-flex;gap:6px;align-items:center;background:#f3eefc;border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px}
-.chip.pink{background:#fde3ea}.chip.cream{background:#fdf0d5}
-.login{min-height:100dvh;display:grid;place-items:center;padding:16px}.loginbox{width:min(920px,100%);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:28px;background:#fff;box-shadow:0 18px 50px rgba(120,90,160,.18)}
-.loginleft{background:linear-gradient(160deg,#f6c9d8,#e6dcfb);display:grid;place-items:center;padding:36px;text-align:center}
-.logo{font-size:52px;font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 0 rgba(139,124,200,.35)}
-.profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px}
-.profile{background:#faf7ff;color:#3d3348;border:2px solid #eadff5;padding:20px 10px;font-size:18px;border-radius:20px}
-.profile.sel{border-color:#8b7cc8;background:#efe9fb}.avatar{font-size:38px;display:block;margin-bottom:6px}
-.pinpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:14px 0}
-.pinpad button{background:#f3eefc;color:#5b4b8a;font-size:20px;padding:14px 0}.dots{font-size:26px;letter-spacing:10px;text-align:center;min-height:34px}
-.flow{display:flex;gap:0;overflow-x:auto;padding:8px 2px}.node{min-width:118px;text-align:center;position:relative;padding:0 6px}
-.node:not(:last-child):after{content:"";position:absolute;top:26px;right:-24px;width:48px;border-top:2px dotted #c9b8ea}
-.node .ic{width:52px;height:52px;margin:auto;border-radius:16px;display:grid;place-items:center;font-size:26px;background:#e9e1fb}
-.node:nth-child(2n) .ic{background:#fde3ea}.node:nth-child(3n) .ic{background:#e2f2e4}
-.missions{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;max-height:52vh;overflow-y:auto;padding-right:4px}
-.mission{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:14px;background:#faf7ff;min-width:0}
-.mission label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px}
-.mission.core label{color:#d63a4e;font-weight:700}.mission.done label{text-decoration:line-through;opacity:.55}
-.mission input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#8b7cc8}
-.reward{font-size:12px;color:#8a7f9c;white-space:nowrap}.pend{font-size:11px;background:#fdf0d5;border-radius:99px;padding:2px 7px;white-space:nowrap}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid #eadff5;display:flex;justify-content:center;z-index:20}
-.tabs button{flex:1;max-width:170px;background:none;color:#8a7f9c;border-radius:0;padding:12px 4px calc(12px + env(safe-area-inset-bottom));font-size:14px}
-.tabs button.on{color:#6d55b8}.tabs .ti{display:block;font-size:20px}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal .dow{text-align:center;font-size:12px;color:#8a7f9c;padding:4px}
-.day{min-height:74px;background:#faf7ff;border-radius:12px;padding:5px;font-size:11px;overflow:hidden}.day.today{outline:2px solid #f2a7bb}.day b{font-size:12px}
-.ev{display:block;border-radius:6px;padding:2px 4px;margin-top:3px;background:#e9e1fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.ghost{background:#efe9fb;color:#5b4b8a}button.pink{background:linear-gradient(90deg,#f29bb4,#ef8fae)}button.small{padding:6px 10px;font-size:13px;border-radius:10px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #e3d8f4;border-radius:12px;background:#fff;color:#3a3049;min-width:0}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 104px}
+.card{background:rgba(255,255,255,.92);border:1px solid #eee3f7;border-radius:24px;padding:18px;margin:14px 0;box-shadow:0 8px 28px rgba(120,90,160,.08)}
+h1{font-size:24px;margin:2px 0}h2{font-size:17px;margin:2px 0 12px}h3{margin:8px 0;font-size:15px}
+.muted{color:#978aa9;font-size:12.5px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#f3eefc;border:1px solid #e7ddf7;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px;white-space:nowrap}
+.chip.pink{background:#fde8ee;border-color:#f8d3de}.chip.cream{background:#fdf0d5}
+.greet{display:flex;gap:12px;align-items:center}.greet .ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#f6c9d8,#d9cbf5);display:grid;place-items:center;font-size:24px;flex:none;border:2px solid #fff;box-shadow:0 4px 14px rgba(150,110,190,.25)}
+.balances{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.login{min-height:100dvh;display:grid;place-items:center;padding:16px}.loginbox{width:min(940px,100%);display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;border-radius:30px;background:#fff;box-shadow:0 22px 60px rgba(120,90,160,.2)}
+.loginleft{background:#f7cdd9;display:grid;place-items:center;padding:0;min-height:460px}
+.loginleft img{width:100%;height:100%;object-fit:cover;display:block}
+.profiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px 24px 8px}
+.profile{background:#faf7ff;color:#3a3049;border:2px solid #eadff5;padding:18px 8px;font-size:17px;border-radius:20px}
+.profile.sel{border-color:#8b7cc8;background:#efe9fb}.avatar{font-size:36px;display:block;margin-bottom:5px}
+.pinpad{display:grid;grid-template-columns:repeat(3,64px);gap:10px;justify-content:center;margin:12px 0 20px}
+.pinpad button{background:#f3eefc;color:#5b4b8a;font-size:20px;padding:14px 0}.dots{font-size:24px;letter-spacing:10px;text-align:center;min-height:32px;color:#8b7cc8}
+.homeTop{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:stretch}
+.homeTop .card{margin:0}
+.flow{display:flex;align-items:flex-start;padding:14px 4px 4px;overflow-x:auto}
+.node{flex:1;min-width:104px;text-align:center;position:relative;padding:0 8px}
+.node:not(:last-child):after{content:"";position:absolute;top:27px;left:calc(50% + 34px);right:calc(-50% + 34px);border-top:2px dotted #cdbcf0}
+.node .ic{width:56px;height:56px;margin:0 auto 8px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:#e9e1fb;position:relative;z-index:1}
+.node:nth-child(2n) .ic{background:#fde3ea}.node:nth-child(3n) .ic{background:#e4f2e2}
+.node b{font-size:14.5px}.node .muted{line-height:1.45;margin-top:2px}
+.ride h2{text-align:center}.ride .caric{width:56px;height:56px;margin:2px auto 8px;border-radius:50%;background:#e9e1fb;display:grid;place-items:center;font-size:27px}
+.ride .stack{display:grid;gap:8px}.ride button.pink{width:100%}
+.alarmbar{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,#efe9fb,#fdeef2);border:1px solid #e7ddf7;border-radius:18px;padding:12px 16px;margin-top:14px}
+.switch{margin-left:auto;width:52px;height:30px;border-radius:99px;background:#c9b8ea;position:relative;flex:none;padding:0}
+.switch:after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.switch.off{background:#ddd6e8}.switch.off:after{right:auto;left:3px}
+.homeMid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.homeMid .card{margin:14px 0 0}
+.progress{height:7px;background:#f1ebfa;border-radius:99px;overflow:hidden;margin:4px 0 12px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a68fd8,#f2a7bb);border-radius:99px}
+.missions{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;max-height:52vh;overflow-y:auto;padding-right:4px}
+.mission{display:flex;gap:8px;align-items:center;padding:7px 4px;border-bottom:1px dashed #f0e8f8;min-width:0}
+.mission label{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.35}
+.mission.core label{color:#d63a4e;font-weight:700}.mission.done label{text-decoration:line-through;opacity:.5}
+.mission input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;border:1.6px solid #c9bcd9;border-radius:4px;background:#fff;display:grid;place-items:center;cursor:pointer;margin:0}
+.mission input[type=checkbox]:checked{background:#8b7cc8;border-color:#8b7cc8}
+.mission input[type=checkbox]:checked:after{content:"✓";color:#fff;font-size:12px;font-weight:900;line-height:1}
+.reward{font-size:11.5px;color:#978aa9;white-space:nowrap}.pend{font-size:10.5px;background:#fdf0d5;border-radius:99px;padding:2px 7px;white-space:nowrap}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #eadff5;display:flex;justify-content:center;z-index:20}
+.tabs button{flex:1;max-width:180px;background:none;color:#978aa9;border-radius:0;padding:10px 4px calc(10px + env(safe-area-inset-bottom));font-size:13px}
+.tabs button.on{color:#6d55b8}.tabs .ti{display:block;font-size:20px;line-height:1.25}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border:1px solid #eee3f7;border-radius:16px;overflow:hidden}
+.cal .dow{text-align:center;font-size:12px;color:#978aa9;padding:8px 2px;background:#fbf8ff;border-bottom:1px solid #f0e8f8}
+.cal .dow:first-child{color:#e2607a}
+.day{min-height:86px;background:#fff;border-right:1px solid #f3edfa;border-bottom:1px solid #f3edfa;padding:6px;font-size:11px;overflow:hidden;min-width:0}
+.day.today{box-shadow:inset 0 0 0 2px #7aa5e8}.day b{font-size:13px;font-weight:600;color:#6b5f7d}
+.day.sun b{color:#e2607a}
+.ev{display:block;border-radius:7px;padding:3px 5px;margin-top:4px;background:#e9e1fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 .ev.pink{background:#fde3ea}.ev.green{background:#e2f2e4}.ev.cream{background:#fdf0d5}
-.dots7{display:flex;gap:10px}.rdot{width:38px;height:38px;border-radius:50%;background:#f1ebfa;display:grid;place-items:center;color:#b7a8d9;font-weight:800}
-.rdot.on{background:#8b7cc8;color:#fff}.rdot.today{outline:3px solid #f2a7bb}
+.dots7{display:flex;gap:8px;justify-content:space-between}
+.rdot{width:40px;height:40px;border-radius:50%;background:#f4effb;border:1.5px solid #e7ddf7;display:grid;place-items:center;color:#b7a8d9;font-weight:800;margin:0 auto}
+.rdot.on{background:#8b7cc8;border-color:#8b7cc8;color:#fff}.rdot.on.pinkdot{background:#f29bb4;border-color:#f29bb4}
+.rdot.today{outline:3px solid #e9ddf7;box-shadow:0 0 0 1.5px #8b7cc8 inset}
+.rhythmNote{background:#f7f2e7;border-radius:14px;padding:11px 14px;margin-top:14px;font-size:13px}
+.couponGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.couponCard{border-radius:16px;padding:14px;background:#efe9fb;min-width:0}
+.couponCard:nth-child(2n){background:#fde8ee}.couponCard:nth-child(3n){background:#fdf0d5}
+.couponCard b{font-size:15px}.couponCard .cnt{float:right;background:rgba(255,255,255,.75);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
 .banner{background:#fdf0d5;border:1px solid #f3d492;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:700}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;background:#3d3348;color:#fff;padding:11px 18px;border-radius:99px;z-index:50;max-width:92vw;text-align:center}
-.modal{position:fixed;inset:0;background:rgba(61,51,72,.45);display:grid;place-items:center;z-index:40;padding:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:#3a3049;color:#fff;padding:11px 18px;border-radius:99px;z-index:50;max-width:92vw;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(58,48,73,.45);display:grid;place-items:center;z-index:40;padding:16px}
 .modalbox{background:#fff;border-radius:24px;padding:22px;width:min(480px,100%);max-height:88dvh;overflow:auto}
-.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.word{background:#faf7ff;border-radius:16px;padding:16px;text-align:center}.word b{font-size:20px}
-.seg{display:flex;gap:6px}.seg button{background:#efe9fb;color:#5b4b8a}.seg button.on{background:#8b7cc8;color:#fff}
-.logrow,.qrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f1ebfa;flex-wrap:wrap}
-.stars{font-size:30px;letter-spacing:3px;color:#f5b301}
-@media(max-width:640px){.loginbox{grid-template-columns:1fr}.loginleft{padding:20px}.logo{font-size:38px}
-.missions{grid-template-columns:1fr 1fr;gap:6px}.mission{padding:8px 6px}.mission label{font-size:13px}
-.day{min-height:56px;font-size:9px;padding:3px}.wrap{padding:10px 8px 96px}h1{font-size:21px}}
+.wordgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.word{background:#faf7ff;border:1px solid #f0e8f8;border-radius:16px;padding:15px;text-align:center}.word b{font-size:19px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{background:#efe9fb;color:#5b4b8a}.seg button.on{background:#8b7cc8;color:#fff}
+.logrow,.qrow{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #f3edfa;flex-wrap:wrap}
+.stars{font-size:28px;letter-spacing:3px;color:#f5b301}
+.parentHead{display:flex;gap:12px;align-items:center}.parentHead .ava{width:44px;height:44px;border-radius:50%;background:#fde3ea;display:grid;place-items:center;font-size:23px;flex:none}
+.bigApprove{width:100%;padding:15px;font-size:16px;border-radius:16px;background:linear-gradient(90deg,#f29bb4,#a68fd8);margin:10px 0}
+.qcard{background:#fff;border:1px solid #f0e8f8;border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 4px 16px rgba(120,90,160,.06)}
+@media(max-width:820px){.homeTop{grid-template-columns:1fr}.homeMid{grid-template-columns:1fr}}
+@media(max-width:640px){.loginbox{grid-template-columns:1fr}.loginleft{min-height:0}.loginleft img{max-height:240px}
+.missions{grid-template-columns:1fr 1fr;gap:2px 12px}.mission label{font-size:13px}
+.day{min-height:58px;font-size:9px;padding:3px}.wrap{padding:12px 10px 104px}h1{font-size:20px}
+.balances{justify-content:flex-start}.rdot{width:34px;height:34px}}
 </style></head><body><div id="app"></div>
 <script>
 "use strict";
@@ -154,10 +187,11 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 function hashPin(p){let h=0;for(const c of p+"grown")h=(h*31+c.charCodeAt(0))>>>0;return String(h)}
 function render(){if(!me)return renderLogin();
 const child=viewChild(),c=S.children[child],date=todayStr(),d=dayOf(S,date,child);
-let h=`<div class="wrap"><div class="row"><div class="grow"><h1>안녕하세요, ${esc(MEMBERS.find(m=>m.id===me).name)}</h1>
-<div class="muted">${date} · 연동 켜짐</div></div>
-<span class="chip">⭐ ${c.stars}개</span><span class="chip pink">🐷 ${money(c.cents)}</span>
-<button class="ghost small" onclick="logout()">로그아웃</button></div>`;
+const meM=MEMBERS.find(m=>m.id===me);
+let h=`<div class="wrap"><div class="row" style="align-items:flex-start"><div class="greet grow"><div class="ava">${meM.icon}</div>
+<div><h1>안녕하세요, ${esc(meM.name)}</h1><div class="muted">${date} · 오늘도 차근차근, 함께 해요 ♡</div></div></div>
+<div class="balances"><span class="chip">⭐ ${c.stars}개</span><span class="chip pink">🐷 ${money(c.cents)}</span>
+<button class="ghost small" onclick="logout()">로그아웃</button></div></div>`;
 const soon=S.rides.filter(r=>r.date===date&&r.time).find(r=>{const t=new Date(date+"T"+r.time)-Date.now();return t>0&&t<=36e5});
 if(soon)h+=`<div class="banner">🔔 출발 30분 전 알림 — ${esc(soon.time)} ${esc(soon.from)} → ${esc(soon.to)} (담당 ${esc(soon.driver||"")})</div>`;
 if(isParent()&&S.pending.length)h+=`<div class="banner">승인 대기 ${S.pending.length}개가 있어요. 부모 탭에서 확인해주세요.</div>`;
@@ -182,21 +216,47 @@ function eventsOn(date){const all=[...fixedEvents(date),...S.events.filter(e=>e.
 const seen=new Map();all.forEach(e=>{const k=e.time+e.title;if(seen.has(k)){const o=seen.get(k);o.who=[...new Set([...o.who,...e.who])]}else seen.set(k,{...e,who:[...e.who]})});
 return[...seen.values()].sort((a,b)=>a.time.localeCompare(b.time))}
 const whoName=w=>({grace:"Grace",esther:"Esther",mom:"엄마",dad:"아빠",family:"가족"}[w]||w);
-function homeHtml(child,date,d){const evs=eventsOn(date);
-return `<div class="card"><h2>오늘의 가족 스케줄</h2><div class="flow">
-${evs.length?evs.map(e=>`<div class="node"><div class="ic">${e.cat==="골프"?"⛳":e.cat==="과외"?"📖":"🗓️"}</div>
-<b>${esc(e.title)}</b><div class="muted">${esc(e.time)}<br>${e.who.map(whoName).join("·")}</div></div>`).join(""):'<p class="muted">오늘 일정이 없어요</p>'}
+function homeHtml(child,date,d){const evs=eventsOn(date);const c=S.children[child];
+const ride=S.rides.filter(r=>r.date===date);
+return `<div class="homeTop" style="margin-top:14px"><div>
+<div class="card"><div class="row"><h2 class="grow">오늘의 가족 스케줄</h2>
+<button class="ghost small" onclick="tab='schedule';render()">전체 보기 ›</button></div>
+<div class="flow">
+${evs.length?evs.map(e=>`<div class="node"><div class="ic">${e.cat==="골프"?"⛳":e.cat==="과외"?"📖":e.cat==="학교행사"?"🏫":"🗓️"}</div>
+<b>${esc(e.title)}</b><div class="muted">${esc(e.time)}<br>${e.who.map(whoName).join(" · ")}</div></div>`).join(""):'<p class="muted">오늘 일정이 없어요</p>'}
 </div></div>
-<div class="card"><h2>🚗 라이드 요청</h2><div class="row">
-<input id="rFrom" placeholder="어디서" class="grow"><input id="rTo" placeholder="어디로" class="grow">
-<input id="rTime" type="time" style="width:140px"></div>
-<details style="margin-top:8px"><summary class="muted">담당·메모</summary><div class="row" style="margin-top:8px">
-<select id="rDriver" class="grow">${["엄마","아빠","큰엄마","큰아빠","할머니","할아버지","기타"].map(x=>`<option>${x}</option>`).join("")}</select>
-<input id="rMemo" placeholder="메모" class="grow"></div></details>
-<button class="pink" style="margin-top:10px" onclick="addRide()">차량 요청하기</button>
-${S.rides.filter(r=>r.date===date).map(r=>`<div class="logrow"><span class="grow">${esc(r.time)} ${esc(r.from)} → ${esc(r.to)} · ${esc(r.driver||"")}</span>
-<button class="ghost small" onclick="delRide('${r.id}')">삭제</button></div>`).join("")}</div>
-${missionHtml(child,date,d,false)}`}
+<div class="alarmbar"><span style="font-size:20px">🔔</span><div class="grow"><b>출발 알림</b>
+<div class="muted">30분 전 · 출발 준비</div></div>
+<button class="switch" aria-label="출발 알림" onclick="this.classList.toggle('off');toast(this.classList.contains('off')?'알림 껐어요':'알림 켰어요')"></button></div>
+</div>
+<div class="card ride"><div class="caric">🚗</div><h2>라이드 요청</h2><div class="stack">
+<input id="rFrom" placeholder="📍 어디서"><input id="rTo" placeholder="📍 어디로">
+<input id="rTime" type="time"></div>
+<details style="margin-top:8px"><summary class="muted">담당·메모</summary><div class="stack" style="margin-top:8px">
+<select id="rDriver">${["엄마","아빠","큰엄마","큰아빠","할머니","할아버지","기타"].map(x=>`<option>${x}</option>`).join("")}</select>
+<input id="rMemo" placeholder="메모"></div></details>
+<button class="pink" style="margin-top:10px" onclick="addRide()">차량 요청하기 →</button>
+${ride.map(r=>`<div class="logrow"><span class="grow">${esc(r.time)} ${esc(r.from)} → ${esc(r.to)} · ${esc(r.driver||"")}</span>
+<button class="ghost small" onclick="delRide('${r.id}')">삭제</button></div>`).join("")}</div></div>
+<div class="homeMid"><div>${missionHtml(child,date,d,false)}</div>
+<div><div class="card">${rhythmHtml(child,date)}</div>
+<div class="card"><div class="row"><h2 class="grow">쿠폰 지갑</h2>
+<span class="muted">보유 ${c.coupons.filter(x=>x.status!=="used").length}장</span></div>
+${couponCards(child)}</div></div></div>`}
+function rhythmHtml(child,date){const wk=weekDates(date);const cnt=wk.filter(x=>S.rhythm[child][x]).length;
+return `<div class="row"><h2 class="grow">주간 리듬</h2><span class="muted">이번 주 ›</span></div>
+<div class="dots7">${wk.map((x,i)=>`<div style="text-align:center;flex:1">
+<div class="rdot ${S.rhythm[child][x]?"on":""} ${i===1?"pinkdot":""} ${x===date?"today":""}">${S.rhythm[child][x]?"✓":""}</div>
+<div class="muted" style="margin-top:5px">${"월화수목금토일"[i]}</div></div>`).join("")}</div>
+<div class="rhythmNote">🌱 <b>${cnt}일 기록 중</b><div class="muted">주 5번 채우면 쿠폰 1장이 추가돼요</div></div>`}
+function couponCards(child){const c=S.children[child];const have=c.coupons.filter(x=>x.status!=="used");
+if(!have.length)return `<div class="couponGrid">${S.couponTypes.map(t=>
+`<div class="couponCard"><span class="cnt">0장</span><b>${t==="면제권"?"🛡️":t==="간식구매권"?"🍪":"🎟️"} ${esc(t)}</b>
+<div class="muted">미션 완료하면 받아요</div></div>`).join("")}</div>`;
+const by={};have.forEach(x=>by[x.type]=(by[x.type]||0)+1);
+return `<div class="couponGrid">${Object.entries(by).map(([t,n])=>
+`<div class="couponCard"><span class="cnt">${n}장</span><b>${t==="면제권"?"🛡️":t==="간식구매권"?"🍪":"🎟️"} ${esc(t)}</b>
+<div class="muted">지갑에서 사용 요청</div></div>`).join("")}</div>`}
 function addRide(){const from=$("rFrom").value.trim(),to=$("rTo").value.trim(),time=$("rTime").value;
 if(!from||!to||!time)return toast("어디서·어디로·시간을 넣어주세요");
 mutate(()=>S.rides.push({id:uid(),date:todayStr(),from,to,time,driver:$("rDriver")?.value||"엄마",memo:$("rMemo")?.value||""}))}
@@ -219,14 +279,13 @@ function missionHtml(child,date,d,full){const items=missionItems(child,date,d),w
 let h=`<div class="card">${full?childSeg():""}<div class="row"><h2 class="grow">내 미션</h2>
 <span class="chip pink">${items.filter(i=>itemState(child,date,d,i)==="done").length} / ${items.length} 완료</span></div>`;
 if(d.mode!=="normal")h+=`<div class="banner">${d.mode==="light"?"가벼운날 — 핵심 1개만 해도 완료예요":"쉬는날 — 오늘은 쉬어요"}</div>`;
-h+=`<div class="missions">${items.map(it=>{const st=itemState(child,date,d,it);
+const doneCnt=items.filter(i=>itemState(child,date,d,i)==="done").length;
+h+=`<div class="progress"><i style="width:${items.length?doneCnt/items.length*100:0}%"></i></div><div class="missions">${items.map(it=>{const st=itemState(child,date,d,it);
 return `<div class="mission ${it.core?"core":""} ${st==="done"?"done":""}">
 <input type="checkbox" ${st!=="todo"?"checked":""} ${st==="done"?"disabled":""} onchange="toggleMission('${child}','${it.key}','${it.kind}',this.checked)">
 <label>${esc(it.title)}</label>${it.extra||""}${st==="pending"?'<span class="pend">승인대기</span>':""}
-<span class="reward">${it.reward}</span></div>`}).join("")}</div>
-<div class="row" style="margin-top:14px"><h3 class="grow">주간 리듬</h3><span class="muted">주 5번이면 쿠폰</span></div>
-<div class="dots7">${wk.map((x,i)=>`<div style="text-align:center"><div class="rdot ${S.rhythm[child][x]?"on":""} ${x===date?"today":""}">${S.rhythm[child][x]?"✓":""}</div>
-<div class="muted">${"월화수목금토일"[i]}</div></div>`).join("")}</div>`;
+<span class="reward">${it.reward}</span></div>`}).join("")}</div>`;
+if(full)h+=`<div style="margin-top:16px">${rhythmHtml(child,date)}</div>`;
 if(full)h+=`<div class="row" style="margin-top:16px">
 <button class="ghost small" onclick="toggleBox('hwAddBox')">숙제추가</button>
 <button class="ghost small" onclick="toggleBox('extraBox')">승인대기추가</button>
@@ -299,7 +358,7 @@ const first=new Date(y,m-1,1),start=(first.getDay()+6)%7,days=new Date(y,m,0).ge
 let cells="월화수목금토일".split("").map(x=>`<div class="dow">${x}</div>`).join("");
 for(let i=0;i<start;i++)cells+="<div></div>";
 for(let dd=1;dd<=days;dd++){const ds=`${y}-${String(m).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
-cells+=`<div class="day ${ds===date?"today":""}"><b>${dd}</b>${eventsOn(ds).map(e=>
+cells+=`<div class="day ${ds===date?"today":""} ${new Date(ds+"T12:00:00").getDay()===0?"sun":""}"><b>${dd}</b>${eventsOn(ds).map(e=>
 `<span class="ev ${e.cat==="골프"?"green":e.cat==="과외"?"pink":"cream"}">${esc(e.time)} ${esc(e.title)}</span>`).join("")}</div>`}
 return `<div class="card"><div class="row"><button class="ghost small" onclick="moveMonth(-1)">‹</button>
 <h2 class="grow" style="text-align:center">${y}년 ${m}월</h2>
@@ -336,9 +395,11 @@ function useCoupon(child,id){mutate(()=>{const x=S.children[child].coupons.find(
 function saveMemo(child){const v=$("childMemo").value;mutate(()=>S.children[child].memo=v);toast("저장했어요")}
 function parentHtml(date){const pend=[...S.pending].sort((a,b)=>a.ts-b.ts);
 const couponReqs=["grace","esther"].flatMap(ch=>S.children[ch].coupons.filter(x=>x.status==="usePending").map(x=>({ch,x})));
-return `<div class="card"><h2>승인 대기 ${pend.length}개</h2>
-${pend.length?`<button class="pink" onclick="approveAll()">전부 승인</button>`:""}
-${pend.map(p=>`<div class="qrow"><span class="grow"><b>${whoName(p.child)}</b> ${esc(p.title)}
+return `<div class="card"><div class="parentHead"><div class="ava">🐷</div><div class="grow">
+<h2 style="margin:0">오늘의 승인 큐 <span class="chip pink">${pend.length}건 대기 중</span></h2>
+<div class="muted">${date} 기준 · 마감 임박순</div></div></div>
+${pend.length?`<button class="bigApprove" onclick="approveAll()">${pend.length}건 전체 승인하기 ✓</button>`:""}
+${pend.map(p=>`<div class="qrow qcard"><span class="grow"><b>${whoName(p.child)}</b> ${esc(p.title)}
 <span class="muted">${p.cents?money(p.cents):p.stars?"⭐"+p.stars:"보상 미정"}</span></span>
 ${p.kind==="extra"?`<input id="rw-${p.id}" type="number" placeholder="센트" style="width:90px">
 <input id="rs-${p.id}" type="number" placeholder="별" style="width:70px">`:""}
@@ -347,7 +408,8 @@ ${p.kind==="extra"?`<input id="rw-${p.id}" type="number" placeholder="센트" st
 ${couponReqs.map(({ch,x})=>`<div class="qrow"><span class="grow">🎟️ ${whoName(ch)} ${esc(x.type)} 사용 요청</span>
 <button class="small" onclick="couponDecision('${ch}','${x.id}',true)">승인</button>
 <button class="ghost small" onclick="couponDecision('${ch}','${x.id}',false)">반려</button></div>`).join("")}</div>
-<div class="card"><h2>오늘 모드 · 시즌</h2>${["grace","esther"].map(ch=>{const d=dayOf(S,date,ch);
+<div class="card"><h2>🏝️ 8주 시즌 · 오늘 모드</h2>
+<div class="muted" style="margin-bottom:10px">${S.seasonStart?"시즌 진행 중 · 별을 모아 섬을 키워요":"시즌을 시작하면 8주 리듬이 시작돼요"}</div>${["grace","esther"].map(ch=>{const d=dayOf(S,date,ch);
 return `<div class="row" style="margin:8px 0"><b style="width:64px">${whoName(ch)}</b><div class="seg">
 ${[["normal","보통날"],["light","가벼운날"],["rest","쉬는날"]].map(([k,n])=>
 `<button class="${d.mode===k?"on":""}" onclick="setMode('${ch}','${k}')">${n}</button>`).join("")}</div></div>`}).join("")}
@@ -382,8 +444,7 @@ function addOptional(){const ch=$("optChild").value,t=$("optTitle").value.trim()
 mutate(()=>S.optional[ch].push({id:uid(),title:t,stars:Number($("optStars").value||1)}))}
 function delOptional(ch,id){mutate(()=>S.optional[ch]=S.optional[ch].filter(o=>o.id!==id))}
 function renderLogin(){app.innerHTML=`<div class="login"><div class="loginbox">
-<div class="loginleft"><div><div style="font-size:54px">🐱🐰</div><div class="logo">GROWN</div>
-<div style="color:#fff;font-weight:700">family hub</div></div></div>
+<div class="loginleft"><img alt="GROWN family hub" src="data:image/webp;base64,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"></div>
 <div><div class="profiles">${MEMBERS.map(m=>`<button class="profile ${pinTarget===m.id?"sel":""}" onclick="pickProfile('${m.id}')">
 <span class="avatar">${m.icon}</span>${m.name}<div class="muted">${S.pins[m.id]?"PIN 입력":"처음이에요 · PIN 정하기"}</div></button>`).join("")}</div>
 ${pinTarget?`<div class="dots">${"●".repeat(pinBuf.length)}${"○".repeat(4-pinBuf.length)}</div>
