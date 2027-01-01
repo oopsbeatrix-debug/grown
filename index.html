@@ -120,6 +120,13 @@ input,select{height:52px}input[type=checkbox]{width:28px;height:28px;border-radi
 .sec{font-size:19px;font-weight:700;line-height:1.3}
 .words{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.word{overflow-wrap:normal}
 .slot{border-radius:99px;padding:3px 12px;font-size:15px;font-weight:700;background:#f0eaf6;color:var(--mut)}.slot.pending{background:#dcd2f5;color:var(--ink)}.slot.done{background:var(--pur);color:#fff}
+/* 집중 모드 */
+.fc{text-align:center;padding:26px 20px}.fc .em{font-size:52px;line-height:1.1;display:block}.fc h2{font-size:27px;line-height:1.35;margin:8px 0 4px}.fc .btn{width:100%;height:60px;font-size:18px;margin-top:10px}.fc .mut{font-size:16px}
+.ring{width:212px;height:212px;border-radius:50%;margin:20px auto;display:grid;place-items:center;background:conic-gradient(var(--pur) calc(var(--p)*1%),#ece4f5 0)}.ring>div{width:176px;height:176px;border-radius:50%;background:var(--card);display:grid;place-content:center;gap:2px;font-size:25px;font-weight:700}.ring.rest{background:conic-gradient(var(--esther) calc(var(--p)*1%),#e3f4ee 0)}
+.breath{width:150px;height:150px;border-radius:50%;background:#d8efe7;margin:38px auto;animation:br 8s ease-in-out infinite}@keyframes br{50%{transform:scale(1.35);background:#b3e2d2}}@media(prefers-reduced-motion:reduce){.breath{animation:none}}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.trio button{background:var(--card);border:3px solid #e3daf4;border-radius:24px;padding:20px 10px;text-align:center;box-shadow:var(--shadow);font-size:18px;font-weight:700;line-height:1.35}.trio .em{display:block;font-size:42px;line-height:1.2}.trio .won{display:block;color:#80601a;font-size:15px;margin-top:4px}.trio .core b{color:var(--red)}
+.goal{background:#fdf0d3;color:#6b4e0e;border-radius:16px;padding:10px 14px;font-weight:600;font-size:15px;margin-top:14px}.cnt{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}.cnt b{font-size:19px}.fc .cnt .btn,.fc .gt .btn{width:auto;height:52px;margin:0;font-size:16px}.fc .gt{justify-content:center;padding:0}
+@media(max-width:640px){.trio{grid-template-columns:minmax(0,1fr)}.trio button{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px}.trio button>span:last-child{flex:1}.trio .em{font-size:36px}}
 /* 미션 줄 */
 .ms{display:block;min-height:0;padding:0}.mrow{display:flex;align-items:center;gap:10px;min-height:58px;padding:6px 4px;cursor:pointer}.ms.done .mrow,.ms.pending .mrow{cursor:default}
 .ms .em{font-size:21px;width:28px;text-align:center;flex:none}.ms .nm{font-size:17px;line-height:1.35}.ms.done .nm{opacity:.6}
@@ -158,7 +165,7 @@ const money=c=>"$"+(c/100).toFixed(2);
 function defaultState(){return{v:1,pins:{},seasonStart:null,coupleMemo:"",couponTypes:["면제권","간식구매권"],
 children:{grace:{stars:0,cents:0,goal:500,gitan:{level:"J",page:14,side:"a",pages:3},coupons:[],memo:""},
 esther:{stars:0,cents:0,goal:500,gitan:{level:"H",page:4,side:"a",pages:3},coupons:[],memo:""}},
-optional:{grace:[],esther:[]},days:{},pending:[],log:[],events:[],rides:[],rhythm:{grace:{},esther:{}},couponChoice:{},starChoice:{},hwNote:{grace:"",esther:""},couponHidden:[],goalReq:{},repeats:[],evDone:{},paused:{},price:{},coreCents:10,trust:{grace:{on:false,since:null},esther:{on:false,since:null}},memos:[]}}
+optional:{grace:[],esther:[]},days:{},pending:[],log:[],events:[],rides:[],rhythm:{grace:{},esther:{}},couponChoice:{},starChoice:{},hwNote:{grace:"",esther:""},couponHidden:[],goalReq:{},repeats:[],evDone:{},paused:{},price:{},coreCents:10,trust:{grace:{on:false,since:null},esther:{on:false,since:null}},memos:[],style:{}}}
 function dayOf(S,date,child){S.days[date]=S.days[date]||{};S.days[date][child]=S.days[date][child]||{checks:{},approved:{},hw:[],extra:[],wordsDone:false,mode:"normal",photos:[]};return S.days[date][child]}
 function gitanRange(g){const faces=g.pages*2;let p=g.page,s=g.side==="a"?0:1;const start=g.level+" "+p+g.side;
 for(let i=1;i<faces;i++){s++;if(s>1){s=0;p++}}return start+"–"+p+(s?"b":"a")}
@@ -298,7 +305,7 @@ addEventListener("resize",fitLists);
 setInterval(()=>{if(me&&tab==="home"&&!typing()&&document.visibilityState==="visible")render()},60000);
 function go(t){tab=t;wordStage=null;render();scrollTo(0,0)}
 function closeModal(){modal=null;render()}
-function logout(){me=null;pinTarget=null;modal=null;tab="home";render()}
+function logout(){F=null;skip=[];me=null;pinTarget=null;modal=null;tab="home";render()}
 function tabsHtml(){const t=[["home","home","홈"],["schedule","cal","일정"],["mission","star","미션"],["wallet","wal","지갑"]];if(isParent())t.push(["parent","heart","부모"]);
 return `<nav class="tabs">${t.map(([k,i,n])=>`<button class="${tab===k?"on":""}" ${tab===k?'aria-current="page"':""} onclick="go('${k}')">${ic(i)}${n}</button>`).join("")}</nav>`}
 function kidsSeg(){return isParent()?`<div class="kids">${KIDS.map(k=>`<button class="kid ${k} ${selChild===k?"on":""}" onclick="selChild='${k}';wordStage=null;render()">${ava(k)}${whoName(k)}</button>`).join("")}</div>`:""}
@@ -335,9 +342,13 @@ return `<div class="card"><div class="row"><h2 class="sec g">오늘 가족 일�
 <div class="card"><h2 class="sec">내일 <span class="mut">${longDate(tm)}</span></h2>${b.length?five("ev1","내일 일정",b.map(e=>evRow(tm,e)).join("")):'<p class="empty">내일은 일정이 없어요.</p>'}</div>`}
 function homeAsk(){const p=[...S.pending].sort((a,b)=>a.ts-b.ts),more=KIDS.flatMap(k=>S.children[k].coupons.filter(x=>x.status==="usePending")).length+KIDS.filter(k=>S.goalReq[k]).length;
 return `<div class="card"><div class="row"><h2 class="sec g">확인할 것 ${p.length+more}개</h2><button class="link" onclick="go('parent')">반려·자세히 ›</button></div>${p.length?five("ask","확인할 미션",p.map(x=>`<div class="li" style="flex-wrap:nowrap">${ava(x.child,38)}<div class="g"><b>${esc(x.title)}</b><div class="mut">${whoName(x.child)} · ${x.cents?money(x.cents):x.stars?"⭐ "+x.stars:"보상 미정"}</div></div>${needsReward(x)?`<button class="btn s m" onclick="go('parent')">보상 정하기</button>`:`<button class="btn m" onclick="approveOne('${esc(x.id)}')">승인</button>`}</div>`).join("")):more?"":'<p class="empty">지금은 확인할 것이 없어요.</p>'}${more?`<button class="pick" style="margin-top:8px" onclick="go('parent')"><span class="g">🎟️ 쿠폰·저금통 요청 ${more}개</span><span>›</span></button>`:""}</div>`}
-function homeMission(k,date){const d=dayOf(S,date,k),items=missionItems(k,date,d),todo=items.filter(i=>itemState(k,date,d,i)==="todo"),open=`selChild='${k}';missionDate=todayStr();go('mission')`;
+const kidNote=(k,date,d)=>`${d.help?`<div class="goal row">🙋 <span class="g">도움 요청: ${esc(d.help)}</span><button class="btn w m" onclick="mutate(()=>delete dayOf(S,'${date}','${k}').help)">도와줬어요</button></div>`:""}${d.refresh?`<div class="mut" style="margin-top:6px">🌿 오늘 리프레시 ${d.refresh}번</div>`:""}`;
+function homeNext(k,date,d){const f=getF(k),a=nextItems(k,date,d),on=f&&f.phase!=="cheer"&&f.key,i=on?missionItems(k,date,d).find(x=>x.key===f.key):a[0];if(!i)return"";const go1=`mView='focus';go('mission')`;
+if(!on&&styleOf(k).pick)return `<button class="btn" style="width:100%;height:60px;font-size:18px;margin-top:14px" onclick="${go1}">미션 고르러 가기 ›</button>`;
+return `<div class="soft" style="margin-top:14px"><div class="mut">${on?"하던 미션":"지금 할 것"}</div><div class="row" style="flex-wrap:nowrap;margin:4px 0 12px"><span style="font-size:30px">${emOf(i)}</span><b class="g" style="font-size:20px;${i.core?"color:var(--red)":""}">${esc(i.title)}</b><span style="color:#80601a;font-weight:700">${i.won}</span></div><button class="btn" style="width:100%;height:60px;font-size:18px" onclick="${on?go1:`startFocus('${esc(i.key)}')`}">${on?"이어서 하기":"시작하기"}</button></div>`}
+function homeMission(k,date){const d=dayOf(S,date,k),open=`selChild='${k}';missionDate=todayStr();${isParent()?"":"mView='list';"}go('mission')`;
 return `<div class="card"><div class="row" style="flex-wrap:nowrap">${isParent()?ava(k,44):""}<h2 class="sec g">${isParent()?whoName(k)+" 오늘 미션":"오늘 할 일"}</h2><button class="link" onclick="${open}">미션 ${isParent()?"보기":"전체"} ›</button></div>${progress(k,date,d)}${modeNote(d)}
-${isParent()?"":(todo.length?five("todo"+k+date,"오늘 할 일",todo.map(i=>msRow(k,date,d,i)).join("")):"")+noSchoolNote(k,date)+hwHint(k,date,d)}${isParent()&&!paused(k,"school")&&schoolWork(S,date,k).none?'<div class="mut" style="margin-top:6px">🎒 학교숙제 없음</div>':""}${allDone(k,date)}<div style="margin-top:14px">${rhythm(k,date)}</div></div>`}
+${isParent()?kidNote(k,date,d):homeNext(k,date,d)+noSchoolNote(k,date)+hwHint(k,date,d)}${isParent()&&!paused(k,"school")&&schoolWork(S,date,k).none?'<div class="mut" style="margin-top:6px">🎒 학교숙제 없음</div>':""}${allDone(k,date)}<div style="margin-top:14px">${rhythm(k,date)}</div></div>`}
 function rideBox(today){const rides=S.rides.filter(r=>r.date>=today).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)),first=eventsOn(today).find(e=>mins(e.time)>=nowMin());
 return fold("ride",`🚗 차량 요청${rides.length?` <span class="pill p">${rides.length}</span>`:""}`,`${rides.map(r=>`<div class="li"><span class="g"><b>${esc(r.date.slice(5).replace("-","/"))} ${ampm(r.time)}</b> ${esc(r.from)} → ${esc(r.to)} · ${esc(r.driver||"")}${r.memo?" · "+esc(r.memo):""}</span><button class="del" onclick="delRide('${esc(r.id)}')">삭제</button></div>`).join("")}<div style="display:grid;gap:8px;margin-top:8px"><input id="rFrom" aria-label="어디서" placeholder="📍 어디서"><input id="rTo" aria-label="어디로" placeholder="🏁 어디로">
 <div class="dt"><input id="rDate" aria-label="날짜" type="date" value="${today}"><input id="rTime" aria-label="출발 시간" type="time"></div><div class="dt"><select id="rDriver" aria-label="담당">${["엄마","아빠","큰엄마","큰아빠","할머니","할아버지","기타"].map(x=>`<option>${x}</option>`).join("")}</select><input id="rMemo" aria-label="메모" placeholder="메모"></div>
@@ -420,11 +431,14 @@ else if(x.cat)Object.assign(it,{cat:x.cat,stars:1,won:"⭐ 1"});a.push(it)});ret
 function itemState(k,date,d,it){if(it.kind==="hw"||it.kind==="extra")return it.status==="approved"?"done":it.status==="pending"||d.checks[it.key]?"pending":"todo";
 if(d.approved[it.key])return"done";return S.pending.some(p=>p.child===k&&p.date===date&&p.key===it.key)||d.checks[it.key]?"pending":"todo"}
 const EM={gitan:"🧮",school:"🎒",book:"📚"};
-function msRow(k,date,d,it){const st=itemState(k,date,d,it),g=S.children[k].gitan,n=d.gitanDone||0,em=EM[it.key]||(it.kind==="hw"?"📖":it.cat==="school"?"🎒":it.kind==="optional"?"🌟":"📝"),arg=`'${k}','${date}','${esc(it.key)}'`,
+const gitanBox=(k,date,d)=>{const n=d.gitanDone||0;return `<div class="gt"><button class="step ${n?"on":""}" aria-label="기탄 줄이기" ${n?"":"disabled"} onclick="gitanStep('${k}','${date}',-.5)">−</button><b>${n}<span class="mut"> / ${S.children[k].gitan.pages}장</span></b><button class="step on" aria-label="기탄 늘리기" onclick="gitanStep('${k}','${date}',.5)">＋</button></div>`};
+const noSchoolBtn=(k,date)=>`<button class="btn s m" onclick="setNoSchool('${k}','${date}',true)">오늘은 없어요</button>`;
+const emOf=it=>EM[it.key]||(it.kind==="hw"?"📖":it.cat==="school"?"🎒":it.kind==="optional"?"🌟":"📝");
+function msRow(k,date,d,it){const st=itemState(k,date,d,it),em=emOf(it),arg=`'${k}','${date}','${esc(it.key)}'`,
 name=st==="done"&&it.key==="gitan"&&S.log.find(l=>l.child===k&&l.date===date&&l.key==="gitan"&&!l.cancelled)?.title||it.title,
 main=`<span class="em" aria-hidden="true">${em}</span><span class="nm">${esc(name)}</span><span class="won">${it.won}</span>`;
 return `<div class="ms ${it.core?"core":""} ${st}">${st==="todo"?`<label class="mrow"><input type="checkbox" aria-label="${esc(it.title)}" onchange="tapMission(${arg},true)">${main}</label>`:`<div class="mrow">${main}${st==="pending"?`<button class="btn s m" aria-label="${esc(it.title)} 체크 취소" onclick="tapMission(${arg},false)">취소</button>`:'<span aria-label="완료">✅</span>'}</div>`}
-${it.key==="gitan"&&st==="todo"?`<div class="gt"><button class="step ${n?"on":""}" aria-label="기탄 줄이기" ${n?"":"disabled"} onclick="gitanStep('${k}','${date}',-.5)">−</button><b>${n}<span class="mut"> / ${g.pages}장</span></b><button class="step on" aria-label="기탄 늘리기" onclick="gitanStep('${k}','${date}',.5)">＋</button></div>`:""}${it.key==="school"&&st==="todo"?`<div class="gt"><button class="btn s m" onclick="setNoSchool('${k}','${date}',true)">오늘은 없어요</button></div>`:""}</div>`}
+${it.key==="gitan"&&st==="todo"?gitanBox(k,date,d):""}${it.key==="school"&&st==="todo"?`<div class="gt">${noSchoolBtn(k,date)}</div>`:""}</div>`}
 /* 학교숙제가 없는 날: 조건에서 빼고 리듬을 바로 다시 판정한다 */
 function setNoSchool(k,date,on){const wk=weekDates(date),cnt=wk.filter(x=>S.rhythm[k][x]).length;
 if(!on&&S.rhythm[k][date]&&cnt>=5&&!S.couponChoice[k])return toast("이미 쿠폰을 받아서 되돌릴 수 없어요");
@@ -441,9 +455,10 @@ const was={g:{...S.children[k].gitan},cc:S.couponChoice[k],sc:S.starChoice[k],ok
 const d=dayOf(S,date,k),items=missionItems(k,date,d),it=items.find(i=>i.key===key);if(!it||itemState(k,date,d,it)==="todo")return;
 if(!was.ok&&coreDone(S,date,k,true))cheer(k,date);
 toast(itemState(k,date,d,it)==="done"?"잘했어요! 보상을 받았어요":"잘했어요! 확인을 기다려요",()=>undoMission(k,date,key,was))}
-function undoMission(k,date,key,was){if(S.pending.some(p=>p.child===k&&p.date===date&&p.key===key))return toggleMission(k,date,key,false);
+function undoMission(k,date,key,was){const unlog=()=>{const f=dayOf(S,date,k).focus;if(f&&f.length&&f[f.length-1].key===key)f.pop()};
+if(S.pending.some(p=>p.child===k&&p.date===date&&p.key===key)){unlog();return toggleMission(k,date,key,false)}
 const l=S.log.find(x=>x.child===k&&x.date===date&&x.key===key&&!x.cancelled);if(!l||!l.auto)return toast("이미 확인된 미션이에요");
-mutate(()=>{cancelLog(S,l.id);if(key==="gitan")Object.assign(S.children[k].gitan,{page:was.g.page,side:was.g.side});if(!was.cc)delete S.couponChoice[k];if(!was.sc)delete S.starChoice[k]})}
+mutate(()=>{unlog();cancelLog(S,l.id);if(key==="gitan")Object.assign(S.children[k].gitan,{page:was.g.page,side:was.g.side});if(!was.cc)delete S.couponChoice[k];if(!was.sc)delete S.starChoice[k]})}
 function progress(k,date,d){const sl=missionSlots(S,date,k),light=d.mode==="light",n=x=>sl.filter(y=>y.st===x).length,all=light?Math.min(1,sl.length):sl.length,done=Math.min(all,n("done")),pend=Math.min(all-done,n("pending")),wait=S.pending.filter(p=>p.child===k&&p.date===date).length,
 got=S.log.filter(l=>l.child===k&&l.date===date&&!l.cancelled),c=got.reduce((a,l)=>a+l.cents,0),st=got.reduce((a,l)=>a+l.stars,0),pc=x=>all?x/all*100:0,
 info=[c||st?"받은 보상 "+[c?money(c):"",st?"⭐ "+st:""].filter(Boolean).join(" · "):"",wait?`확인 기다리는 중 ${wait}개`:""].filter(Boolean).join(" · ");
@@ -453,8 +468,76 @@ return `<div class="big2" style="margin-top:6px">${all}개 중 ${done+pend}개 �
 const hwHint=(k,date,d)=>d.hw.length||paused(k,"hw")||d.mode==="rest"?"":`<button class="pick" style="margin-top:10px" onclick="openAdd('${k}','${date}','hw')"><span class="g">📖 과외숙제가 아직 없어요</span><span>＋ 넣기</span></button>`;
 function allDone(k,date){const ok=coreDone(S,date,k);return ok||coreDone(S,date,k,true)?`<div class="yay ${justDone===k+date?"pop":""}">${ok?`🎉 ${date===todayStr()?"오늘 ":""}미션 성공!`:"👏 다 했어요! 확인을 기다려요"}</div>`:""}
 function gitanStep(k,date,n){mutate(()=>{const d=dayOf(S,date,k);d.gitanDone=Math.max(0,Math.min(20,(d.gitanDone||0)+n))})}
-function missionTab(){const k=viewChild(),date=missionDate,d=dayOf(S,date,k),items=missionItems(k,date,d),t=todayStr(),by=s=>items.filter(i=>itemState(k,date,d,i)===s),todo=by("todo"),pend=by("pending"),done=by("done"),rows=(id,n,a)=>five(id+k+date,n,a.map(i=>msRow(k,date,d,i)).join(""));
-return `${kidsSeg()}<div class="row" style="margin-top:12px;flex-wrap:nowrap"><div class="g"><div class="mut">${date===t?"오늘":date<t?"지난 날":"다가올 날"}</div><h1 class="big2">${longDate(date)}</h1></div>${navBtns("missionDate","w")}</div>
+/* ---- 집중 모드 ---- */
+/* 아이별 설정은 부모 탭에서 고르고 S.style에만 저장한다. 여기에는 똑같은 기본값만 둔다 */
+const styleOf=k=>({pick:false,min:10,goal:true,...(S.style&&S.style[k])});
+let mView="focus",F=null,skip=[];
+const fKey=k=>"grown_focus_"+k;
+function setF(f){const k=(f||F||{}).k||viewChild();F=f;try{f?localStorage.setItem(fKey(k),JSON.stringify(f)):localStorage.removeItem(fKey(k))}catch(e){}}
+function getF(k){if(!F||F.k!==k){F=null;try{F=JSON.parse(localStorage.getItem(fKey(k)))}catch(e){}}
+if(!F)return null;const t=todayStr();if(F.date!==t){setF(null);return null}
+if(F.key){const d=dayOf(S,t,k),it=missionItems(k,t,d).find(i=>i.key===F.key),todo=it&&itemState(k,t,d,it)==="todo";if(F.phase==="cheer"?todo:!todo){setF(null);return null}}return F}
+const spent=f=>f.acc+(f.start?Date.now()-f.start:0);
+const catOf=it=>EM[it.key]?it.key:it.kind==="hw"?"hw":it.cat==="school"?"school":"etc";
+const CN={gitan:"기탄",hw:"과외숙제",school:"학교숙제",book:"영어책",etc:"선택 미션"};
+/* 습관 학습: 최근 60일 집중 기록만 본다 */
+function habits(k){const from=shift(todayStr(),-60),logs=[],first={};Object.keys(S.days).filter(x=>x>=from).sort().forEach(x=>{const a=S.days[x][k]&&S.days[x][k].focus;if(!a||!a.length)return;logs.push(...a);
+if(x<todayStr()){const c=a[0].c,o=first[c]=first[c]||{n:0,ok:0};o.n++;if(S.rhythm[k][x])o.ok++}});
+const rank=Object.entries(first).filter(([c,o])=>o.n>=3&&c!=="etc"&&c!=="book").sort((a,b)=>b[1].ok/b[1].n-a[1].ok/a[1].n),
+starter=logs.length>=8&&rank.length>1&&rank[0][1].ok/rank[0][1].n>rank[1][1].ok/rank[1][1].n?rank[0]:null;
+const st=styleOf(k),same=logs.filter(l=>l.t===st.min).slice(-12),brk=same.filter(l=>l.b).length,more=same.filter(l=>l.x&&!l.b).length;let tip=null;
+if(same.length>=8&&!(st.no&&st.no.min===st.min&&logs.length<st.no.n+8)){if(brk/same.length>=.6&&st.min>5)tip={min:Math.max(5,st.min-3),why:`최근 ${same.length}번 중 ${brk}번은 중간에 쉬었어요`};
+else if(more/same.length>=.6&&st.min<25)tip={min:Math.min(25,st.min+3),why:`최근 ${same.length}번 중 ${more}번은 쉬지 않고 더 했어요`}}
+return{n:logs.length,starter,tip}}
+function nextItems(k,date,d){const todo=missionItems(k,date,d).filter(i=>itemState(k,date,d,i)==="todo"),hwOk=d.hw.some(h=>h.status!=="todo"||d.checks[h.id]),h=d.focus&&d.focus.length?null:habits(k).starter,
+w=i=>(skip.includes(i.key)?100+skip.indexOf(i.key):0)+(i.core?i.kind==="hw"&&hwOk?10:0:20)+(h&&catOf(i)===h[0]?-1:0);
+return todo.map((i,n)=>[i,w(i),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])}
+function startFocus(key){const k=me,min=styleOf(k).min;mView="focus";setF({k,date:todayStr(),key,acc:0,start:Date.now(),until:min*6e4,t:min,b:0,x:0,phase:"run"});go("mission")}
+function run(addMin,more){const acc=spent(F);setF({...F,acc,start:Date.now(),until:acc+addMin*6e4,x:F.x+(more?1:0),phase:"run"});render();scrollTo(0,0)}
+function rest(){if(F&&F.phase!=="cheer")setF({...F,acc:spent(F),start:null,b:F.b+1,phase:"rest",since:Date.now()});else setF({k:me,date:todayStr(),phase:"rest",since:Date.now(),between:true});render();scrollTo(0,0)}
+function halt(phase){setF({...F,acc:spent(F),start:null,phase});render();scrollTo(0,0)}
+function other(){skip=skip.filter(x=>x!==F?.key);if(F&&F.key)skip.push(F.key);setF(null);render();scrollTo(0,0)}
+function skipNext(key){skip=skip.filter(x=>x!==key);skip.push(key);render()}
+function why(x){mutate(()=>{const d=dayOf(S,F.date,F.k);d.refresh=(d.refresh||0)+1});setF({...F,b:F.b+1,phase:x,since:Date.now()});render()}
+function solved(n){mutate(()=>{const d=dayOf(S,F.date,F.k);d.solved=Math.max(0,(d.solved||0)+n)})}
+function askHelp(title){mutate(()=>dayOf(S,F.date,F.k).help=title);toast("엄마·아빠 화면에 도움 요청을 보냈어요")}
+function doneFocus(){const f=F,{k,date,key}=f,d=dayOf(S,date,k),it=missionItems(k,date,d).find(i=>i.key===key);if(!it)return;
+const m=Math.min(90,Math.round(spent(f)/6e4)),old=shift(date,-60);Object.keys(S.days).forEach(x=>{if(x<old&&S.days[x][k])delete S.days[x][k].focus});
+(d.focus=d.focus||[]).push({key,c:catOf(it),t:f.t,m,b:f.b,x:f.x});setF({k,date,key,phase:"cheer",title:it.title,won:it.won,m,b:f.b});tapMission(k,date,key,true);scrollTo(0,0)}
+const goalLine=k=>{if(!styleOf(k).goal)return"";const c=S.children[k],a=c.goal-c.cents,b=50-c.stars;return `<div class="goal">${a>0?`🐷 저금통 목표까지 ${money(a)}`:"🐷 저금통 목표를 채웠어요!"} · ${b>0?`⭐ 쿠폰까지 ${b}개`:"⭐ 쿠폰으로 바꿀 수 있어요"}</div>`};
+const praise=f=>f.b?"쉬었다가 다시 돌아와서 끝까지 해냈어요.":f.m>=3?`${f.m}분 동안 집중해서 해냈어요.`:"하나를 끝까지 해냈어요.";
+const solvedBox=d=>`<div class="cnt"><span>오늘 새로 푼 문제 <b>${d.solved||0}</b>개</span><button class="btn s m" onclick="solved(1)">＋1</button><button class="btn s m" onclick="solved(5)">＋5</button></div>`;
+const ringP=f=>f.phase==="rest"?Math.min(100,(Date.now()-f.since)/1800):Math.min(100,100-(f.until-spent(f))/(f.until-(f.from||0))*100);
+function focusCard(k,date,d){const f=getF(k),it=f&&f.key?missionItems(k,date,d).find(i=>i.key===f.key):null,box=h=>`<div class="card fc tape" style="--tp:${k==="grace"?"#d5c9f1":"#bfe8dc"}">${h}</div>`,
+st=styleOf(k),b=(t,a,c="")=>`<button class="btn ${c}" onclick="${a}">${t}</button>`;
+if(!f){const a=nextItems(k,date,d),must=a.filter(i=>i.core);if(!a.length)return box(`<span class="em">🌈</span><h2>오늘 할 일을 다 했어요</h2><p class="mut">푹 쉬어도 좋아요.</p>${goalLine(k)}`);
+const ok=coreDone(S,date,k,true);
+if(st.pick)return `<h2 class="big2" style="margin-top:20px">${ok?"더 해 볼까요?":"무엇부터 할까요?"}</h2><div class="trio">${a.slice(0,3).map(i=>`<button class="${i.core?"core":""}" onclick="startFocus('${esc(i.key)}')"><span class="em">${emOf(i)}</span><span><b>${esc(i.title)}</b><span class="won">${i.won} · 시작하기 ›</span></span></button>`).join("")}</div>${a.length>3?`<button class="link" onclick="skipNext('${esc(a[0].key)}')">다른 카드 보기 ↻</button>`:""}${a.slice(0,3).some(i=>i.key==="school")?`<div class="row" style="margin-top:8px"><span class="mut g">🎒 학교숙제가 없는 날인가요?</span>${noSchoolBtn(k,date)}</div>`:""}${goalLine(k)}`;
+const i=a[0];return box(`<div class="mut">${ok?"더 하면 좋은 일":"지금 할 것"}</div><span class="em">${emOf(i)}</span><h2 style="${i.core?"color:var(--red)":""}">${esc(i.title)}</h2><div class="mut">${i.won} · ${st.min}분 집중</div>${b("시작하기",`startFocus('${esc(i.key)}')`)}${i.key==="school"?b("오늘은 없어요",`setNoSchool('${k}','${date}',true)`,"s"):""}${a.length>1?b("다른 것 먼저 할래요",`skipNext('${esc(i.key)}')`,"w"):""}${goalLine(k)}`)}
+const pages=it&&it.key==="gitan"?`<div class="mut" style="margin-top:14px">오늘 한 장수</div>${gitanBox(k,date,d)}`:"",ixl=it&&/ixl/i.test(it.title),head=it?`<div class="mut">${emOf(it)} ${esc(it.title)}</div>`:"",ring=(t,u,c="")=>`<div class="ring ${c}" id="ring" style="--p:${ringP(f)}"><div><span>${t}</span><span class="mut" id="ringT">${u}</span></div></div>`;
+if(f.phase==="cheer")return box(`<span class="em">👏</span><h2>잘했어요!</h2><p>${praise(f)}</p><div class="mut" style="margin-top:6px">${esc(f.title)} · ${itemState(k,date,d,it)==="done"?"받은 보상":"확인받으면"} ${f.won}</div>${allDone(k,date)}${goalLine(k)}${nextItems(k,date,d).length?b("다음 미션 ›","setF(null);render();scrollTo(0,0)")+b("쉬었다 하기","rest()","s"):b("끝내기","setF(null);go('home')")}`);
+if(f.phase==="rest")return box(`${head}<h2>잠깐 쉬어요</h2>${ring("쉬는 중","물 한 잔, 기지개","rest")}<p class="mut">준비되면 언제든 시작해요.</p>${b(f.between?"다음 미션 고르기 ›":"다시 시작",f.between?"setF(null);render()":`run(${f.t})`)}`);
+if(f.phase==="why")return box(`${head}<h2>어떤 마음이에요?</h2><p class="mut">힘들 때 잠깐 멈추는 건 좋은 방법이에요.</p>${b("📉 점수가 떨어져서 속상해요","why('score')","s")}${b("🤔 어려워요","why('hard')","s")}${b("😮‍💨 지쳤어요","why('tired')","s")}${b("괜찮아요, 계속할래요",`run(${f.t})`,"w")}`);
+if(f.phase==="score")return box(`<h2>속상했겠어요</h2><p>점수가 내려가도 <b>아는 것이 줄어든 건 아니에요.</b><br>틀린 문제는 다음에 맞힐 문제를 알려 줘요.</p><div class="breath" aria-hidden="true"></div><p class="mut">원이 커질 때 들이쉬고, 작아질 때 내쉬어요. 기지개를 켜도 좋아요.</p>${b("이제 괜찮아요","halt('again')")}`);
+if(f.phase==="again")return box(`${head}<h2>어떻게 다시 해 볼까요?</h2><p class="mut">점수 말고, 오늘 새로 푼 문제를 세어 봐요.</p>${solvedBox(d)}${b("한 문제만 더","run(3)")}${b("설명 보고 다시","run(5)","s")}${b("다른 미션 먼저","other()","w")}`);
+if(f.phase==="hard"||f.phase==="tired")return box(`${head}<h2>${f.phase==="hard"?"어려운 걸 하고 있네요":"많이 애썼네요"}</h2><p class="mut">${f.phase==="hard"?"작게 나누면 조금 쉬워져요.":"쉬는 것도 공부의 한 부분이에요."}</p>${f.phase==="hard"?b("딱 3분만 해 보기","run(3)")+b("쉬었다 하기","rest()","s"):b("쉬었다 하기","rest()")+b("딱 3분만 해 보기","run(3)","s")}${d.help===it.title?'<p class="goal">🙋 도움 요청을 보냈어요</p>':b("🙋 도움 요청하기","askHelp(missionItems(F.k,F.date,dayOf(S,F.date,F.k)).find(i=>i.key===F.key).title)","s")}${b("다른 미션 먼저","other()","w")}`);
+if(f.phase==="time")return box(`<span class="em">🌟</span><h2>한 조각 해냈어요!</h2>${head}${pages}${ixl?solvedBox(d):""}${b("다 했어요","doneFocus()")}${b("쉬었다 하기","rest()","s")}${b("조금 더 할래요","run(5,true)","w")}${goalLine(k)}`);
+return box(`<h2>${esc(it.title)}</h2>${ring("집중하는 중",focusT(f))}${pages}${ixl?solvedBox(d):""}${b("다 했어요","doneFocus()")}${b("잠깐 힘들어요","halt('why')","s")}<button class="link" onclick="other()">그만하고 다른 것 고르기</button>`)}
+const focusT=f=>{const m=Math.floor(spent(f)/6e4);return m?m+"분째":"천천히 시작해요"};
+setInterval(()=>{const e=$("ring");if(!e||!F)return;if(F.phase==="run"&&spent(F)>=F.until){halt("time");return}e.style.setProperty("--p",ringP(F));if(F.phase==="run")$("ringT").textContent=focusT(F)},1000);
+const viewSeg=()=>`<div class="kids" style="margin-top:4px">${[["focus","🎯 집중하기"],["list","📋 전체 목록"]].map(([v,n])=>`<button class="fil ${(mView==="list")===(v==="list")?"on":""}" style="justify-content:center;font-size:16px" aria-pressed="${(mView==="list")===(v==="list")}" onclick="mView='${v}';missionDate=todayStr();render()">${n}</button>`).join("")}</div>`;
+function focusTab(){const k=me,date=todayStr(),d=dayOf(S,date,k);let f=getF(k);if(f&&f.phase==="run"&&spent(f)>=f.until){setF({...f,acc:f.until,start:null,phase:"time"});f=F}
+if(f&&f.phase!=="cheer")return `<div style="max-width:560px;margin:0 auto">${focusCard(k,date,d)}</div>`;
+return `${viewSeg()}<div class="cols"><div>${focusCard(k,date,d)}</div><div><div class="card">${progress(k,date,d)}${modeNote(d)}${f?"":allDone(k,date)}${noSchoolNote(k,date)}${hwHint(k,date,d)}<button class="btn s" style="width:100%;margin-top:14px" onclick="openAdd('${k}','${date}')">＋ 추가하기</button></div><div class="card">${rhythm(k,date)}</div>${wordsHtml(k,date,d)}</div></div>`}
+/* 부모 탭: 학습 방식 */
+function setStyle(k,o){mutate(()=>{S.style=S.style||{};S.style[k]={...S.style[k],...o}})}
+function styleHtml(k){const s=styleOf(k),h=habits(k),sw=(key,n,t)=>`<div class="li" style="flex-wrap:nowrap"><div class="g"><b>${n}</b><div class="mut">${t}</div></div><button class="sw ${s[key]?"on":""}" role="switch" aria-checked="${s[key]}" aria-label="${whoName(k)} ${n}" onclick="setStyle('${k}',{${key}:${!s[key]}})"></button></div>`;
+return `${sw("pick","스스로 고르기","카드 3장 중에 직접 골라요")}${sw("goal","목표 보이기","저금통과 쿠폰까지 남은 양을 보여 줘요")}<b style="display:block;margin:12px 0 6px">한 번에 집중하는 시간</b><div class="fils" style="margin:0">${[...new Set([5,8,10,15,20,25,s.min])].sort((a,b)=>a-b).map(m=>`<button class="fil ${s.min===m?"on":""}" aria-pressed="${s.min===m}" onclick="setStyle('${k}',{min:${m}})">${m}분</button>`).join("")}</div>
+${h.tip?`<div class="goal">💡 ${h.tip.min}분으로 바꿔 볼까요?<div style="font-weight:500">${h.tip.why}.</div><div class="row" style="margin-top:8px"><button class="btn m" onclick="setStyle('${k}',{min:${h.tip.min}})">${h.tip.min}분으로 바꾸기</button><button class="btn w m" onclick="setStyle('${k}',{no:{min:${s.min},n:${h.n}}})">그대로 둘게요</button></div></div>`:""}
+<div class="mut" style="margin-top:12px">${h.starter?`${CN[h.starter[0]]}부터 시작한 날 ${h.starter[1].n}일 중 ${h.starter[1].ok}일 성공해서, 첫 미션으로 먼저 추천해요.`:`집중 기록 ${h.n}번 · 8번 이상 쌓이면 잘 맞는 순서를 찾아 추천해요.`}</div>`}
+function missionTab(){if(!isParent()&&mView==="focus")return focusTab();
+const k=viewChild(),date=missionDate,d=dayOf(S,date,k),items=missionItems(k,date,d),t=todayStr(),by=s=>items.filter(i=>itemState(k,date,d,i)===s),todo=by("todo"),pend=by("pending"),done=by("done"),rows=(id,n,a)=>five(id+k+date,n,a.map(i=>msRow(k,date,d,i)).join(""));
+return `${isParent()?kidsSeg():viewSeg()}<div class="row" style="margin-top:12px;flex-wrap:nowrap"><div class="g"><div class="mut">${date===t?"오늘":date<t?"지난 날":"다가올 날"}</div><h1 class="big2">${longDate(date)}</h1></div>${navBtns("missionDate","w")}</div>
 <div class="cols"><div class="card tape" style="--tp:${k==="grace"?"#d5c9f1":"#bfe8dc"}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${ava(k,56)}<div class="g">${progress(k,date,d)}</div></div>${modeNote(d)}${allDone(k,date)}
 <h2 class="sec" style="margin:20px 0 2px">할 일 ${todo.length}개</h2>${todo.length?`<div class="mut">${todo.some(i=>i.kind==="hw")?"과외숙제는 1개만 해도 성공! 더 하면 보상도 더 받아요":"빨강은 꼭 할 일, 검정은 더 하면 좋은 일이에요"}</div>`:""}${todo.length?rows("todo","할 일",todo):'<p class="empty">남은 할 일이 없어요.</p>'}${noSchoolNote(k,date)}${hwHint(k,date,d)}
 <button class="btn" style="width:100%;margin-top:14px" onclick="openAdd('${k}','${date}')">＋ 추가하기</button>
@@ -546,6 +629,7 @@ ${sec("#b5e5d6","8주 시즌 · 신뢰등급","시작하고 싶은 날부터 8�
 <div class="fld">시즌 시작일</div><div class="row" style="margin-top:4px"><input id="sDate" class="pf" aria-label="시즌 시작일" type="date" value="${esc(S.seasonStart||date)}" style="width:170px;height:52px"><button class="btn" onclick="setSeason()">${s?"시즌 다시 시작":"시즌 시작"}</button>${s?`<button class="btn s" onclick="if(confirm('시즌 시작을 취소할까요?'))mutate(()=>S.seasonStart=null)">시작 취소</button>`:""}</div>
 <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><b style="font-size:16px">신뢰등급 자동승인</b><div class="mut">첫 승인 뒤 반려 없이 2주가 지나면 체크 즉시 자동 승인돼요. 반려하면 신뢰등급이 해제되고 카운터가 다시 시작돼요.</div>${KIDS.map(k=>{const t=S.trust[k]||{},on=trusted(k);return `<div class="li">${ava(k,36)}<div class="g"><b style="font-size:16px">${whoName(k)}</b><div class="mut sm">${on?"체크하면 바로 승인돼요":t.since?`${Math.floor((Date.now()-t.since)/864e5)}일째 / 14일`:"아직 카운터가 시작되지 않았어요"}</div></div><button class="btn ${on?"s":"green"}" style="height:52px;padding:0 16px" onclick="mutate(()=>S.trust['${k}']=${on?"{on:false,since:null}":"{on:true,since:Date.now()}"})">${on?"끄기":"바로 켜기"}</button></div>`}).join("")}</div>`)}
 ${sec("#b9dcf2","선생님 메모 · 숙제 관리","잠긴 선생님 메모의 오타 수정과 숙제 항목 삭제는 여기서만 해요. 아이가 추가한 숙제는 주황 표시로 구분돼요.",kid2(k=>{const hw=dayOf(S,date,k).hw;return kh(k," 과외 숙제")+`<textarea id="tn_${k}" aria-label="${whoName(k)} 선생님 메모" rows="2" placeholder="아직 선생님 메모가 없어요.">${esc(S.hwNote[k]||"")}</textarea><button class="btn w m" style="margin-top:6px" onclick="const v=$('tn_${k}').value.trim();mutate(()=>S.hwNote['${k}']=v);toast('저장했어요')">메모 저장</button>${hw.map(h=>`<div class="li" style="padding:4px 0"><span class="g" style="${KIDS.includes(h.by)?"color:#b8641a":""}"><b>${esc(h.title)}</b></span>${h.status==="approved"?'<span class="mut sm">완료</span>':`<button class="del" onclick="delHw('${k}','${esc(h.id)}')">삭제</button>`}</div>`).join("")||'<p class="mut" style="margin-top:10px">지금 숙제 항목이 없어요.</p>'}`}),1)}
+${sec("#bfe8dc","학습 방식","아이에게 맞는 방식을 골라 주세요. 아이 미션 화면이 여기에 맞춰 바뀌어요. 보상 금액은 바뀌지 않아요.",kid2(k=>kh(k,"")+styleHtml(k)))}
 <div id="mset">${sec("#d5c9f1","미션 설정","선택 미션 추가와 반복 루틴 관리는 여기서 해요. 핵심은 주간 리듬, 선택은 별 보상이에요.",kid2(k=>{const g=S.children[k].gitan,b=k==="grace"?"lil":"mint";return kh(k," 미션")+`<div class="add" style="margin-top:8px"><input id="ma_core_${k}" aria-label="${whoName(k)} 선택 미션" placeholder="${whoName(k)} 선택 미션 한 줄로 추가" onkeydown="if(event.key==='Enter'&&!event.isComposing)addOptional('${k}')"><button class="btn ${b}" onclick="addOptional('${k}')">＋ 추가</button></div>
 <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:12px"><b>기탄 위치</b> <span class="mut">오늘 ${esc(g.level)} ${g.page}${g.side}부터</span><div class="row" style="align-items:flex-end;margin-top:6px"><label class="fld">단계<input id="gl_${k}" value="${esc(g.level)}" maxlength="3" style="width:60px"></label><label class="fld">페이지<input id="gp_${k}" type="number" min="1" value="${g.page}" style="width:76px"></label><div class="fld">면<div class="row" style="gap:5px">${["a","b"].map(x=>`<button class="side ${g.side===x?"on":""}" data-side="${k}" onclick="document.querySelectorAll('[data-side=${k}]').forEach(b=>b.classList.toggle('on',b===this))">${x}</button>`).join("")}</div></div><label class="fld">하루 장수<input id="gn_${k}" type="number" min="0.5" max="10" step="0.5" value="${g.pages}" style="width:76px"></label><button class="btn" style="height:52px;padding:0 16px" onclick="setGitan('${k}')">저장</button></div></div>`}),1).replace(/<\/div>$/,"")}
 <h3 style="font-size:19px;font-weight:400;margin:20px 0 4px">반복 미션 루틴</h3>${ROUT.flatMap(([key,n])=>KIDS.map(k=>{const p=paused(k,key);return `<div class="li"><div class="g ${p?"off":""}"><b style="font-size:15px">${n}</b><div class="mut sm">${key==="book"?"선택":"핵심"} · 학습 미션 · ${whoName(k)} · 매일${key==="gitan"?" · 목표 "+S.children[k].gitan.pages+"장":""}</div></div><button class="btn s m" onclick="mutate(()=>{${p?`delete S.paused['${k}:${key}']`:`S.paused['${k}:${key}']=true`}})">${p?"다시 시작":"멈추기"}</button></div>`})).join("")}
@@ -583,7 +667,7 @@ ${syncErr&&!loaded?`<div class="sync" style="text-align:left"><span class="g">�
 <div class="profiles">${MEMBERS.map(m=>`<button class="profile ${pinTarget===m.id?"sel":""}" onclick="pickProfile('${m.id}')">${ava(m.id)}<b>${m.name}</b><span class="mut">${!loaded?"불러오는 중…":S.pins[m.id]?"PIN 입력":"처음이에요 · PIN 정하기"}</span></button>`).join("")}</div>
 ${pinTarget?`<div class="dots" aria-label="${pinBuf.length}자리 입력됨">${"●".repeat(pinBuf.length)}${"○".repeat(4-pinBuf.length)}</div><div class="pinpad">${[1,2,3,4,5,6,7,8,9,"",0,"⌫"].map(n=>n===""?"<span></span>":`<button ${n==="⌫"?'aria-label="지우기"':""} onclick="pinKey('${n}')">${n}</button>`).join("")}</div>`:""}</div></div>`}
 function pickProfile(id){if(!loaded)return toast("연동을 기다리는 중이에요");pinTarget=id;pinBuf="";render();document.querySelector(".pinpad").scrollIntoView({block:"nearest"})}
-function enter(id){me=id;pinTarget=null;selChild=id==="esther"?"esther":"grace";missionDate=selDate=todayStr();calMonth=selDate.slice(0,7);tab="home";scrollTo(0,0)}
+function enter(id){F=null;skip=[];mView="focus";me=id;pinTarget=null;selChild=id==="esther"?"esther":"grace";missionDate=selDate=todayStr();calMonth=selDate.slice(0,7);tab="home";scrollTo(0,0)}
 function pinKey(n){if(!loaded||!pinTarget)return;if(n==="⌫")pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=n;
 if(pinBuf.length===4){const id=pinTarget,p=pinBuf;pinBuf="";
 if(!S.pins[id]){enter(id);mutate(()=>S.pins[id]=hashPin(p));toast("PIN을 정했어요. 엄마한테 알려주세요");return}
